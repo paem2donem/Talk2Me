@@ -1,7 +1,7 @@
 import {
   FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, STEPS, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
-  LESSON_SCHEMA, READ_SCHEMA, lessonPrompt, readPrompt, markWords, splitParagraphs,
-  PICTURE_SCHEMA, PICTURE_PROMPT, doneCount, isComplete, upsertLesson, CATEGORIES, LEVELS,
+  LESSON_SCHEMA, READ_SCHEMA, lessonPrompt, readPrompt, markWords, knownWords, splitParagraphs,
+  doneCount, isComplete, upsertLesson, slim, isReady, dailyPick, CATS, CATEGORIES, LEVELS,
   partialString, readyLength, sseParser, splitSentences, encodeWav, dayKey, streak,
 } from './logic.js';
 import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncOnce, SyncError } from './sync.js';
@@ -12,6 +12,19 @@ const el = (tag, cls, text) => {
   if (cls) n.className = cls;
   if (text != null) n.textContent = text;
   return n;
+};
+const icon = (name) => {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
+  s.setAttribute('class', 'i');
+  s.setAttribute('aria-hidden', 'true');
+  u.setAttribute('href', `#i-${name}`);
+  s.append(u);
+  return s;
+};
+// Düğme veya satır içeriği: simge ve isteğe bağlı yazı.
+const face = (node, name, text) => {
+  node.replaceChildren(icon(name), ...(text ? [el('span', '', text)] : []));
+  return node;
 };
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('t2m.' + k)) ?? d; } catch { return d; } },
@@ -260,7 +273,7 @@ function setState(s, note) {
   state = s;
   const labels = { idle: 'Konuşmak için dokun', recording: 'Dinliyorum…', thinking: 'Düşünüyor…', speaking: 'Konuşuyor · araya girmek için dokun' };
   $('status').textContent = note ?? labels[s];
-  $('mic').textContent = s === 'recording' ? '⏹️' : '🎙️';
+  face($('mic'), s === 'recording' ? 'stop' : 'mic').classList.toggle('live', s === 'recording');
   $('mic').setAttribute('aria-label', s === 'recording' ? 'Bitir ve gönder' : 'Konuş');
   $('mic').disabled = s === 'thinking';
   $('cancel').hidden = s !== 'recording';
@@ -351,7 +364,7 @@ async function runTurn(s, part, seconds) {
 function pair(c) {
   const d = el('div', 'pair');
   d.append(el('span', 'wrong', c.wrong), ' → ', el('span', 'right', c.right));
-  if (c.type === 'pronunciation') d.append(' 🗣️');
+  if (c.type === 'pronunciation') d.append(' ', el('span', 'tag', 'telaffuz'));
   if (c.why) d.append(el('p', 'muted', c.why));
   return d;
 }
@@ -367,11 +380,11 @@ function messageNode(m) {
   if (n || m.better) {
     const d = el('details', 'fix');
     d.open = settings.showText;
-    d.append(el('summary', '', n ? `✏️ ${n} düzeltme` : '✨ Daha doğal hâli'));
+    d.append(face(el('summary'), 'pen', n ? `${n} düzeltme` : 'Daha doğal hâli'));
     m.corrections?.forEach((c) => d.append(pair(c)));
-    if (m.better) { const p = el('div', 'pair'); p.append('✨ ', el('span', 'right', m.better)); d.append(p); }
+    if (m.better) { const p = el('div', 'pair'); p.append(el('span', 'tag', 'daha doğal'), ' ', el('span', 'right', m.better)); d.append(p); }
     w.append(d);
-  } else if (m.corrections) w.append(el('div', 'fix muted', '✅ Hata yok'));
+  } else if (m.corrections) w.append(face(el('div', 'fix ok'), 'check', 'Hata yok'));
   return w;
 }
 const scrollLog = () => { $('log').scrollTop = $('log').scrollHeight; };
@@ -390,14 +403,18 @@ function redraw(old, m) {
 }
 function renderLog() { $('log').replaceChildren(); session?.messages.forEach(addMessage); }
 
-function show(view, title = 'Talk2Me') {
+function show(view, title = '') {
   for (const v of ['home', 'chat', 'library', 'lesson', 'report']) $(v).hidden = v !== view;
-  $('back').hidden = view === 'home';
+  document.body.dataset.view = view;
+  $('back').hidden = $('title').hidden = view === 'home';
   $('toggleText').hidden = view !== 'chat';
   $('title').textContent = title;
+  document.title = title ? `${title} · Talk2Me` : 'Talk2Me';
 }
 
+let opening = 0; // en son açılmak istenen ders; geri çıkılırsa yükleneni yok say
 function stopAll() {
+  opening++;
   abort?.abort();
   stopRecording(true);
   hush();
@@ -421,7 +438,7 @@ function start(mode, topic, extra = {}) {
   sendTurn(null);
 }
 function openChat() {
-  show('chat', `${MODES[session.mode].icon} ${session.topic}`);
+  show('chat', session.topic);
   $('hints').replaceChildren();
   renderLog();
   setState('idle');
@@ -482,111 +499,160 @@ async function finish() {
 function renderReport(r, s) {
   const root = $('report');
   root.replaceChildren();
-  const section = (title, nodes) => { if (nodes.length) { const c = el('div', 'card'); c.append(...nodes); root.append(el('h2', '', title), c); } };
+  const section = (title, nodes) => {
+    if (!nodes.length) return;
+    const c = el('section', 'panel');
+    c.append(el('h2', '', title), ...nodes);
+    root.append(c);
+  };
   const min = Math.max(1, Math.round(s.seconds / 60));
-  root.append(el('p', 'muted', `${s.seconds ? `Yaklaşık ${min} dk konuştun · ` : ''}${s.messages.filter((m) => m.role === 'user').length} cevap`), el('p', '', r.summary));
-  if (r.band) section('Tahmini IELTS bandı', [el('div', '', r.band)]);
-  section('İyi yaptıkların', r.strengths.map((t) => el('div', '', `✅ ${t}`)));
-  section('Üzerinde çalış', r.focus.map((t) => el('div', '', `🎯 ${t}`)));
+  root.append(el('p', 'meta', `${s.seconds ? `Yaklaşık ${min} dk konuştun · ` : ''}${s.messages.filter((m) => m.role === 'user').length} cevap`), el('p', 'lead', r.summary));
+  if (r.band) section('Tahmini IELTS bandı', [el('p', '', r.band)]);
+  section('İyi yaptıkların', r.strengths.map((t) => face(el('p', 'point ok'), 'check', t)));
+  section('Üzerinde çalış', r.focus.map((t) => face(el('p', 'point'), 'target', t)));
   section('Düzeltmeler', r.mistakes.map(pair));
   section('İşine yarayacak kalıplar', r.phrases.map((p) => { const d = el('div', 'pair'); d.append(el('b', '', p.en), el('p', 'muted', p.tr)); return d; }));
   if (s.section && lesson) { lesson.last = s.section; setDone(lesson, s.section, true); }
   const b = el('button', 'primary', lesson ? 'Derse dön' : 'Yeni sohbet');
   b.onclick = goBack;
   root.append(b);
-  show('report', 'Özet');
+  show('report', 'Konuşma özeti');
   root.scrollTop = 0;
 }
 
 /* ---------- Okuma dersi ---------- */
 
-// Eski sürümde kaydedilen tek dersi kitaplığa taşır.
-const legacy = store.get('lesson', null);
-if (legacy) {
-  store.set('lessons', upsertLesson(store.get('lessons', []), { id: `g-${Date.now()}`, topic: 'Okuma', at: Date.now(), ...legacy }));
-  store.del('lesson');
+const myLessons = () => store.get('lessons', []);
+const saveLesson = (l) => { l.at = Date.now(); store.set('lessons', upsertLesson(myLessons(), slim(l))); };
+
+// Eski kayıtlar: tek ders kitaplığa taşınır, hazır derslerin cihazdaki metni ve eski çizimler atılır.
+{
+  const old = store.get('lesson', null);
+  if (old) {
+    store.set('lessons', upsertLesson(myLessons(), { id: `g-${Date.now()}`, topic: 'Okuma', at: Date.now(), ...old }));
+    store.del('lesson');
+  }
+  if (myLessons().some((l) => l.svg || (isReady(l.id) && l.article))) store.set('lessons', myLessons().map(({ svg, ...l }) => slim(l)));
+  if (settings.cat && !CATEGORIES.includes(settings.cat)) settings.cat = '';
 }
 
-const myLessons = () => store.get('lessons', []);
-const saveLesson = (l) => { l.at = Date.now(); store.set('lessons', upsertLesson(myLessons(), l)); };
-const pictureOf = (l) => (l.svg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(l.svg)}` : `img/${l.id.startsWith('r-') ? l.id : 'book'}.svg`);
-function picture(l, cls = '') {
-  const i = el('img', cls);
-  i.alt = '';
-  i.onerror = () => { i.onerror = null; i.src = 'img/book.svg'; };
-  i.src = pictureOf(l);
+let ready = null, readyJob = null, pics = {}; // hazır derslerin listesi ve görsel açıklamaları
+const readyLessons = () => (readyJob ??= (async () => {
+  const res = await fetch('lessons/index.json');
+  if (!res.ok) throw new Error('hazır dersler yüklenemedi');
+  const data = await res.json();
+  pics = data.pics;
+  return ready = data.lessons.map((r) => ({ ...r, topic: CATS[r.cat], reads: {}, done: {} }));
+})().catch((e) => { readyJob = null; throw e; }));
+
+const meta = (id) => ready?.find((r) => r.id === id);
+// Kayıtlı ilerlemeyi dersin güncel başlık bilgisiyle birleştirir.
+const withMeta = (l) => { const m = meta(l.id); return m ? { ...m, at: l.at, reads: l.reads, done: l.done, doneAt: l.doneAt, last: l.last } : l; };
+
+const texts = {}; // kategori → metinler; ilk ders açılınca iner
+async function fullLesson(l) {
+  l = structuredClone(myLessons().find((x) => x.id === l.id) ?? l);
+  if (!isReady(l.id)) return l;
+  await readyLessons();
+  const m = meta(l.id);
+  if (!m) throw new Error('ders bu sürümde yok');
+  texts[m.cat] ??= fetch(`lessons/${m.cat}.json`).then((r) => { if (!r.ok) throw new Error('ders yüklenemedi'); return r.json(); })
+    .catch((e) => { delete texts[m.cat]; throw e; });
+  const t = structuredClone((await texts[m.cat])[l.id]);
+  return { ...withMeta(l), ...t, vocabulary: t.vocabulary.map(([word, pos, ipa, definition, tr, example]) => ({ word, pos, ipa, definition, tr, example })) };
+}
+
+const CAT_ICON = { ai: 'chip', cyber: 'lock', space: 'orbit', science: 'flask', work: 'briefcase', protocol: 'globe', history: 'column', mind: 'spiral', green: 'leaf' };
+const iconOf = (l) => (l.own ? 'doc' : CAT_ICON[Object.keys(CATS).find((k) => CATS[k] === l.topic)] ?? 'book');
+
+function picture(l, large) {
+  if (!l.pic) { const c = el('span', 'cover'); c.append(icon(iconOf(l))); return c; } // üretilen derslerin kapağı
+  const i = el('img');
+  i.alt = large ? pics[l.pic] ?? '' : '';
+  i.loading = large ? 'eager' : 'lazy';
+  i.decoding = 'async';
+  i.width = large ? 1200 : 600; i.height = large ? 800 : 400;
+  i.src = `img/${l.pic}${large ? '' : '-s'}.webp`;
   return i;
 }
 
-let ready = null; // uygulamayla gelen hazır dersler
-async function readyLessons() {
-  if (!ready) {
-    const res = await fetch('lessons.json');
-    if (!res.ok) throw new Error('hazır dersler yüklenemedi');
-    ready = (await res.json()).map((r) => ({
-      ...r, reads: {}, done: {},
-      vocabulary: r.vocabulary.map(([word, pos, ipa, definition, tr, example]) => ({ word, pos, ipa, definition, tr, example })),
-    }));
+const levelText = (l) => (l.level ? `Zorluk ${l.level} · ${LEVELS[l.level].cefr}` : '');
+
+async function openLesson(l) {
+  stopAll();
+  const my = opening, root = $('lesson');
+  lesson = null;
+  root.replaceChildren(el('p', 'muted wait', 'Ders açılıyor…'));
+  show('lesson', 'Okuma');
+  try {
+    const full = await fullLesson(l);
+    if (my !== opening) return;
+    lesson = full;
+    renderLesson();
+  } catch {
+    if (my !== opening) return;
+    const b = el('button', 'primary', 'Tekrar dene');
+    b.onclick = () => openLesson(l);
+    root.replaceChildren(el('p', 'wait', 'Ders açılamadı. İnternetini kontrol et.'), b);
   }
-  return ready;
 }
 
-function openLesson(l) {
-  l.level ??= ready?.find((r) => r.id === l.id)?.level;
-  lesson = l;
-  saveLesson(l);
-  renderLesson();
+function lessonCard(l, cls = '') {
+  const w = el('article', `tile ${cls}`), b = el('button'), ph = el('span', 'ph'), info = el('span', 'info'), n = doneCount(l);
+  ph.append(picture(l, cls === 'big'));
+  if (n) { const p = el('span', 'progress'); p.style.setProperty('--n', n); ph.append(p); }
+  const name = el('strong', '', l.title), state = isComplete(l) ? 'Tamamlandı' : n ? `${n}/5 bölüm` : l.words ? `${l.words} kelime` : '';
+  name.lang = 'en';
+  info.append(el('span', 'eyebrow', l.topic), name, el('span', 'meta', [levelText(l), state].filter(Boolean).join(' · ')));
+  b.append(ph, info);
+  b.onclick = () => openLesson(l);
+  w.append(b);
+  if (!isReady(l.id)) {
+    const d = face(el('button', 'del'), 'trash');
+    d.setAttribute('aria-label', `Sil: ${l.title}`);
+    d.onclick = () => {
+      if (!confirm(`“${l.title}” dersi silinsin mi? Geri alınamaz.`)) return;
+      store.set('deleted', { ...store.get('deleted', {}), [l.id]: Date.now() });
+      store.set('lessons', myLessons().filter((x) => x.id !== l.id));
+      renderLibrary();
+    };
+    w.append(d);
+  }
+  return w;
 }
 
-for (const c of ['', ...CATEGORIES]) $('fCat').add(new Option(c || 'Hepsi', c));
-$('fLevel').add(new Option('Hepsi', ''));
-for (const [n, { cefr }] of Object.entries(LEVELS)) $('fLevel').add(new Option(`${n} · ${cefr}${n === '4' ? ' (en kolay)' : n === '10' ? ' (en zor)' : ''}`, n));
-$('fCat').value = settings.cat;
-$('fLevel').value = settings.level;
-$('fCat').onchange = $('fLevel').onchange = () => {
-  settings.cat = $('fCat').value;
-  settings.level = $('fLevel').value && Number($('fLevel').value);
-  store.set('settings', settings);
-  renderLibrary();
-};
+const PAGE = 24;
+let shown = PAGE;
+function choices(box, name, items, value, pick) {
+  box.append(...items.map(([v, text, small]) => {
+    const l = el('label'), i = el('input'), t = el('span', '', text);
+    i.type = 'radio'; i.name = name; i.value = v; i.checked = String(v) === String(value);
+    i.onchange = () => { pick(v); shown = PAGE; store.set('settings', settings); renderLibrary(); };
+    if (small) t.append(el('small', '', small));
+    l.append(i, t);
+    return l;
+  }));
+}
+choices($('fCat'), 'cat', [['', 'Hepsi'], ...CATEGORIES.map((c) => [c, c])], settings.cat, (v) => { settings.cat = v; });
+choices($('fLevel'), 'level', [['', 'Hepsi'], ...Object.entries(LEVELS).map(([n, { cefr }]) => [n, n, cefr])], settings.level, (v) => { settings.level = v && Number(v); });
 const makeLevel = () => settings.level || 7;
-$('makeLesson').onclick = () => { if (settings.key) newLesson(settings.cat || 'Sürpriz konu'); else openSettings(); };
+$('makeLesson').onclick = () => { if (settings.key) newLesson(settings.cat); else openSettings(); };
 
 async function renderLibrary() {
-  show('library', '📖 Okuma dersleri');
-  $('makeInfo').textContent = `Yeni ders: ${settings.cat || 'sürpriz konu'}, zorluk ${makeLevel()} (${LEVELS[makeLevel()].cefr}).`;
-  let fresh = [], problem = '';
-  try { fresh = await readyLessons(); } catch { problem = 'Hazır dersler yüklenemedi. İnternetini kontrol et.'; }
+  show('library', 'Okuma');
+  $('makeInfo').textContent = `Yapay zekâya yeni ders yazdır: ${settings.cat || 'sürpriz konu'}, zorluk ${makeLevel()} (${LEVELS[makeLevel()].cefr}).`;
+  let all = [], problem = '';
+  try { all = await readyLessons(); } catch { problem = 'Hazır dersler yüklenemedi. İnternetini kontrol et.'; }
   if ($('library').hidden) return;
   const fits = (l) => (!settings.cat || l.topic === settings.cat) && (!settings.level || l.level === settings.level);
   const saved = myLessons(), have = new Set(saved.map((l) => l.id));
-  const mine = saved.map((l) => ({ ...l, level: l.level ?? fresh.find((r) => r.id === l.id)?.level })).filter(fits);
-  fresh = fresh.filter((l) => !have.has(l.id) && fits(l));
-  const book = (l) => {
-    const w = el('div', 'book'), b = el('button'), info = el('span', 'info'), n = doneCount(l);
-    info.append(el('strong', '', l.title), el('small', 'muted', `${l.topic}${l.level ? ` · Zorluk ${l.level}` : ''}${isComplete(l) ? ' · ✅ Tamamlandı' : n ? ` · ${n}/5 bölüm` : ''}`));
-    b.append(picture(l), info);
-    b.onclick = () => openLesson(structuredClone(l));
-    w.append(b);
-    if (!l.id.startsWith('r-')) {
-      const d = el('button', 'del', '🗑️');
-      d.setAttribute('aria-label', `Sil: ${l.title}`);
-      d.onclick = () => {
-        if (!confirm(`“${l.title}” dersi silinsin mi? Geri alınamaz.`)) return;
-        store.set('deleted', { ...store.get('deleted', {}), [l.id]: Date.now() });
-        store.set('lessons', myLessons().filter((x) => x.id !== l.id));
-        renderLibrary();
-      };
-      w.append(d);
-    }
-    return w;
-  };
+  const mine = saved.map(withMeta).filter(fits), fresh = all.filter((l) => !have.has(l.id) && fits(l));
   const root = $('shelves');
   root.replaceChildren();
   const shelf = (title, list, closed) => {
     if (!list.length) return;
     const grid = el('div', 'shelf');
-    grid.append(...list.map(book));
+    grid.append(...list.map((l) => lessonCard(l)));
     if (!closed) return root.append(el('h2', '', title), grid);
     const d = el('details');
     d.append(el('summary', '', title), grid);
@@ -594,25 +660,31 @@ async function renderLibrary() {
   };
   if (problem) root.append(el('p', 'muted', problem));
   shelf('Devam edenler', mine.filter((l) => !isComplete(l)));
-  shelf('Yeni dersler', fresh);
-  if (!fresh.length && !problem) root.append(el('p', 'muted', 'Bu seçimde okunmamış hazır ders yok. Yukarıdan yeni bir ders üretebilir ya da “Hepsi”ni seçebilirsin.'));
+  shelf(`Yeni dersler (${fresh.length})`, fresh.slice(0, shown));
+  if (fresh.length > shown) {
+    const more = el('button', 'pill more', 'Daha fazla göster');
+    more.onclick = () => { shown += PAGE; renderLibrary(); };
+    root.append(more);
+  }
+  if (!fresh.length && !problem) root.append(el('p', 'muted', 'Bu seçimde okunmamış hazır ders kalmadı. Başka bir kategori veya zorluk seçebilir ya da yeni bir ders yazdırabilirsin.'));
   const finished = mine.filter(isComplete);
-  shelf(`✅ Tamamladıklarım (${finished.length})`, finished, true);
+  shelf(`Tamamladıklarım (${finished.length})`, finished, true);
 }
 
 async function newLesson(topic, ownText, level = makeLevel()) {
   $('topicDialog').close();
-  const root = $('lesson');
-  const ctrl = abort = new AbortController();
+  stopAll();
+  const root = $('lesson'), ctrl = abort = new AbortController();
   lesson = null;
-  root.replaceChildren(el('p', 'muted', 'Yeni ders yazılıyor, birkaç saniye sürebilir…'));
-  show('lesson', '📖 Okuma dersi');
+  root.replaceChildren(el('p', 'muted wait', 'Yeni ders yazılıyor, birkaç saniye sürebilir…'));
+  show('lesson', 'Okuma');
   try {
-    // Aynı konu tekrar gelmesin: hazır ve daha önce üretilmiş bütün başlıklar.
-    const known = await readyLessons().catch(() => []);
+    // Aynı konu tekrar gelmesin: bu kategorideki hazır başlıklar ve daha önce üretilenler.
+    const about = topic || CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
+    const known = (await readyLessons().catch(() => [])).filter((l) => l.topic === about);
     const recent = [...new Set([...store.get('titles', []).map((x) => x.t), ...known.map((l) => l.title)])];
     const ask = ownText ? `<text>\n${ownText}\n</text>`
-      : `Topic: ${topic === 'Sürpriz konu' ? 'choose something surprising, preferably about technology or science' : topic}. Choose a different subject from all of these: ${recent.join('; ')}`;
+      : `Topic: ${about}. Choose a different subject from all of these: ${recent.join('; ')}`;
     const out = await gemini({
       system: lessonPrompt(!!ownText, level), schema: LESSON_SCHEMA, models: LESSON_MODELS, signal: ctrl.signal,
       contents: [{ role: 'user', parts: [{ text: ask }] }],
@@ -622,62 +694,41 @@ async function newLesson(topic, ownText, level = makeLevel()) {
     if (!out.article?.length) throw new ApiError('Metin boş geldi.');
     store.set('titles', [{ t: out.title, at: Date.now() }, ...store.get('titles', []).filter((x) => x.t !== out.title)].slice(0, 80));
     const { category, ...rest } = out;
-    openLesson({ ...rest, id: `g-${Date.now()}`, topic: CATEGORIES.includes(topic) ? topic : category, level: ownText ? undefined : level, own: !!ownText, reads: {}, done: {} });
-    drawPicture(lesson);
+    lesson = { ...rest, id: `g-${Date.now()}`, topic: CATEGORIES.includes(about) ? about : category, level: ownText ? undefined : level, own: !!ownText, reads: {}, done: {} };
+    saveLesson(lesson);
+    renderLesson();
   } catch (e) {
     if (ctrl.signal.aborted) return;
     const b = el('button', 'primary', 'Tekrar dene');
     b.onclick = () => newLesson(topic, ownText, level);
-    root.replaceChildren(el('p', '', errorText(e)), b);
+    root.replaceChildren(el('p', 'wait', errorText(e)), b);
   }
 }
 
-// Görsel arkadan gelir; gelmezse genel kitap görseli kalır.
-async function drawPicture(l) {
-  try {
-    const { svg } = await gemini({
-      system: PICTURE_PROMPT, schema: PICTURE_SCHEMA,
-      contents: [{ role: 'user', parts: [{ text: `${l.title}\n${l.article.join('\n').slice(0, 1500)}` }] }],
-    });
-    const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
-    if (root.nodeName !== 'svg' || svg.length > 40000) return;
-    root.setAttribute('width', 800); root.setAttribute('height', 500); // <img> içinde açılır: betik ve dış bağlantı çalışmaz
-    const clean = new XMLSerializer().serializeToString(root);
-    const test = new Image();
-    test.src = pictureOf({ svg: clean });
-    await test.decode();
-    if (!myLessons().some((x) => x.id === l.id)) return; // bu arada silinmiş
-    if (lesson?.id === l.id) l = lesson; else l = myLessons().find((x) => x.id === l.id);
-    l.svg = clean;
-    saveLesson(l);
-    if (lesson === l && !$('lesson').hidden) $('lesson').querySelector('.figure').src = pictureOf(l);
-  } catch { /* görsel isteğe bağlı */ }
-}
-
 let playing = null; // o an okunan metnin düğmesi
-function listenButton(text, label = '🔊 Dinle', cls = 'pill') {
-  const b = el('button', cls, label);
-  if (label === '🔊') b.setAttribute('aria-label', `Dinle: ${text}`);
+function listenButton(text, label = 'Dinle', cls = 'pill') {
+  const b = face(el('button', cls), 'sound', label);
+  if (!label) b.setAttribute('aria-label', `Dinle: ${text}`);
   b.onclick = async () => {
     if (rec) return;
     if (playing === b) return hush();
     playing = b;
-    b.textContent = '⏹️';
+    face(b, 'stop', label);
     await Promise.race([speak(text), new Promise((r) => { b.stopped = r; })]);
-    b.textContent = label;
+    face(b, 'sound', label);
     if (playing === b) playing = null;
   };
   return b;
 }
 
-const CLARITY = { clear: '🟢 Net ve anlaşılır', mostly_clear: '🟡 Genelde anlaşılır', needs_practice: '🟠 Biraz daha çalış' };
+const CLARITY = { clear: 'Net ve anlaşılır', mostly_clear: 'Genelde anlaşılır', needs_practice: 'Biraz daha çalış' };
 
 function resultNode(r) {
   const d = el('div', 'result');
-  d.append(el('div', '', CLARITY[r.level] ?? ''), el('p', 'muted', r.comment));
+  d.append(el('p', `clarity ${r.level}`, CLARITY[r.level] ?? ''), el('p', 'muted', r.comment));
   for (const w of r.words) {
     const row = el('div', 'pair');
-    row.append(el('span', 'right', w.word), ` ${w.ipa} `, listenButton(w.word, '🔊', 'say'));
+    row.append(el('span', 'right', w.word), ` ${w.ipa} `, listenButton(w.word, '', 'say'));
     if (w.said) row.append(el('span', 'muted', `senden duyulan: ${w.said}`));
     row.append(el('p', 'muted', w.tip));
     d.append(row);
@@ -700,7 +751,7 @@ function readTools(key, text, { label = 'Oku', listen = 'Dinle', max, onResult }
   const target = {
     alive: () => lesson === l && box.isConnected && !$('lesson').hidden,
     state(s, msg) {
-      mic.textContent = s === 'recording' ? '⏹️ Bitir' : l.reads[key] ? '🎙️ Tekrar oku' : `🎙️ ${label}`;
+      face(mic, s === 'recording' ? 'stop' : 'mic', s === 'recording' ? 'Bitir' : l.reads[key] ? 'Tekrar oku' : label);
       mic.classList.toggle('live', s === 'recording');
       mic.disabled = s === 'thinking';
       note.textContent = msg ?? (s === 'thinking' ? 'Telaffuzuna bakıyorum…' : '');
@@ -736,7 +787,7 @@ function readTools(key, text, { label = 'Oku', listen = 'Dinle', max, onResult }
     if (!settings.key) return openSettings();
     record(target);
   };
-  tools.append(listenButton(text, `🔊 ${listen}`), mic, note);
+  tools.append(listenButton(text, listen), mic, note);
   box.append(tools, out);
   target.state('idle');
   showResult();
@@ -757,11 +808,13 @@ function paintSteps(justFinished) {
   if (!root.querySelector('#steps')) return;
   Object.entries(STEPS).forEach(([id, st], i) => {
     const done = !!l.done[id], box = root.querySelector(`[data-step=${id}]`), chip = root.querySelector(`[data-chip=${id}]`);
+    const mark = (n) => n.replaceChildren(done ? icon('check') : String(i + 1));
     box.classList.toggle('done', done);
     chip.classList.toggle('done', done);
-    chip.textContent = `${done ? '✓' : i + 1} ${st.title}`;
-    box.querySelector('.badge').textContent = done ? '✓' : i + 1;
-    box.querySelector('.finish').textContent = done ? '✅ Tamamlandı · geri al' : 'Bu bölümü tamamladım';
+    mark(box.querySelector('.badge'));
+    mark(chip.firstChild);
+    chip.setAttribute('aria-label', `${st.title}${done ? ', tamamlandı' : ''}`);
+    face(box.querySelector('.finish'), 'check', done ? 'Tamamlandı, geri al' : 'Bu bölümü tamamladım');
   });
   const all = isComplete(l);
   $('cheer').hidden = !all;
@@ -770,7 +823,7 @@ function paintSteps(justFinished) {
 
 function renderLesson(focus) {
   const l = lesson, root = $('lesson');
-  show('lesson', '📖 Okuma dersi');
+  show('lesson', 'Okuma');
   const strip = el('nav'); strip.id = 'steps'; strip.setAttribute('aria-label', 'Bölümler');
   root.replaceChildren(strip);
   const boxes = {};
@@ -787,23 +840,25 @@ function renderLesson(focus) {
     boxes[id] = body;
     const chip = el('button');
     chip.dataset.chip = id;
+    chip.append(el('span', 'n'), el('span', '', st.title));
     chip.onclick = () => box.scrollIntoView();
     strip.append(chip);
   });
 
   // Makale: tek parça metin, yanında görsel.
-  const title = el('h3', 'headline', l.title); title.lang = 'en';
-  boxes.article.append(picture(l, 'figure'));
-  if (l.level) boxes.article.append(el('span', 'level', `Zorluk ${l.level} · ${LEVELS[l.level].cefr} · ${l.topic}`));
-  boxes.article.append(title);
-  const vocab = l.vocabulary.map((v) => v.word);
+  const title = el('h1', 'headline', l.title); title.lang = 'en';
+  const size = l.words ?? l.article.join(' ').split(/\s+/).length, fig = el('figure', 'figure');
+  fig.append(picture(l, true));
+  if (l.pic) fig.append(el('figcaption', '', 'Yapay zekâ ile üretilmiş görsel'));
+  boxes.article.append(fig, el('p', 'eyebrow', l.topic), title,
+    el('p', 'meta', [levelText(l), `${size} kelime`, `sesli okuma ${Math.max(1, Math.round(size / 110))} dk`].filter(Boolean).join(' · ')));
   const paras = l.article.map((text, i) => {
     const p = el('p', 'para'); p.lang = 'en';
     return { text, p, paint() {
       const r = [l.reads.all, l.reads[`p${i}`]].filter(Boolean).sort((a, b) => b.at - a.at)[0]; // son okuma geçerli
-      const known = markWords(text, vocab);
+      const known = knownWords(text, l.vocabulary);
       p.replaceChildren(...markWords(text, r?.words.map((w) => w.word) ?? []).map((x, j) =>
-        x.bad ? el('mark', '', x.t) : known[j].bad ? el('b', '', x.t) : document.createTextNode(x.t)));
+        x.bad ? el('mark', '', x.t) : known[j].known ? el('b', '', x.t) : document.createTextNode(x.t)));
     } };
   });
   const onRead = () => {
@@ -827,10 +882,11 @@ function renderLesson(focus) {
 
   const grid = el('div', 'vocab');
   l.vocabulary.forEach((v, i) => {
-    const c = el('div', 'card'), top = el('div');
-    top.append(el('strong', '', v.word), ` ${v.ipa} `, el('span', 'muted', v.pos), listenButton(v.word, '🔊', 'say'));
-    const ex = el('p', '', v.example); ex.lang = 'en';
-    c.append(top, el('div', '', v.definition), el('div', 'muted', v.tr), ex, readTools(`v${i}`, v.example, {
+    const c = el('div', 'word'), top = el('div', 'head'), name = el('strong', '', v.word);
+    name.lang = 'en';
+    top.append(name, el('span', 'muted', `${v.ipa} ${v.pos}`), listenButton(v.word, '', 'say'));
+    const def = el('p', '', v.definition), ex = el('p', 'example', v.example); def.lang = ex.lang = 'en';
+    c.append(top, def, el('p', 'tr', v.tr), ex, readTools(`v${i}`, v.example, {
       onResult: () => { if (!l.done.vocabulary && l.vocabulary.every((_, j) => l.reads[`v${j}`])) setDone(l, 'vocabulary', true); },
     }));
     grid.append(c);
@@ -841,7 +897,7 @@ function renderLesson(focus) {
     const ol = el('ol');
     ol.lang = 'en';
     l[id].forEach((q) => ol.append(el('li', '', q)));
-    const b = el('button', 'primary', '🎙️ Konuşarak cevapla');
+    const b = face(el('button', 'primary'), 'mic', 'Konuşarak cevapla');
     b.onclick = () => {
       stopAll();
       const { title: name, article } = l;
@@ -850,11 +906,12 @@ function renderLesson(focus) {
     boxes[id].append(ol, b);
   }
 
-  const cheer = el('div', 'card'); cheer.id = 'cheer';
-  const next = el('button', 'primary', 'Yeni bir ders seç');
-  next.onclick = goBack;
-  cheer.append(el('h2', '', '🎉 Dersi tamamladın!'), el('p', 'muted', 'Bu metin artık “Tamamladıklarım” bölümünde.'), next);
-  root.append(cheer, el('p', 'muted', 'Telaffuz değerlendirmesi yapay zekâ tahminidir; bazen yanılabilir.'));
+  const cheer = el('section', 'panel'); cheer.id = 'cheer';
+  const have = new Set([l.id, ...myLessons().map((x) => x.id)]), rest = (ready ?? []).filter((r) => r.level === (l.level ?? makeLevel()) && !have.has(r.id));
+  const next = rest.find((r) => r.topic === l.topic) ?? rest[0], all = el('button', 'pill', 'Bütün dersler');
+  all.onclick = goBack;
+  cheer.append(el('h2', '', 'Dersi tamamladın'), el('p', 'muted', 'Bu metin artık “Tamamladıklarım” bölümünde. Sırada bu var:'), ...(next ? [lessonCard(next, 'row')] : []), all);
+  root.append(cheer, el('p', 'fine', 'Telaffuz değerlendirmesi yapay zekâ tahminidir, bazen yanılabilir.'));
   paintSteps();
   root.scrollTop = 0;
   if (focus) (isComplete(l) ? cheer : root.querySelector(`[data-step=${focus}]`)).scrollIntoView();
@@ -875,7 +932,7 @@ function packState() {
   for (const l of myLessons()) {
     if (l.own) continue;
     const { id, at, reads, done, doneAt } = l;
-    lessons[id] = id.startsWith('r-') ? { id, at, reads, done, doneAt: doneAt ?? {} } : l;
+    lessons[id] = isReady(id) ? { id, at, reads, done, doneAt: doneAt ?? {} } : l;
   }
   const out = { v: 1, days: store.get('days', {}), deleted: store.get('deleted', {}), lessons };
   for (const k of Object.keys(LIST_KEYS)) out[k] = store.get(k, []);
@@ -886,9 +943,9 @@ function applyState(state) {
   if (canonical(mergeState(packState(), EMPTY)) === canonical(state)) return;
   const list = myLessons().filter((l) => l.own);
   for (const l of Object.values(state.lessons)) {
-    if (!l.id.startsWith('r-')) { list.push(l); continue; }
-    const base = ready.find((r) => r.id === l.id); // daha yeni sürümün dersi olabilir: burada atla, bulutta kalır
-    if (base) list.push({ ...structuredClone(base), ...l });
+    if (!isReady(l.id)) { list.push(l); continue; }
+    const m = meta(l.id); // daha yeni sürümün dersi olabilir: burada atla, bulutta kalır
+    if (m) list.push(slim({ ...m, ...l }));
   }
   applying = true;
   try {
@@ -896,7 +953,11 @@ function applyState(state) {
     store.set('lessons', list.sort((a, b) => b.at - a.at));
   } finally { applying = false; }
   const open = lesson && list.find((l) => l.id === lesson.id);
-  if (open) { Object.assign(lesson, open); if (!$('lesson').hidden) paintSteps(); }
+  if (open) {
+    const { at, reads, done, doneAt } = open;
+    Object.assign(lesson, { at, reads, done, doneAt });
+    if (!$('lesson').hidden) paintSteps();
+  }
   if (!$('home').hidden) renderHome();
   if (!$('library').hidden) renderLibrary();
 }
@@ -907,14 +968,14 @@ async function syncNow() {
   clearTimeout(syncTimer);
   syncTimer = 0;
   syncing = true;
-  const info = (t) => { $('syncInfo').textContent = t; };
-  info('☁️ Eşitleniyor…');
+  const info = (t, bad = false) => { $('syncInfo').textContent = t; $('syncInfo').classList.toggle('warn', bad); };
+  info('Eşitleniyor…');
   try {
     await readyLessons();
     await syncOnce({ repo: settings.syncRepo, token: settings.syncToken, read: packState, write: applyState });
-    info(`☁️ Eşitlendi · ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
+    info(`Eşitlendi · ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
   } catch (e) {
-    info(`⚠️ ${e instanceof SyncError ? e.message : 'Eşitlenemedi. İnternet gelince yeniden denenecek.'}`);
+    info(e instanceof SyncError ? e.message : 'Eşitlenemedi. İnternet gelince yeniden denenecek.', true);
   } finally {
     syncing = false;
     if (again) { again = false; queueSync(1000); }
@@ -928,31 +989,45 @@ window.addEventListener('online', () => syncNow());
 
 function renderHome() {
   show('home');
+  $('today').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
   $('setup').hidden = !!settings.key;
   const days = sumDays(store.get('days', {}));
   const total = Object.values(days).reduce((a, b) => a + b, 0);
-  const stat = (n, t) => { const d = el('div'); d.append(el('b', '', n), ` ${t}`); return d; };
-  $('stats').replaceChildren(stat(`🔥 ${streak(Object.keys(days))}`, 'gün seri'), stat(Math.round((days[dayKey()] ?? 0) / 60), 'dk bugün'), stat(Math.round(total / 60), 'dk toplam'));
-  const cur = store.get('current', null);
-  $('resume').hidden = !cur;
-  if (cur) $('resume').textContent = `▶ Kaldığın yerden devam et: ${cur.topic}`;
-  const last = myLessons().find((l) => !isComplete(l));
-  $('resumeLesson').hidden = !last;
-  if (last) $('resumeLesson').textContent = `📖 Yarım kalan dersin (${doneCount(last)}/5): ${last.title}`;
+  const stat = (n, t) => { const d = el('div'); d.append(el('dt', '', t), el('dd', '', n)); return d; };
+  $('stats').replaceChildren(stat(streak(Object.keys(days)), 'gün seri'), stat(Math.round((days[dayKey()] ?? 0) / 60), 'dk bugün'),
+    stat(Math.round(total / 60), 'dk toplam'), stat(myLessons().filter(isComplete).length, 'ders bitti'));
+  const go = (b, on, name, kicker, title) => {
+    b.hidden = !on;
+    if (!on) return;
+    const t = el('span');
+    t.append(el('small', '', kicker), el('strong', '', title));
+    b.replaceChildren(icon(name), t);
+  };
+  const cur = store.get('current', null), last = myLessons().find((l) => !isComplete(l));
+  go($('resume'), cur, 'play', 'Yarım kalan sohbet', cur?.topic);
+  go($('resumeLesson'), last, 'book', `Yarım kalan ders · ${last && doneCount(last)}/5 bölüm`, last?.title);
   const words = store.get('words', []);
   $('wordbook').hidden = !words.length;
   $('wordbookList').replaceChildren(...words.slice(0, 20).map(({ w }) => listenButton(w, w)));
   const list = store.get('mistakes', []);
   $('notebook').hidden = !list.length;
-  const card = el('div', 'card');
-  card.append(...list.slice(0, 15).map(pair));
-  $('notebookList').replaceChildren(card);
+  $('notebookList').replaceChildren(...list.slice(0, 15).map(pair));
+  renderPicks();
 }
 
+// Bugünün okumaları: kullanıcının zorluğunda, başlanmamış, her gün değişen dört ders.
+async function renderPicks() {
+  const all = await readyLessons().catch(() => []);
+  if ($('home').hidden) return;
+  const have = new Set(myLessons().map((l) => l.id));
+  const list = dailyPick(all.filter((l) => l.level === makeLevel() && !have.has(l.id)), 4, dayKey());
+  $('picks').hidden = !list.length;
+  $('pickList').replaceChildren(...list.map((l, i) => lessonCard(l, i ? 'row' : 'big')));
+}
+
+const openLibrary = () => { stopAll(); lesson = null; renderLibrary(); };
+
 for (const [id, m] of Object.entries(MODES)) {
-  const b = el('button', 'card'), t = el('span');
-  t.append(el('strong', '', m.title), el('small', '', m.desc));
-  b.append(el('span', 'emoji', m.icon), t);
   const choose = () => {
     if (!settings.key) return openSettings();
     const begin = (topic) => (id === 'reading' ? newLesson(topic) : start(id, topic));
@@ -966,17 +1041,20 @@ for (const [id, m] of Object.entries(MODES)) {
     $('ownInput').value = '';
     $('topicDialog').showModal();
   };
-  b.onclick = id === 'reading' ? renderLibrary : choose;
-  if (id === 'reading') $('ownLesson').onclick = choose;
+  if (id === 'reading') { $('ownLesson').onclick = choose; continue; }
+  const b = el('button', 'mode'), t = el('span');
+  t.append(el('strong', '', m.title), el('small', '', m.desc));
+  b.append(icon(m.icon), t);
+  b.onclick = choose;
   $('modes').append(b);
 }
 
 function fillVoices() {
   const list = voices();
-  $('voice').replaceChildren(...(list.length ? list.map((v) => new Option(v.name, v.voiceURI)) : [new Option('İngilizce ses bulunamadı – Edge veya Chrome ile aç', '')]));
+  $('voice').replaceChildren(...(list.length ? list.map((v) => new Option(v.name, v.voiceURI)) : [new Option('İngilizce ses bulunamadı, Edge veya Chrome ile aç', '')]));
   $('voice').value = list.some((v) => v.voiceURI === settings.voice) ? settings.voice : (list[0]?.voiceURI ?? '');
 }
-const showRate = () => { $('rateVal').textContent = `${Number($('rate').value).toFixed(2)}×`; };
+const showRate = () => { $('rateVal').textContent = `${Number($('rate').value).toFixed(2).replace('.', ',')}×`; };
 
 function openSettings() {
   stopRecording(true);
@@ -1012,7 +1090,7 @@ if (synth) synth.onvoiceschanged = () => { if ($('settings').open) fillVoices();
 
 function applyText() {
   document.body.classList.toggle('hide-text', !settings.showText);
-  $('toggleText').textContent = settings.showText ? 'Yazı açık' : 'Yazı kapalı';
+  face($('toggleText'), settings.showText ? 'eye' : 'eyeoff', settings.showText ? 'Yazı açık' : 'Yazı kapalı');
   $('toggleText').setAttribute('aria-pressed', settings.showText);
 }
 $('toggleText').onclick = () => {
@@ -1026,12 +1104,20 @@ document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => b.c
 $('openSettings').onclick = $('setupBtn').onclick = openSettings;
 $('ownText').onsubmit = (e) => { e.preventDefault(); const v = $('ownInput').value.trim(); if (v) newLesson(null, v); };
 $('back').onclick = goBack;
+$('brand').onclick = leave;
+$('navRead').onclick = $('allLessons').onclick = openLibrary;
 $('resumeLesson').onclick = () => { const l = myLessons().find((x) => !isComplete(x)); if (l) openLesson(l); };
-$('resume').onclick = () => {
+$('resume').onclick = async () => {
   if (!settings.key) return openSettings();
-  session = store.get('current', null);
-  if (!session) return;
-  lesson = (session.lessonId && myLessons().find((l) => l.id === session.lessonId)) || null;
+  const s = store.get('current', null), id = s?.lessonId;
+  if (!s) return;
+  stopAll();
+  const my = opening;
+  const saved = id && (isReady(id) || myLessons().some((l) => l.id === id));
+  const l = saved ? await fullLesson({ id, reads: {}, done: {} }).catch(() => null) : null;
+  if (my !== opening) return;
+  lesson = l;
+  session = s;
   openChat();
 };
 $('mic').onclick = () => (state === 'recording' ? stopRecording() : startRecording());

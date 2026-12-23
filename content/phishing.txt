@@ -1,0 +1,167 @@
+@ cyber | 2 | Kapalı bir zarfın köşesine takılmış olta iğnesi
+
+# 4 | Stop Before You Click
+Your phone makes a sound. It is a message from your bank: "There is a problem with your card. Click here in the next ten minutes, or we will close your account."
+Your heart beats faster. You want to click. Stop! This is probably not your bank. It is a trick, and the name of this trick is phishing. The thief is fishing, and you are the fish.
+How can you know? Look at three things. First, the message wants you to hurry. Second, it asks for your password or your card number. A real bank does not do that. Third, the address looks a little strange.
+What should you do? Do not click and do not answer. Take a deep breath, find the real phone number of your bank, and call it. If the problem is real, they will know. Most of the time, there is no problem at all.
+= message | n | ˈmesɪdʒ | words that you send to someone | mesaj | I got a message from my sister.
+= card | n | kɑːrd | a small piece of plastic for paying | kart | Can I pay by card?
+= trick | n | trɪk | something you do to fool a person | hile, oyun | It was a trick to get my money.
+= hurry | v | ˈhɜːri | to do something quickly | acele etmek | We must hurry, or we will be late.
+= breath | n | breθ | the air that goes in and out of your body | nefes | Take a deep breath before you speak.
+= real | adj | riːl | true and not fake | gerçek | Is this a real diamond?
+? What does the message say about the card?
+? Which three things show that it is a trick?
+? What should you do after such a message?
+! Do you get strange messages on your phone? What do they say?
+! What do you do when somebody wants you to hurry?
+! Who do you call when you have a problem with your phone or bank?
+! Do you read messages slowly or very fast?
+* Why do these tricks still work?
+* Who needs more help with this problem: young people or old people?
+* What should banks do to protect people?
+* Is it safe to do everything on one phone?
+
+# 5 | The Boss Needs Gift Cards
+It is Emma's second week at her new job. At four o'clock, she gets a message from the manager of the company. "I am in a meeting and cannot talk," it says. "Please buy five gift cards for our customers and send me the codes. I will pay you back tonight. Keep it quiet, it is a surprise."
+Emma wants to make a good impression, so she puts on her coat. At the door, she meets a colleague and tells him about it. He laughs, but in a friendly way. The same message came to him last year.
+The manager did not write it. A thief found the names of the company's workers on the internet and chose Emma because she was new. New people are often afraid to ask questions.
+Gift cards are popular with thieves because the codes work like cash. After you send them, you cannot get the money back.
+Now Emma has a simple rule. When a strange request comes in one way, she checks it in another way. One short phone call is enough.
+= manager | n | ˈmænɪdʒər | a person who leads a team or a company | yönetici | The manager starts work at eight.
+= code | n | koʊd | a group of numbers or letters with a purpose | kod | Enter the code to open the door.
+= impression | n | ɪmˈpreʃən | what people think when they see or meet you | izlenim | Clean shoes make a good impression.
+= afraid | adj | əˈfreɪd | feeling fear | korkan, çekinen | Do not be afraid to make mistakes.
+= cash | n | kæʃ | money in coins and paper | nakit | This shop only takes cash.
+= request | n | rɪˈkwest | when you ask for something | istek, rica | I have a small request.
+? What did the message ask Emma to do?
+? Why did the thief choose Emma?
+? What rule does Emma have now?
+! How did you feel in the first weeks of a new job or school?
+! Do you find it easy to ask your boss or teacher a question?
+! Have you ever saved someone from a mistake?
+! What do you do when a request seems strange?
+* Why are new people often afraid to ask questions?
+* What information about workers should a company show on its website?
+* How can a manager make it easy for people to say no?
+* Is it better to be too careful or too trusting at work?
+
+# 6 | It Has Nothing to Do with Intelligence
+People who lose money to online tricks often say the same thing afterward: "I feel so stupid." They shouldn't. Doctors, lawyers, and even computer experts have made the same mistake.
+The reason is that these messages are not written for the clever part of the brain. They are written for the fast part. Fear says that your account will be closed. Curiosity says that somebody has shared a photo of you. Hope says that a package is waiting. If the feeling is strong enough, the finger moves before the brain wakes up.
+Timing matters as well. A fake message about a delivery is easy to ignore on a normal day. If you really ordered shoes yesterday, it suddenly looks perfectly natural. The thieves do not know about your shoes. They simply send the message to a million people, and for a few thousand of them, it arrives at the right moment.
+So the best protection is not a higher IQ but a small habit. When a message makes you feel something strongly, treat that feeling as an alarm. Put the phone down, finish your tea, and look again. Most traps look much less convincing after five minutes.
+= stupid | adj | ˈstuːpɪd | not intelligent or not sensible | aptal | There are no stupid questions in this class.
+= curiosity | n | ˌkjʊriˈɑːsəti | the feeling of wanting to know something | merak | Curiosity is the best teacher.
+= delivery | n | dɪˈlɪvəri | the act of bringing something to a place | teslimat | The delivery came two days late.
+= ignore | v | ɪɡˈnɔːr | to pay no attention to something | görmezden gelmek | Do not ignore this warning.
+= protection | n | prəˈtekʃən | something that keeps you safe | koruma | A hat gives protection from the sun.
+= convincing | adj | kənˈvɪnsɪŋ | making you believe that something is true | inandırıcı | His excuse was not very convincing.
+? Which feelings do these messages try to create?
+? Why can a fake delivery message look natural to some people?
+? What habit does the writer recommend?
+! When do you act too fast: when you are happy, angry, or tired?
+! What kind of message would you find hard to ignore?
+! Do you ever wait before you answer an important message?
+! How would you comfort a friend who lost money to a trick?
+* Why do victims often feel ashamed instead of angry?
+* Is it possible to train our feelings?
+* Do advertisements use the same methods as thieves?
+* Should people talk openly about being tricked? Why?
+
+# 7 | Anatomy of a Fake Email
+Let's take apart a message that looks perfectly ordinary. "Dear Customer, we were unable to deliver your package. Please confirm your address and pay a small fee of $1.99 within 24 hours." It has a familiar logo, and the price is almost nothing. So what gives it away?
+Start with the greeting. A company that is holding your package normally knows your name. Next, look at the deadline. Real businesses do set time limits, but criminals depend on them, since a hurried reader doesn't look twice.
+Then check the sender. The displayed name can be anything, so open the full address and read it from right to left. What counts is the part just before the last dot. A word like "delivery" at the beginning of an address proves nothing, because anyone can put it there.
+Now think about the fee. Nobody gets rich from $1.99. The payment is only bait, and the real prize is the card number you type to send it. Small amounts work better than large ones because they do not set off any alarms in our heads.
+Finally, step back and ask the most useful question of all: was I expecting this? If the answer is no, don't use any link or number in the message. Go to the company's website yourself. It takes one extra minute, and it beats spending an afternoon on the phone with your bank.
+= take apart | pv | teɪk əˈpɑːrt | to separate something into its parts | parçalarına ayırmak | He likes to take apart old radios.
+= fee | n | fiː | money that you pay for a service | ücret | There is a small fee for parking.
+= give away | pv | ɡɪv əˈweɪ | to show something that was meant to be secret | ele vermek | Your smile will give away the surprise.
+= deadline | n | ˈdedlaɪn | the time by which something must be done | son tarih | The deadline is next Thursday.
+= bait | n | beɪt | something used to attract and catch someone | yem | The free phone was only bait.
+= set off | pv | set ɔːf | to make an alarm or a reaction start | (alarm) çalıştırmak, tetiklemek | Burning toast can set off the alarm.
+? What is suspicious about the greeting in the message?
+? Which part of a web address really matters?
+? Why do criminals ask for such a small fee?
+! What was the last suspicious message you received?
+! How carefully do you check who sent you an email?
+! Do small payments make you less careful?
+! Which of these tips would you teach to your parents?
+* Why are criminals so interested in human behavior?
+* Should email programs block more messages, even if they lose some real ones?
+* Will artificial intelligence make fake messages impossible to recognize?
+* Is it the duty of companies to teach customers about these tricks?
+
+# 8 | The Invoice That Fooled Two Giants
+Between 2013 and 2015, two of the most powerful technology companies in the world, Google and Facebook, paid more than a hundred million dollars to a man they had never done business with. He had not broken into their networks. He had sent them invoices.
+The man, who came from Lithuania, had noticed that both companies bought equipment from a large manufacturer in Asia. He registered a firm with the same name in another country, opened bank accounts for it, and had convincing emails, contracts, and letters prepared. The bills looked routine. Since genuine payments of that size were made to the real supplier regularly, nobody was alarmed.
+The scheme was eventually uncovered, much of the money was recovered, and in 2019 a court in New York sentenced him to five years in prison. What remains interesting is how little technology was involved. The weak point was not a computer but a procedure.
+This type of crime is now one of the most expensive in the world, although it rarely makes headlines. Small businesses are frequent victims. A message arrives, apparently from a regular supplier, announcing that its bank details have changed. The next invoice is paid as usual, only into a stranger's account.
+The best defense is almost embarrassingly old-fashioned. Whenever bank details change, someone picks up the phone and calls a number that was already on file, never the one given in the message. Good procedures should not rely on people being suspicious all day. They should make the safe action the ordinary one.
+= invoice | n | ˈɪnvɔɪs | a document asking for payment | fatura | The invoice must be paid within thirty days.
+= register | v | ˈredʒɪstər | to put a name on an official list | kaydettirmek | You need to register your company first.
+= scheme | n | skiːm | a clever and often dishonest plan | düzen, dolap | The police uncovered the whole scheme.
+= recover | v | rɪˈkʌvər | to get back something that was lost | geri almak | The bank managed to recover the money.
+= procedure | n | prəˈsiːdʒər | the official or usual way of doing something | prosedür, yöntem | What is the procedure for returning a product?
+= apparently | adv | əˈperəntli | as it seems, though it may not be true | görünüşe göre | Apparently, the shop is closed on Mondays.
+? How did the man manage to look like a real supplier?
+? Why was nobody alarmed by the size of the payments?
+? What should happen whenever bank details change?
+! How are important payments checked where you work?
+! Have you ever paid for something that you later regretted?
+! Would you feel uncomfortable calling someone just to double-check?
+! What everyday procedures do you think are actually useful?
+* Why are large, clever organizations often fooled in simple ways?
+* Should the employees who made the payments be punished?
+* Do strict procedures protect us, or do they slow everything down?
+* Why do we admire some clever criminals in films and books?
+
+# 9 | The Man Who Sold the Eiffel Tower
+In 1925, a gentleman with impeccable manners invited several scrap metal dealers to one of the finest hotels in Paris. He introduced himself as a government official and lowered his voice. The Eiffel Tower, he confided, had become too costly to maintain. It was to be sold for its iron, and the matter was so sensitive that it must not leave the room.
+The gentleman was Victor Lustig, a professional swindler. According to the story that made him famous, he collected a handsome sum from one of the dealers and disappeared. The victim, once he realized the truth, was too mortified to go to the police. Lustig is even said to have returned to Paris to try selling the tower a second time.
+What is striking is how modern his methods seem. Newspapers had been discussing the cost of repairs, so his tale rested on a fragment of truth. He borrowed the trappings of authority: an official letterhead, an elegant address, an air of mild impatience. He imposed secrecy, which kept his targets from comparing notes. And he offered a bargain that would vanish if they hesitated.
+Strip away the top hat and you have the average fraudulent email. The logo has replaced the letterhead, and the countdown timer does the work of the lowered voice. The technology of deception has been transformed beyond recognition, whereas the psychology has barely moved an inch.
+This is oddly reassuring. We cannot keep pace with every new gadget in the criminal's toolbox, but we do not have to. It is enough to recognize the old tune. When someone claims authority, demands silence, and insists on speed, it hardly matters whether the voice comes from a hotel lounge or a smartphone.
+= impeccable | adj | ɪmˈpekəbəl | perfect, without any faults | kusursuz | She arrived in an impeccable black suit.
+= confide | v | kənˈfaɪd | to tell someone a secret | sır vermek | He would confide only in his brother.
+= mortified | adj | ˈmɔːrtɪfaɪd | extremely embarrassed | yerin dibine girmiş | I was mortified when my phone rang in the theater.
+= impose | v | ɪmˈpoʊz | to force people to accept something | dayatmak | They decided to impose a strict rule of silence.
+= deception | n | dɪˈsepʃən | the act of making someone believe a lie | aldatma | The whole offer was a clever deception.
+= keep pace | phr | kiːp peɪs | to move or change as fast as something else | ayak uydurmak | Schools struggle to keep pace with technology.
+? Why did the dealers believe Lustig's story?
+? Why did the victim not go to the police?
+? Which three signs form the "old tune" of a fraud?
+! Have you ever received an offer that was too good to be true?
+! Do elegant clothes or fine manners make you trust people more?
+! Would you tell others if you had been fooled as badly as the dealer?
+! What is the cleverest trick you have ever heard of?
+* Why do stories about swindlers fascinate us?
+* Is it healthy for a society to respect authority without question?
+* Has technology made people easier or harder to deceive?
+* Why does shame help criminals more than any tool?
+
+# 10 | The Cost of Suspicion
+Every warning about fraud ends with the same counsel: be suspicious. Trust no message, doubt every caller, verify before you believe. As advice to an individual it is unimpeachable. As a principle for a society it deserves a second look, for suspicion, like any other form of protection, has to be paid for.
+Think of how much of ordinary life runs on credit in the oldest sense of the word. We hand our keys to a neighbor, eat what a stranger has cooked, and board aircraft without asking to inspect the engines. Economists have long observed that where people broadly trust one another, contracts are shorter, business is quicker, and institutions function with less friction. Take that trust away and everything still works, but at the pace of a border crossing.
+Fraud therefore steals twice. The first theft is the money, and it can sometimes be recovered. The second is subtler: a genuine charity finds its letters unopened, a hospital's call goes unanswered, and an honest foreigner asking for directions meets a wary face. Not only do criminals enrich themselves; they also poison a well from which everyone drinks.
+What, then, would a reasonable person do? It helps to distinguish trust in people from trust in channels. I can believe that my colleague is honest while declining to believe that this particular message comes from her. Checking is no insult to her character. Rather, it protects her name from being borrowed.
+Were we to build that distinction into our tools and our manners, verification might lose its accusing tone. A quick call to confirm would seem no colder than locking the front door at night, something we do without thinking ill of a single person in the street.
+= counsel | n | ˈkaʊnsəl | advice (formal) | öğüt, nasihat | He was grateful for her wise counsel.
+= friction | n | ˈfrɪkʃən | difficulty or tension that slows things down | sürtüşme, pürüz | There was some friction between the two teams.
+= wary | adj | ˈweri | careful because of possible danger | temkinli, ihtiyatlı | Be wary of offers that sound too good.
+= enrich | v | ɪnˈrɪtʃ | to make someone or something richer | zenginleştirmek | Travel can enrich your life.
+= decline | v | dɪˈklaɪn | to politely refuse to do something | nazikçe reddetmek | I had to decline the invitation.
+= distinction | n | dɪˈstɪŋkʃən | a clear difference between two things | ayrım | There is a distinction between being alone and being lonely.
+? Why does the writer say that suspicion has a cost?
+? In what sense does fraud steal twice?
+? How can trust in people be separated from trust in channels?
+! Do you generally trust people you have just met?
+! Has a bad experience ever made you more suspicious than before?
+! When did you last rely completely on a stranger?
+! Would you be offended if a colleague called to check your message?
+* Can a society recover its trust once it has been lost?
+* Are small communities more trusting than big cities? Why?
+* Is it naive to trust institutions, or is it necessary?
+* What could make verification feel polite rather than hostile?

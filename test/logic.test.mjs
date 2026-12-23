@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, splitParagraphs, STEPS, isComplete, upsertLesson, CATEGORIES, LEVELS, lessonPrompt } from '../public/logic.js';
+import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, knownWords, splitParagraphs, STEPS, isComplete, upsertLesson, CATS, LEVELS, lessonPrompt, slim, dailyPick } from '../public/logic.js';
+import { build } from '../tools/build-lessons.mjs';
 test('partialString', () => {
   assert.deepEqual(partialString('{"reply":"He said \\"hi\\"', 'reply'), { text: 'He said "hi"', done: false });
   assert.deepEqual(partialString('{"reply":"a\\', 'reply'), { text: 'a', done: false });
@@ -53,18 +54,37 @@ test('splitParagraphs', () => {
   assert.ok(out.length > 1 && out.every((p) => p.length <= 701));
   assert.equal(out.join(' '), long);
 });
+test('knownWords çekimli ve araya söz girmiş hâlleri bulur', () => {
+  const on = (text, word, pos) => knownWords(text, [{ word, pos }]).filter((x) => x.known).map((x) => x.t).join(' ');
+  assert.equal(on('He carried two bags and carries more.', 'carry', 'verb'), 'carried carries');
+  assert.equal(on('The caterer has a cat; the cat’s asleep.', 'cat', 'noun'), 'cat cat’s');
+  assert.equal(on('They ruled it out. A rule is a rule.', 'rule out', 'phrasal verb'), 'ruled out');
+  assert.equal(on('She made up her mind.', 'make up your mind', 'phrase'), 'made up her mind');
+  assert.equal(on('He looked. Up there it was dark.', 'look up', 'phrasal verb'), '');
+  const text = 'A “quoted”, well-known thing…';
+  assert.deepEqual(knownWords(text, []).map((x) => x.t), markWords(text, []).map((x) => x.t));
+});
 test('hazır dersler eksiksiz', () => {
-  const pub = new URL('../public/', import.meta.url);
-  const list = JSON.parse(readFileSync(new URL('lessons.json', pub), 'utf8'));
-  assert.equal(new Set(list.map((l) => l.id)).size, list.length);
-  const sw = readFileSync(new URL('sw.js', pub), 'utf8');
-  for (const l of list) {
-    assert.ok(existsSync(new URL(`img/${l.id}.svg`, pub)) && sw.includes(`'${l.id}'`), l.id);
-    assert.ok(l.id.startsWith('r-') && l.title && l.topic && l.article.length >= 4, l.id);
-    assert.ok(l.vocabulary.length === 6 && l.vocabulary.every((v) => v.length === 6 && v.every(Boolean)), l.id);
-    assert.ok(CATEGORIES.includes(l.topic) && LEVELS[l.level], l.id);
-    assert.ok(l.questions.length === 3 && l.discussion.length === 4 && l.further.length === 4, l.id);
-  }
+  const pub = new URL('../public/', import.meta.url), { errors, notes, lessons, files } = build();
+  assert.deepEqual([...errors, ...notes], []);
+  for (const [name, text] of Object.entries(files)) assert.ok(readFileSync(new URL(`lessons/${name}`, pub), 'utf8') === text, `lessons/${name} eski; önce: node tools/build-lessons.mjs`);
+  for (const c in CATS) for (const n in LEVELS) assert.ok(lessons.filter((l) => l.cat === c && l.level === Number(n)).length >= 5, `${c} ${n}`);
+  const cached = new Function('self', `${readFileSync(new URL('sw.js', pub), 'utf8')}; return FILES;`)({ addEventListener() {} });
+  for (const f of cached) assert.ok(existsSync(new URL(f, pub)), f);
+  for (const name in files) assert.ok(cached.includes(`lessons/${name}`), name);
+  for (const { pic } of lessons) assert.ok(cached.includes(`img/${pic}-s.webp`) && existsSync(new URL(`img/${pic}.webp`, pub)), pic);
+});
+test('günün dersleri: aynı gün aynı, kategorileri farklı', () => {
+  const list = build().lessons.map((l) => ({ id: l.id, topic: CATS[l.cat] })), ids = (day) => dailyPick(list, 4, day).map((l) => l.id);
+  assert.deepEqual(ids('2026-12-23'), ids('2026-12-23'));
+  assert.notDeepEqual(ids('2026-12-23'), ids('2026-12-24'));
+  assert.equal(new Set(dailyPick(list, 4, 'x').map((l) => l.topic)).size, 4);
+  assert.equal(dailyPick(list.slice(0, 2), 4, 'x').length, 2);
+});
+test('hazır dersin yalnızca ilerlemesi saklanır', () => {
+  const l = { id: 'r-a', at: 1, title: 'T', topic: 'X', level: 4, reads: {}, done: { article: true }, doneAt: {}, article: ['P'], vocabulary: [] };
+  assert.ok(!('article' in slim(l)) && slim(l).done.article);
+  assert.equal(slim({ ...l, id: 'g-1' }).article[0], 'P');
 });
 test('her seviyenin promptu farklı', () => {
   assert.deepEqual(Object.keys(LEVELS).map(Number), [4, 5, 6, 7, 8, 9, 10]);

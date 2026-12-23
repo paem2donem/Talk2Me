@@ -1,0 +1,168 @@
+@ ai | 3 | Uzun bir masada yan yana çalışan insanların elleri ve bilgisayarları
+
+# 4 | A Gift from People You Never Met
+You open your laptop, visit a website, and watch a video. Many programs help you do this. Here is a nice surprise: some of the most important ones are free, and strangers made them.
+These programs are called open source. Everyone can see how they work. If you know how to code, you can look inside, fix a problem, and share your work with the world.
+Why do people do this? Some want to learn. Some need the program for their own job. And many people just enjoy it. They like to make something useful and work with friends from other countries.
+You do not have to write code to help. You can report a problem, translate a page into Turkish, or make the instructions easier to read. So the next time you use a free program, remember that somebody gave you a gift. Maybe you can give a small one back.
+= stranger | n | ˈstreɪndʒər | a person you do not know | yabancı, tanımadık kişi | A stranger helped me at the station.
+= share | v | ʃer | to let other people use or see something | paylaşmak | We share our photos with the family.
+= enjoy | v | ɪnˈdʒɔɪ | to like doing something | keyif almak | I enjoy cooking on weekends.
+= useful | adj | ˈjuːsfəl | helpful for doing something | yararlı | This map is very useful.
+= translate | v | trænzˈleɪt | to change words into another language | çevirmek | Can you translate this letter for me?
+= gift | n | ɡɪft | something you give to a person | hediye | This watch was a gift from my father.
+? What does "open source" mean?
+? Why do people work on these programs?
+? How can you help if you do not write code?
+! Which free programs or apps do you use every day?
+! Did a stranger ever help you? What happened?
+! What useful thing can you teach to other people?
+! Do you like to work alone or with other people?
+* Why do people work without money?
+* Is a free program always as good as a paid one?
+* What other things could people make together and share?
+* Should companies pay the people who make free programs?
+
+# 5 | Just a Hobby
+In 1991, a 21-year-old student in Helsinki sat in his room and worked on a personal project. His name was Linus Torvalds. He wanted to build an operating system, which is the main program that makes a computer work.
+He wrote a short message on the internet and asked other people what they thought. He explained that it was only a hobby and that it would never be big or professional.
+He was very wrong about that. Programmers in many countries liked the idea, so they tested the system, sent him corrections, and added new parts. The project got the name Linux.
+Today, Linux runs most of the servers behind the internet. It is also inside every Android phone, and it is used in cars, televisions, and even on Mars, where it helped a small helicopter fly.
+Torvalds did not plan all this. He made something for himself, showed it to others early, and welcomed their help. Sometimes a big thing starts because someone is brave enough to share a small, unfinished one.
+= project | n | ˈprɑːdʒekt | a planned piece of work | proje | Our school project took three weeks.
+= hobby | n | ˈhɑːbi | something you do for fun in your free time | hobi | Her hobby is taking pictures of birds.
+= correction | n | kəˈrekʃən | a change that makes something right | düzeltme | The teacher wrote one correction on my paper.
+= add | v | æd | to put something together with other things | eklemek | Please add my name to the list.
+= brave | adj | breɪv | not afraid to do difficult things | cesur | It was brave of you to speak first.
+= unfinished | adj | ʌnˈfɪnɪʃt | not complete | bitmemiş | There is an unfinished letter on his desk.
+? What did Linus Torvalds want to build?
+? What did he write about his project in his message?
+? Where is Linux used today?
+! What hobbies do you have?
+! Do you show people your work before it is finished?
+! What personal project would you like to start?
+! Have you ever made something that became bigger than you planned?
+* Can a hobby become a good job? What are the dangers?
+* Why did so many people help him without money?
+* Is it better to work slowly in secret or to share early?
+* What small ideas changed the world, in your opinion?
+
+# 6 | The Encyclopedia That Should Not Work
+When Wikipedia appeared in January 2001, many experts thought it was a joke. An encyclopedia that anyone could edit, without a degree or even a real name, sounded like a recipe for chaos.
+Before that, encyclopedias were written by specialists and printed in heavy books. They were expensive, and they started to get old as soon as they left the factory. Wikipedia turned the process around: publish first, then improve forever.
+Of course, there were problems. People added false information, silly jokes, and advertisements. However, there were always more volunteers who wanted to repair the pages than people who wanted to damage them. Bad changes on popular articles are often removed within minutes, sometimes by simple computer programs that never sleep.
+Today it exists in more than three hundred languages, and it is one of the most visited websites in the world. It is still not perfect. Some subjects are covered badly, and a page can be wrong on the day you read it.
+That is why teachers give good advice when they say that Wikipedia is a place to start, not a place to stop. Read the article, then follow the links at the bottom of the page.
+= edit | v | ˈedɪt | to change and improve a text | düzenlemek | Could you edit my report before Monday?
+= recipe | n | ˈresəpi | instructions for cooking, or a situation likely to cause something | tarif; bir sonuca götüren durum | No sleep and too much coffee is a recipe for trouble.
+= publish | v | ˈpʌblɪʃ | to make a text available to the public | yayımlamak | They will publish her first book in May.
+= volunteer | n | ˌvɑːlənˈtɪr | a person who works without being paid | gönüllü | A volunteer showed us around the museum.
+= damage | v | ˈdæmɪdʒ | to harm something | zarar vermek | Heavy rain can damage the roof.
+= remove | v | rɪˈmuːv | to take something away | kaldırmak | Please remove your shoes at the door.
+? Why did many experts think Wikipedia was a joke?
+? What happens to bad changes on popular pages?
+? How should students use Wikipedia, according to the text?
+! How often do you use Wikipedia, and in which language?
+! Which subject could you write a good article about?
+! Did you have printed encyclopedias at home or at school?
+! What do you do when two websites give different information?
+* Can a large group of amateurs know more than one expert?
+* Why do people spend their free time correcting mistakes on the internet?
+* Should information always be free?
+* How will chatbots change websites like Wikipedia?
+
+# 7 | Your First Contribution
+Many programmers dream of contributing to a famous open-source project, but the idea can be intimidating. Thousands of people will be able to see your code. What if it is terrible? What if somebody important tells you so?
+Experienced contributors usually give the same advice: start with something small and boring. Fix a spelling mistake in the instructions. Add a missing example. Answer a question from a confused beginner. These jobs rarely attract attention, yet the people who run the project notice them because they save time.
+Before you touch anything, spend an evening just looking around. Read the rules for contributors, follow a few old discussions, and get a feeling for how people talk to each other. Every project has its own culture. A proposal that fits in is far more likely to be accepted.
+Then comes the hard part: feedback. Your first change may come back with twelve comments, and it is easy to take them personally. Try not to. In a healthy project, detailed criticism is a compliment. Someone has read every line you wrote and thinks it is worth improving.
+The rewards go beyond the code itself. You learn to explain your ideas in writing, to disagree politely, and to work with people you have never met. Employers may ask about your technical skills, but these are the habits they are really hoping to find.
+= contribute | v | kənˈtrɪbjuːt | to give something to help a group or project | katkıda bulunmak | Everyone can contribute to the discussion.
+= intimidating | adj | ɪnˈtɪmɪdeɪtɪŋ | making you feel nervous or less confident | göz korkutucu | His serious face can be intimidating.
+= attract | v | əˈtrækt | to make someone interested in something | çekmek, cezbetmek | Bright colors attract attention.
+= proposal | n | prəˈpoʊzəl | a formal suggestion or plan | öneri, teklif | The board accepted our proposal.
+= fit in | pv | fɪt ɪn | to match or belong naturally to a group or place | uyum sağlamak | It took him a month to fit in at the new office.
+= compliment | n | ˈkɑːmpləmənt | words or actions that show you admire someone | iltifat | She gave me a compliment on my English.
+? Why does the first contribution feel intimidating?
+? What should you do before you change anything?
+? Why is detailed criticism called a compliment?
+! How do you usually react to criticism of your work?
+! What small, boring tasks do you do that help other people?
+! Have you ever joined a group and tried to learn its unwritten rules?
+! What would you like to be better at: writing, coding, or explaining?
+* Should volunteer work count as professional experience?
+* Why are some online communities friendly and others unpleasant?
+* Is it easier to be honest with strangers than with colleagues?
+* How can experts make beginners feel welcome?
+
+# 8 | Eleven Lines of Code
+One afternoon in March 2016, software projects all over the world suddenly stopped working. Developers at large companies stared at the same mysterious message: a component named left-pad could not be found. Most of them had never heard of it.
+The missing piece was almost absurdly small. It contained eleven lines of code, and all it did was add spaces or other characters to the beginning of a text until it reached a certain length. A capable student could write it in a few minutes. Yet it was used by other packages, which were used by others in turn, until thousands of projects relied on it without knowing.
+Its author had not been hacked. He had been involved in a dispute with a company over the name of a different package. When the platform that hosted his work sided with the company, he removed everything he had published there. He was within his rights, and he probably had no idea what would follow.
+The platform restored the code within hours and later changed its rules so that popular packages could no longer simply vanish. The immediate damage was repaired quickly, but the embarrassment lasted longer.
+Modern software is assembled rather than written. Developers borrow thousands of small parts, much as a car maker buys screws and lamps from suppliers. This saves an enormous amount of time. It also means that a wall may be resting on a brick nobody has ever looked at. Sometimes it takes a sudden gap to reveal what was holding everything up.
+= component | n | kəmˈpoʊnənt | one of the parts of a system or machine | bileşen | Every component is tested twice.
+= absurdly | adv | əbˈsɜːrdli | to a degree that seems ridiculous | gülünç derecede | The tickets were absurdly expensive.
+= rely on | pv | rɪˈlaɪ ɑːn | to need or trust someone or something | güvenmek, bel bağlamak | We rely on volunteers for this event.
+= dispute | n | dɪˈspjuːt | a serious disagreement | anlaşmazlık | The two companies settled their dispute.
+= restore | v | rɪˈstɔːr | to bring something back to how it was before | geri getirmek, onarmak | It took all night to restore the service.
+= supplier | n | səˈplaɪər | a company that provides goods to another company | tedarikçi | Our main supplier is based in Italy.
+? What did the left-pad code do?
+? Why did its author remove it?
+? What does the image of the brick in the wall mean?
+! What do you rely on every day without thinking about it?
+! Has a small missing thing ever stopped you from doing something big?
+! Would you have removed your work if you had been in the author's place?
+! Do you prefer to build things yourself or to use ready-made parts?
+* Who should control work that a person has published for free?
+* Is it risky or smart to depend on the work of strangers?
+* How can a company discover its hidden weak points?
+* Do small contributors have too little power or too much?
+
+# 9 | Who Pays for Free?
+In the spring of 2014, a serious flaw was discovered in OpenSSL, a library that protected a large share of the world's encrypted web traffic. The technical details were alarming enough. More alarming still was the discovery that this vital piece of infrastructure was maintained by a mere handful of people, only one of whom was working on it full-time.
+The episode exposed an awkward truth. Open-source software is free in the way that a public park is free: nobody pays at the gate, but somebody must still cut the grass. Companies worth billions build their products on code maintained in the evenings by volunteers, who are thanked mainly in the form of complaints.
+Many of these maintainers began for the sheer pleasure of it. What wears them down is seldom the programming itself. It is the endless stream of requests from strangers who have come to treat a gift as a service, complete with deadlines and outrage. Burnout is common, and when a maintainer quietly walks away, there is often nobody waiting to take over.
+Various remedies have been tried, from donations and paid support to foundations financed by large firms. Each helps a little, and each has its drawbacks. Money can keep a project alive, yet it can also change whose wishes count.
+Perhaps the first step is simply arithmetic. If a business were asked to list every free component it depends on, and to estimate what a week without each would cost, the case for contributing would make itself. Generosity is admirable, but it was never designed to carry this much weight alone.
+= flaw | n | flɔː | a fault or weakness in something | kusur, açık | There is a serious flaw in this argument.
+= vital | adj | ˈvaɪtəl | extremely important and necessary | hayati | Clean water is vital for the whole region.
+= mere | adj | mɪr | used to emphasize how small or unimportant something is | sadece, yalnızca | A mere two people came to the meeting.
+= wear down | pv | wer daʊn | to make someone gradually lose energy or strength | yıpratmak | Constant noise can wear down anyone.
+= remedy | n | ˈremədi | a way of solving a problem | çare, çözüm | There is no quick remedy for this problem.
+= drawback | n | ˈdrɔːbæk | a disadvantage | dezavantaj, sakınca | The only drawback is the price.
+? What did the flaw in 2014 reveal about OpenSSL?
+? Why does the writer compare open source to a public park?
+? What wears maintainers down, according to the text?
+! Have you ever done a favor that people began to treat as your duty?
+! Would you pay for something that you can also get for free?
+! How do you react when you feel that your work is not appreciated?
+! Which free service would you miss most if it disappeared?
+* Should governments fund software in the same way they fund roads?
+* Does payment spoil the pleasure of voluntary work?
+* What do profitable companies owe to volunteers?
+* Is burnout a personal problem or a sign of a badly organized system?
+
+# 10 | The Commons That Refused to Collapse
+In 1968, the ecologist Garrett Hardin published an essay whose title has haunted economics ever since: the tragedy of the commons. Picture a pasture open to all, he wrote. Each herdsman gains by adding one more animal, while the damage is shared by everyone; ruin is therefore only a matter of time. The logic seemed airtight, and it left just two exits, private ownership or control by the state.
+Elinor Ostrom, who would become the first woman to win the Nobel Prize in economics, did something rather unfashionable. She went and looked. In Swiss alpine villages, along Spanish irrigation canals, and among the fishermen of Alanya on the Turkish coast, she found communities that had looked after shared resources for generations. In Alanya, fishing spots were allotted by drawing lots and then rotated day by day, so that everyone had a turn at the best waters, and cheating was easily noticed by the next in line.
+Her conclusion was not that people are angels. It was that cooperation has an architecture. Commons endure where boundaries are clear, where those affected help to shape the rules, and where breaches are met with mild penalties at first rather than exile.
+Open-source software offers a curious test of these ideas, for code is a pasture that no amount of grazing can wear bare. Copying it deprives nobody. What can be exhausted is the attention of those who tend it, and here Hardin's gloom regains some of its force. Rarely does a project die because too many people used it; far more often it withers because too few looked after it.
+Between the cynic, who expects selfishness, and the romantic, who counts on kindness, Ostrom occupies firmer ground. Trust, in her account, is neither a miracle nor an accident. It is something people build, clause by clause, and then have to maintain.
+= airtight | adj | ˈertaɪt | having no weak points | kusursuz, açık vermeyen | Her alibi was airtight.
+= allot | v | əˈlɑːt | to give someone a share of something | tahsis etmek, pay etmek | The council will allot a garden to each family.
+= endure | v | ɪnˈdʊr | to continue to exist for a long time | sürmek, dayanmak | Great stories endure for centuries.
+= breach | n | briːtʃ | an act of breaking a rule or an agreement | ihlal | This is a clear breach of the contract.
+= wither | v | ˈwɪðər | to become weaker and disappear slowly | solmak, sönüp gitmek | Without support, the club will wither.
+= cynic | n | ˈsɪnɪk | a person who believes people act only for selfish reasons | insanların iyi niyetine inanmayan kişi | Only a cynic would doubt her motives.
+? Why did Hardin believe that shared resources would be ruined?
+? How did the fishermen of Alanya share the best spots?
+? In what way is code different from a pasture?
+! What do you share with neighbors or colleagues, and how well does it work?
+! Have you ever helped to create rules for a group?
+! Are you closer to the cynic or to the romantic in the text?
+! How should a group deal with a member who breaks the rules for the first time?
+* Which shared resources of today are in the greatest danger?
+* Are rules made by a community better than rules made by a state?
+* Why do pessimistic theories often sound more intelligent than hopeful ones?
+* Can trust be designed, or does it only grow by itself?

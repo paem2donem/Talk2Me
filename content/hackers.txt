@@ -1,0 +1,168 @@
+@ cyber | 5 | Şeffaf bir asma kilidi maymuncukla açan eller
+
+# 4 | The Good Hacker
+Deniz sits in a quiet office and tries to break into a bank. She tests the website, looks for open doors, and writes down everything that she finds. In the evening she sends her list to the bank, and the bank says, "Thank you!"
+Deniz is a hacker, but she is not a criminal. She has permission. The bank pays her to find problems before a thief finds them.
+It is a little like testing a new lock. You can ask a friend to open it without the key. If your friend can do it in two minutes, you need a better lock.
+Good hackers are curious and patient. They ask strange questions, such as "What happens if I type my name one thousand times?" Most of the time, nothing happens. But sometimes a small hole appears, and somebody can close it. Before every job, Deniz gets a paper that says yes. Without it, she does not touch the keyboard.
+= office | n | ˈɔːfɪs | a place where people work at desks | ofis | My office is on the third floor.
+= criminal | n | ˈkrɪmɪnəl | a person who breaks the law | suçlu | The police caught the criminal.
+= permission | n | pərˈmɪʃən | when someone says that you can do something | izin | You need permission to enter this room.
+= lock | n | lɑːk | a thing that keeps a door closed | kilit | The lock on my door is broken.
+= curious | adj | ˈkjʊriəs | wanting to know new things | meraklı | Children are very curious.
+= patient | adj | ˈpeɪʃənt | able to wait without getting angry | sabırlı | A good teacher is patient.
+? Why does the bank say "thank you" to Deniz?
+? What must Deniz have before she starts a job?
+? What kind of people are good hackers?
+! Would you like to have a job like this? Why?
+! Are you a patient person?
+! What locks do you use at home or on your phone?
+! What strange questions did you ask when you were a child?
+* Is it good to pay people to find problems?
+* What other jobs need curious people?
+* Can a former criminal become a good helper?
+* Why is permission so important in this job?
+
+# 5 | Find a Bug, Win a Bug
+In the early 1980s, a small American software company had a funny idea. It was very proud of its new program, so it made an offer: anyone who found a bug would get a bug. The second bug was a car, the famous Volkswagen Beetle.
+At that time, most companies did not like to talk about their mistakes. If a stranger called and said, "Your product has a problem," they often became angry. This company did the opposite. It asked people to look for problems.
+Today, the idea is very popular. Large companies pay people who find holes in their websites and apps. This is called a bug bounty. A small problem may bring a hundred dollars, and a very dangerous one may bring much more than the price of a car.
+There are rules, of course. You must report the hole quietly, you must not look at other people's data, and you have to wait until the company repairs it.
+For some people, this is now a full-time job. They travel, sleep late, and look for bugs.
+= proud | adj | praʊd | happy about something that you did | gururlu | I am proud of my little brother.
+= offer | n | ˈɔːfər | when you say that you will give or do something | teklif | It was a very good offer.
+= opposite | n | ˈɑːpəzɪt | something completely different | zıt, tam tersi | Hot is the opposite of cold.
+= popular | adj | ˈpɑːpjələr | liked by many people | popüler | This beach is very popular in August.
+= dangerous | adj | ˈdeɪndʒərəs | able to hurt someone or cause harm | tehlikeli | It is dangerous to swim here.
+= repair | v | rɪˈper | to make something broken work again | onarmak | Can you repair my glasses?
+? What did the company offer to people who found a bug?
+? How did most companies react to bad news at that time?
+? What are the rules of a bug bounty?
+! How do you feel when someone finds a mistake in your work?
+! Would you like to work without a boss and an office?
+! What would you like to win in a contest?
+! Are you good at finding small mistakes?
+* Is money the best way to thank people for their help?
+* Why do some companies still hide their problems?
+* What could happen if a hacker sells the information to criminals?
+* Should other jobs, such as building houses, have a "bug bounty," too?
+
+# 6 | The Whistle in the Cereal Box
+In the early 1970s, long-distance phone calls in the United States were very expensive. The phone system was run by one huge company, and it used musical tones to control its own lines. One of those tones, at exactly 2600 hertz, told the system that a line was free.
+Then some curious people made a discovery. A small plastic whistle, which was a free gift in boxes of a breakfast cereal, could produce almost exactly that tone. If you blew it into the phone at the right moment, the system let you do things that only the company was supposed to do.
+These phone explorers built electronic boxes that could play all the secret tones. Two young friends in California, Steve Wozniak and Steve Jobs, made and sold such boxes before they started a company called Apple. Jobs later said that without this adventure there would have been no Apple.
+What they did was illegal, and some of the explorers went to prison. For many of them, though, the calls were never the point. They wanted to understand the largest machine in the world.
+The company had made a simple mistake. It believed that nobody would listen carefully. When a system depends on a secret, somebody will always be curious enough to find it.
+= tone | n | toʊn | a sound with a particular height | ton, ses | Please leave a message after the tone.
+= whistle | n | ˈwɪsəl | a small object that makes a high sound when you blow it | düdük | The referee blew his whistle.
+= produce | v | prəˈduːs | to make something | üretmek | This factory can produce a thousand cars a day.
+= adventure | n | ədˈventʃər | an exciting and unusual experience | macera | Our trip to the desert was a real adventure.
+= illegal | adj | ɪˈliːɡəl | not allowed by law | yasa dışı | It is illegal to park here.
+= depend on | pv | dɪˈpend ɑːn | to need something in order to work | -e bağlı olmak | Our plans depend on the weather.
+? How did the phone company control its lines?
+? Where did the whistle come from?
+? What mistake did the phone company make?
+! How did people in your family call relatives far away in the past?
+! What did you like to take apart or explore as a child?
+! Did you ever collect toys from cereal boxes or snacks?
+! When did curiosity last get you into trouble?
+* Can breaking a rule sometimes lead to something good?
+* Where is the line between curiosity and crime?
+* Why do so many great companies begin with two young friends?
+* Is it better to keep a weakness secret or to talk about it openly?
+
+# 7 | The Ten-Dollar Switch
+On Friday, May 12, 2017, computers around the world began to lock their owners out. A program later known as WannaCry was scrambling files and demanding money to unlock them. In Britain, hospitals had to cancel appointments and send patients elsewhere. Within a day, more than a hundred countries were affected.
+A 22-year-old security researcher in England was supposed to be on vacation that week. When he heard the news, he managed to get hold of a copy of the program and started to examine it. He noticed something odd. Before doing any damage, it tried to contact a website with a long, meaningless address. That address didn't belong to anyone.
+So he bought it, for about ten dollars. It was a routine step; researchers often do this to find out how far an attack has spread. What he did not know was that he had just pulled a plug. As soon as the address existed, new copies of the program contacted it, received an answer, and shut themselves down.
+It was partly luck, as he was the first to admit. But luck tends to visit people who pay attention. He had followed a strange detail that others might have ignored.
+The attack also taught a duller lesson. The weakness it used had been repaired by an update two months earlier. Most of the victims had meant to install it but did not get around to it in time.
+= demand | v | dɪˈmænd | to ask for something in a strong way | talep etmek | The workers demand better conditions.
+= get hold of | phr | ɡet hoʊld əv | to manage to obtain something | ele geçirmek, bulmak | Where can I get hold of a ticket?
+= examine | v | ɪɡˈzæmɪn | to look at something carefully | incelemek | The doctor will examine your knee.
+= meaningless | adj | ˈmiːnɪŋləs | having no meaning | anlamsız | The numbers looked meaningless to me.
+= admit | v | ədˈmɪt | to agree that something is true, often unwillingly | itiraf etmek, kabul etmek | He had to admit that he was wrong.
+= get around to | pv | ɡet əˈraʊnd tuː | to finally find time to do something | (vakit bulup) yapmak | I never get around to cleaning the garage.
+? What did WannaCry do to computers?
+? What strange detail did the researcher notice?
+? Why could many victims have avoided the attack?
+! Do you install updates immediately or put them off?
+! What would you lose if your computer were locked today?
+! Tell me about a time when you were simply lucky.
+! What have you been meaning to do for weeks?
+* Should victims pay criminals to get their files back?
+* Who is responsible when a hospital uses old software?
+* Is luck something we can prepare for?
+* Why do boring tasks such as updates get so little attention?
+
+# 8 | Half a Second
+In March 2024, an engineer named Andres Freund was running some routine tests when he noticed that logging in to his machine was taking about half a second longer than it should. Most people would have shrugged. He was curious enough, or stubborn enough, to find out why.
+The trail led to a small compression tool called XZ, which is included in many versions of Linux. Buried inside its latest release was a carefully disguised back door. Had it spread as intended, it might have given its creator a secret entrance to a vast number of servers across the world.
+More disturbing than the code itself was the way it had arrived there. The project had been maintained for years by one overworked volunteer. A few years earlier, a helpful newcomer had appeared, sending useful improvements. Other accounts, which may have belonged to the same people, complained that progress was too slow and urged the maintainer to accept more help. Gradually the newcomer was trusted with greater responsibility, until he was able to publish new versions himself. The patience was astonishing. The preparation had taken more than two years.
+Nobody knows for certain who was behind it. What is clear is that no firewall would have prevented it, because the target was not a machine but a tired human being who was grateful for a hand.
+The incident is usually told as a story of a narrow escape, and it was one. It is also a story about attention. The entire operation was undone by one person who refused to accept that half a second did not matter.
+= shrug | v | ʃrʌɡ | to raise your shoulders to show you do not know or care | omuz silkmek | He would just shrug and walk away.
+= stubborn | adj | ˈstʌbərn | refusing to give up or change your mind | inatçı | My grandfather was a stubborn man.
+= disguise | v | dɪsˈɡaɪz | to change how something looks in order to hide it | gizlemek, kılık değiştirmek | She tried to disguise her voice.
+= urge | v | ɜːrdʒ | to strongly advise someone to do something | ısrarla teşvik etmek | I urge you to read the contract carefully.
+= astonishing | adj | əˈstɑːnɪʃɪŋ | very surprising | şaşırtıcı | The speed of the change was astonishing.
+= grateful | adj | ˈɡreɪtfəl | feeling thankful | minnettar | We are grateful for your support.
+? What first made the engineer suspicious?
+? How did the newcomer win the maintainer's trust?
+? Why could no firewall have stopped this attack?
+! Do you investigate small problems, or do you ignore them?
+! Have you ever noticed a detail that nobody else saw?
+! Is it easy for you to accept help from strangers?
+! What is the most patient thing you have ever done?
+* How can a volunteer project protect itself without losing its openness?
+* Is it possible to work well with people while staying suspicious of them?
+* Who should look after small tools that everyone depends on?
+* Do we give enough credit to people who prevent disasters?
+
+# 9 | Permission to Break In
+In September 2019, two men were arrested inside a county courthouse in Iowa in the middle of the night. They carried lock-picking tools, and they had set off the alarm. They also had something burglars rarely bring along: a letter explaining that they had been hired to break in.
+Both worked for a security firm that the state's court administration had engaged to test its buildings. The letter was genuine, yet the sheriff was unimpressed. In his view, the building belonged to the county, so the state had no business giving anyone permission to enter it by force. The two spent the night in jail, and it was months before the charges against them were finally dropped.
+The affair caused consternation among penetration testers, people whose profession consists of doing, by invitation, what others are jailed for. Technically, there may be no difference at all between an attack and a test. The same tools are used, the same weaknesses exploited, the same adrenaline released. All that separates one from the other is consent, and consent turns out to be a slippery thing. Who precisely can give it? For which rooms, which hours, which methods?
+Responsible testers therefore spend a surprising share of their time on paperwork. They define the boundaries, agree on emergency contacts, and decide in advance what will happen if they stumble upon something they were never meant to see.
+It is hardly the glamorous side of the job, and no film will be made about it. But it holds the key to the whole enterprise. Skill tells you whether a door can be opened. It takes something else, less exciting and considerably rarer, to establish whether you are the one who should open it.
+= engage | v | ɪnˈɡeɪdʒ | to hire someone for a particular job (formal) | (iş için) tutmak | The city will engage an architect for the project.
+= consternation | n | ˌkɑːnstərˈneɪʃən | shock and worry | şaşkınlık, telaş | The news caused consternation in the office.
+= consent | n | kənˈsent | permission or agreement | rıza, onay | You may not use my photo without my consent.
+= slippery | adj | ˈslɪpəri | difficult to hold or to define | kaygan, tutulması zor | Freedom is a slippery concept.
+= stumble upon | pv | ˈstʌmbəl əˈpɑːn | to find something by accident | tesadüfen rastlamak | You might stumble upon a hidden café.
+= glamorous | adj | ˈɡlæmərəs | exciting and attractive | göz alıcı, cazibeli | Her job sounds glamorous, but it is exhausting.
+? Why were the two men arrested although they had a letter?
+? What is the only real difference between an attack and a test?
+? What do responsible testers agree on in advance?
+! What would you have done if you had been the sheriff?
+! How much of your own work consists of paperwork?
+! Have you ever been blamed for something you had permission to do?
+! Would you enjoy a job in which you test other people's security?
+* Can an action be right in one situation and criminal in another?
+* Who should be allowed to give permission in the name of a community?
+* Is it ethical to test employees without telling them?
+* Do films give us a false picture of certain professions?
+
+# 10 | The Great Lock Controversy
+Visitors to the Great Exhibition of 1851 in London could admire steam engines, tapestries, and an enormous diamond. The real scandal, though, was caused by an American salesman with a small set of tools. Alfred Charles Hobbs calmly picked a lock that the British public regarded as unpickable, and then, over the course of about two weeks, defeated another that had been sitting in a shop window for decades beneath a promise of two hundred guineas to anyone who could open it.
+A furious controversy followed. Should such matters be discussed in the open? Surely, some argued, to describe the weaknesses of locks was to instruct burglars. The reply, printed not long afterward, has lost nothing of its freshness: rogues are keen in their profession, and know already much more than we can teach them. Honest people were the only ones being kept in the dark.
+A century and three-quarters later, the quarrel continues with different hardware. A researcher who discovers a flaw in a widely used program faces an unenviable choice. To publish at once is to arm the criminals; to inform the manufacturer privately is to risk being ignored, or sued. Out of long and bad-tempered experience a compromise has emerged. The maker is told first and given a fixed period, commonly ninety days, after which the details appear, repaired or not.
+The deadline can look like blackmail. Its defenders see a clock that serves those who are absent from the room, namely the people whose doors are standing open while two parties negotiate about embarrassment.
+Beneath the technicalities lies an old question about knowledge. Rarely is silence neutral. It protects somebody, and one does well to ask who. Hobbs, it may be added, stayed in London for some years and founded a company that made rather good locks.
+= controversy | n | ˈkɑːntrəvɜːrsi | a long public disagreement | tartışma, ihtilaf | The new law caused a great deal of controversy.
+= rogue | n | roʊɡ | a dishonest person (old-fashioned) | düzenbaz, dolandırıcı | The charming rogue fooled everyone.
+= keen | adj | kiːn | very interested and eager | hevesli, istekli | She is keen to learn new methods.
+= unenviable | adj | ʌnˈenviəbəl | difficult or unpleasant, so that nobody would want it | kimsenin istemeyeceği, zor | He had the unenviable task of telling them the news.
+= emerge | v | ɪˈmɜːrdʒ | to appear or become known | ortaya çıkmak | New facts may emerge during the trial.
+= blackmail | n | ˈblækmeɪl | forcing someone to do something by threatening them | şantaj | Paying once will only encourage more blackmail.
+? What did Hobbs do that caused a scandal?
+? What was the argument in favor of discussing weaknesses openly?
+? What compromise do researchers and manufacturers use today?
+! If you found a serious weakness in a product, whom would you tell first?
+! Have you ever kept silent about a problem and later regretted it?
+! Would you want to know that the lock on your own door is weak?
+! How do you react when an outsider criticizes something you are proud of?
+* Is there knowledge that should never be published?
+* Whom does secrecy usually protect: the public or the powerful?
+* Is ninety days a fair deadline for a large company?
+* Can public embarrassment be a useful force for improvement?

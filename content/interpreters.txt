@@ -1,0 +1,167 @@
+@ protocol | 3 | Konferans salonuna bakan kabinde çalışan bir tercüman
+
+# 4 | The Person in the Middle
+Mr. Tanaka speaks Japanese. Mrs. Kaya speaks Turkish. They are sitting at the same table, and they want to talk about new machines. But they do not understand each other.
+Between them sits Deniz. Deniz knows both languages. When Mr. Tanaka speaks, Deniz listens and writes a few signs on a small piece of paper. Then Deniz says the same thing in Turkish. When Mrs. Kaya answers, it goes the other way.
+It looks easy, but it is hard work. Deniz cannot stop and open a dictionary. Deniz cannot say, "I think this is a bad idea." An interpreter gives the message and keeps every secret.
+At lunch, everybody eats fish and rice. Only Deniz does not eat, because Mr. Tanaka is telling a long story. In the afternoon, the two sides shake hands, and both say thank you. Then Deniz finally eats a cold lunch and smiles.
+= machine | n | məˈʃiːn | a thing with moving parts that does a job | makine | This machine washes clothes.
+= language | n | ˈlæŋɡwɪdʒ | words that people use in a country | dil | Which language do you speak at home?
+= sign | n | saɪn | a mark that has a meaning | işaret | The sign on the door says "Closed."
+= dictionary | n | ˈdɪkʃəneri | a book or app that explains words | sözlük | I looked for the word in the dictionary.
+= message | n | ˈmesɪdʒ | information that you send or give to someone | mesaj | I have a message for you.
+= secret | n | ˈsiːkrət | something that other people must not know | sır | Can you keep a secret?
+? Why do Mr. Tanaka and Mrs. Kaya need Deniz?
+? What must an interpreter not do?
+? Why is Deniz's lunch cold?
+! Which languages can you speak?
+! Do you write things down when you listen?
+! Can you keep a secret?
+! Have you ever helped two people to understand each other?
+* Is an interpreter's job easy or difficult? Why?
+* Can a phone app do this job?
+* What do two people need to work well together?
+* Which language should everybody learn?
+
+# 5 | Look at Your Guest
+You are meeting a guest who does not speak your language. Next to the guest, there is an interpreter. You have a question, so you turn to the interpreter and say, "Ask her if she had a good flight."
+Many people do this, and it is a mistake. The guest sees the side of your face, hears a few strange words, and feels like a box that somebody is talking about.
+Look at your guest and speak directly to her: "Did you have a good flight?" The interpreter will do the rest. When the answer comes, look at the guest again, even if you do not understand a word. You will see a smile or a tired face before you hear it.
+There are three more easy rules. Use short sentences. Stop often, because nobody can remember a speech of five minutes. And be careful with jokes, because they often die on the way.
+A good interpreter is like a clean window. You should look through it, not at it.
+= interpreter | n | ɪnˈtɜːrprətər | a person who changes spoken words into another language | sözlü çevirmen, tercüman | The interpreter sat behind the president.
+= mistake | n | mɪˈsteɪk | something that is wrong | hata | It was my mistake, not yours.
+= strange | adj | streɪndʒ | unusual or not known | garip, yabancı | I heard a strange noise last night.
+= directly | adv | dəˈrektli | without anything or anyone in between | doğrudan | Please speak directly to the manager.
+= speech | n | spiːtʃ | a formal talk to a group of people | konuşma | His speech was too long.
+= careful | adj | ˈkerfəl | thinking about what you do so that nothing goes wrong | dikkatli | Be careful with that glass.
+? What mistake do many people make with interpreters?
+? What can you see if you look at the guest?
+? What are the three easy rules?
+! Have you ever talked to someone with the help of an interpreter?
+! Do you look at people's eyes when you talk?
+! Do you use long or short sentences when you explain something?
+! Tell me a joke that is easy to translate.
+* Why is it hard to translate jokes?
+* What can a face tell you without words?
+* Is it impolite to talk about a person who is in the room?
+* Should leaders learn other languages or use interpreters?
+
+# 6 | Four Languages at the Same Time
+In November 1945, a court in the German city of Nuremberg faced a problem that no court had ever had before. The trial had to take place in English, French, Russian, and German. If every sentence was translated three times, one after another, it would last for years.
+The answer was a new technical system. Everyone in the room wore headphones and could choose a language with a small switch. Behind glass, teams of interpreters listened and spoke at the same time.
+Many experts had said that this was impossible, because the brain could not do both. The interpreters had little time to learn it, and most of them had never worked like this. Some were teachers, soldiers, or students.
+Two lamps protected them. When a speaker was too fast, a yellow light told him to slow down. A red light stopped the whole trial until the problem was solved.
+The work was hard because of its speed, but also because of its content. Interpreters had to say terrible things in the first person, as if they had done them. Still, the experiment succeeded. Every large international meeting today, with its headphones and glass booths, owes something to that room.
+= court | n | kɔːrt | a place where legal cases are decided | mahkeme | He must appear in court on Monday.
+= trial | n | ˈtraɪəl | a legal process to decide if someone is guilty | dava, yargılama | The trial lasted for six weeks.
+= switch | n | swɪtʃ | a small object that you press or turn to control something | düğme, anahtar | The light switch is next to the door.
+= content | n | ˈkɑːntent | the ideas or information in a text or speech | içerik | The content of the letter was a surprise.
+= succeed | v | səkˈsiːd | to do what you tried to do | başarmak | If you work hard, you will succeed.
+= owe | v | oʊ | to have something because of someone or something | borçlu olmak | I owe my job to a good teacher.
+? Why did the court need a new system?
+? What did the yellow and red lights mean?
+? Why was the content of the work difficult for interpreters?
+! Can you listen and speak at the same time?
+! Which job do you think is the most stressful?
+! Do you speak fast or slowly in English?
+! What do you do when somebody speaks too fast?
+* Why is it important that everyone in a trial understands every word?
+* Should an interpreter be allowed to refuse a job?
+* Will machines replace interpreters at important meetings?
+* What things seemed impossible in the past but are normal today?
+
+# 7 | The Language Boys of Istanbul
+For centuries, European ambassadors arrived in Istanbul with fine clothes, expensive gifts, and one serious problem: they couldn't understand a word. They had to rely on a dragoman. The word is a cousin of the Turkish "tercüman," and it described one of the most influential jobs in the city.
+A dragoman did far more than translate. He knew whom to visit, what to bring, and when to keep quiet. He softened angry letters so that nobody would lose his temper, and he could figure out what a polite "perhaps" really meant. Ambassadors came and went. The dragomans stayed, and some families would hand down the job from father to son for generations.
+Naturally, this made the foreigners nervous. Whose side was the man on? How could you check what he had said if you didn't speak Turkish yourself? In the sixteenth century, Venice came up with an answer and began sending boys to Istanbul to grow up with the language. France later did much the same. They became known as the "language boys."
+The Ottoman court had its own chief dragoman, usually from one of the great Greek families of the city, and some of these men rose to rule whole provinces.
+It's a useful reminder. When you depend on somebody else's words, you depend on their judgment as well. Learning a language takes years, but never being sure what was said can cost you more.
+= rely on | pv | rɪˈlaɪ ɑːn | to need or trust someone or something | güvenmek, bel bağlamak | You can always rely on your sister.
+= influential | adj | ˌɪnfluˈenʃəl | having a lot of power to affect people | etkili, nüfuzlu | She is an influential journalist.
+= lose your temper | phr | luːz jər ˈtempər | to become suddenly angry | öfkeye kapılmak | Try not to lose your temper in traffic.
+= figure out | pv | ˈfɪɡjər aʊt | to understand something after thinking | çözmek, anlamak | I cannot figure out this map.
+= hand down | pv | hænd daʊn | to give something to younger people in a family | (nesilden nesile) devretmek | They hand down this recipe from mother to daughter.
+= judgment | n | ˈdʒʌdʒmənt | the ability to make sensible decisions | muhakeme, sağduyu | I trust your judgment completely.
+? What did a dragoman do besides translating?
+? Why did the ambassadors feel nervous?
+? What was the idea behind the "language boys"?
+! Do you trust translations when you cannot check them?
+! Which job has been handed down in your family?
+! What do people in your country say when they mean no but want to be polite?
+! Would you send your child abroad to learn a language?
+* Is it better to learn a language as a child or as an adult?
+* How much power does a translator really have?
+* Should diplomats speak the language of the country they work in?
+* When is it right to soften someone's words?
+
+# 8 | Four Words That Frightened the West
+One evening in November 1956, the Soviet leader Nikita Khrushchev was speaking to foreign ambassadors at a reception in Moscow. He was in a lively mood. History, he declared, was on his side. Then he added a short phrase, and his young interpreter put it into English exactly as it stood: "We will bury you."
+Several ambassadors walked out. Within a day, the sentence was in newspapers around the world. To readers who lived in fear of nuclear weapons, it sounded like a threat.
+In Russian, the phrase is less violent. It suggests something like "we will be there at your funeral," in other words, "we will outlive you." Khrushchev believed that the capitalist system would collapse on its own and that his would still be standing. It was boastful, and it was certainly rude, but it was not a military plan.
+Was the interpreter to blame? He had translated the words accurately, in a few seconds, while working for a man who liked to depart from his script. A softer version might have prevented a scandal. It might also have been a lie, because an interpreter who improves what he hears has quietly begun to make policy.
+The episode is still discussed by professionals, and not because there is one correct answer. It shows how much can depend on a single verb. It also contains a lesson for those who speak through others. Before you reach for a colorful expression, remember that the person beside you has two seconds to carry it across a border.
+= reception | n | rɪˈsepʃən | a formal party to welcome people | resepsiyon | The embassy gave a reception for the guests.
+= outlive | v | ˌaʊtˈlɪv | to live or last longer than someone or something | -den uzun yaşamak | Some trees outlive the people who plant them.
+= collapse | v | kəˈlæps | to fall down or fail suddenly | çökmek | The old roof could collapse at any time.
+= boastful | adj | ˈboʊstfəl | talking too proudly about yourself | övüngen | He is talented but a little boastful.
+= depart from | pv | dɪˈpɑːrt frəm | to do something different from what was planned or usual | dışına çıkmak | She never wants to depart from her routine.
+= scandal | n | ˈskændəl | an event that shocks people | skandal | The scandal ended his career.
+? What did the phrase mean in Russian?
+? Why did it frighten readers in the West?
+? Why would a softer translation have been a problem, too?
+! Have you ever been misunderstood in a foreign language?
+! Which Turkish expression would sound shocking in English?
+! Do you follow a script when you speak in public?
+! What would you have done in the interpreter's place?
+* Should an interpreter protect a speaker from his own words?
+* Can a mistranslation start a war?
+* Is a literal translation the most honest one?
+* Why do leaders like strong language?
+
+# 9 | The Joke That Worked Too Well
+Shortly after leaving the White House, Jimmy Carter was invited to speak at a small college in Japan. Wishing to put the audience at ease, he opened with a joke, the shortest he knew. The interpreter said a few words, and the hall dissolved in laughter. Carter, who had never had such a response in his life, was eager to learn how it had been done. The interpreter was evasive. Pressed, he at last confessed. What he had told the audience was that President Carter had told a funny story, and that everyone must laugh.
+Carter was fond of repeating this against himself, and it tends to be filed under amusing failures of translation. It deserves to be filed under triumphs. A joke is a machine assembled from the spare parts of one particular language: a double meaning, a familiar type, a rhythm that leads us to expect something else. Taken apart and shipped overseas, it arrives as a heap of screws. An accurate version would have produced several hundred polite, bewildered faces.
+So the interpreter asked himself, in roughly the time it takes to inhale, what the joke was for. It was not there to convey information. It was there to let a roomful of strangers know that the important guest was friendly and that they were free to relax. He delivered that, and in half the time.
+Purists will object that he took a liberty, and so he did. One would not want a peace treaty handled in this spirit. But the anecdote points to a distinction that is easily lost. There are occasions when faithfulness means preserving the words, and others when it means sacrificing them.
+The audience, one should add, was not deceived. They had been told precisely what was going on. That may well be why they laughed.
+= at ease | phr | æt iːz | relaxed and comfortable | rahat, huzurlu | She felt at ease in his company.
+= evasive | adj | ɪˈveɪsɪv | avoiding a direct answer | kaçamak | He gave an evasive answer about the money.
+= bewildered | adj | bɪˈwɪldərd | very confused | şaşkın | The bewildered tourists looked at the map.
+= convey | v | kənˈveɪ | to communicate an idea or a feeling | iletmek, aktarmak | A photo can convey more than a speech.
+= anecdote | n | ˈænɪkdoʊt | a short, amusing story about a real event | kısa hikâye, anekdot | He began his talk with an anecdote.
+= deceive | v | dɪˈsiːv | to make someone believe something false | aldatmak | I would never deceive my friends.
+? What did the interpreter actually tell the audience?
+? Why is it so difficult to translate a joke?
+? Why does the writer call the translation a triumph?
+! What was the last thing that made you laugh out loud?
+! Do you laugh politely when you do not understand a joke?
+! Can you be funny in English, or only in your own language?
+! How do you put people at ease when you meet them?
+* Is it ever right to change what someone has said?
+* Does every culture have its own sense of humor?
+* Is a free translation more faithful than a literal one?
+* Should public speakers avoid jokes in front of international audiences?
+
+# 10 | The Borrowed "I"
+Whoever listens to an interpreter for the first time is struck by a small grammatical scandal. "I deny every allegation," says a mild young woman in a gray jacket, who has been accused of nothing. "I love you," says a stranger at a wedding, without expression, to somebody else's bride. The rule of the profession is strict: the first person belongs to the speaker, and whoever carries his words must carry his "I" as well.
+The convention has sound reasons behind it. "He says that he denies it" is longer, colder, and already halfway to a commentary. Yet it exacts a price that outsiders seldom suspect. Those who have interpreted for the survivors of an atrocity, or, worse, for its authors, report that the pronoun does not always come off with the headphones. What one has said in the first person, hour after hour, one has in some sense said.
+We like to describe such people as bridges, or windows, or pipes. The metaphors are all inanimate, and they are all meant as compliments. Not once does it seem to occur to us that a bridge might have an opinion of the traffic. In truth, nothing passes through a mind without being touched. For every sentence there are a dozen possible renderings, each a shade warmer or more wary than the last, and the choice has to be made before the sentence is even over. Neutrality, far from being the absence of a self, is something that a self must perform, with considerable exertion, several times a minute.
+Perhaps this is a more general condition than it looks. Which of us has not spoken, as a parent, an official, or a friend, in a voice that was not altogether our own? The interpreter merely does it honestly and by appointment. And when the microphone has been switched off, she is owed the courtesy that is so regularly forgotten: that someone should turn to her, and not to the person beside her, and ask what she herself thinks.
+= allegation | n | ˌæləˈɡeɪʃən | a statement that someone has done something wrong, not yet proved | iddia, suçlama | The minister denied the allegation.
+= convention | n | kənˈvenʃən | an accepted way of doing something | teamül, gelenek | By convention, the oldest guest speaks first.
+= atrocity | n | əˈtrɑːsəti | an extremely cruel act | vahşet, mezalim | The museum remembers the victims of the atrocity.
+= inanimate | adj | ɪnˈænɪmət | not alive | cansız | Children talk to inanimate objects.
+= wary | adj | ˈweri | careful because of possible danger | temkinli | Be wary of offers that sound too good.
+= exertion | n | ɪɡˈzɜːrʃən | physical or mental effort | çaba, efor | He was breathless from the exertion.
+? Why do interpreters speak in the first person?
+? What price can this convention have for the interpreter?
+? What does the writer say about neutrality?
+! In which situations do you speak in a voice that is not entirely your own?
+! Would you be able to interpret for someone whose views you detest?
+! Do you feel like a different person when you speak English?
+! How do you recover after a day of intense concentration?
+* Is complete neutrality possible for a human being?
+* Do the words we repeat every day change us?
+* Which professions are praised for being invisible?
+* What do we lose if machines take over this kind of work?

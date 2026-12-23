@@ -1,0 +1,168 @@
+@ cyber | 3 | Şafakta denize kablo döşeyen bir gemi
+
+# 7 r-cables | The Internet Lies at the Bottom of the Sea
+When you send a message to a friend on another continent, you may imagine it flying through space. In reality, it almost certainly travels underwater. Most international data moves through cables that lie quietly on the ocean floor.
+These cables are surprisingly thin. In deep water, many of them are about as thick as a garden hose. Inside, there are glass fibers finer than a human hair, and they carry information as flashes of light. Because light becomes weaker over long distances, small devices along the cable boost the signal again and again.
+The idea is older than you might think. In 1858, a telegraph cable connected Europe and North America for the first time. People celebrated in the streets, but the line failed after only a few weeks. A more reliable connection came several years later.
+Today, the biggest threats are not sharks, despite the popular story. Most damage is caused by fishing equipment and ships' anchors. When a cable breaks, a special ship sails to the location, lifts both ends to the surface, and joins them by hand.
+So the next time a video loads instantly, remember that our wireless world still depends on a very long wire.
+= fiber | n | ˈfaɪbər | a very thin thread of material | lif | Glass fiber can carry a huge amount of data.
+= boost | v | buːst | to make something stronger | güçlendirmek | This device can boost your phone signal at home.
+= reliable | adj | rɪˈlaɪəbəl | able to be trusted to work well | güvenilir | We need a reliable car for this long trip.
+= threat | n | θret | something that could cause harm | tehdit | Bad weather is a threat to the whole project.
+= anchor | n | ˈæŋkər | a heavy object that stops a ship from moving | çapa | The captain dropped the anchor near the beach.
+= depend on | pv | dɪˈpend ɑːn | to need something in order to work | -e bağlı olmak | Many small shops depend on tourists.
+? How do undersea cables carry information?
+? What happened to the telegraph cable of 1858?
+? How is a broken cable repaired?
+! What would your day look like without the internet?
+! Which online service would you miss the most, and why?
+! Did anything in this article surprise you?
+! Would you enjoy working on a cable repair ship for months at a time?
+* Should internet access be considered a basic right?
+* Who should protect cables that lie in international waters?
+* Are modern societies too dependent on a few hidden systems?
+* Is it better for such networks to be owned by companies or by governments?
+
+# 4 | The Ship That Fixes the Internet
+A ship leaves the port early in the morning. It does not carry cars or tourists. It carries a very long cable, and its job is to fix the internet.
+Under the sea, there are cables between countries. They carry our emails, calls, and videos. Sometimes a cable breaks, often because a ship pulls it with its heavy anchor. Then the repair ship has to find the broken place in the dark water.
+The workers use a big hook to pull the cable up from the bottom of the sea. On the ship, they clean the ends and join tiny pieces of glass, thinner than a hair. It takes many hours, and their hands must be very steady.
+After that, they put the cable gently back into the water. At home, your video starts to play again. You do not know their names, and they do not know yours. But tonight, you can say good night to your friend in another country.
+= port | n | pɔːrt | a place where ships stop | liman | The ship arrived at the port at noon.
+= cable | n | ˈkeɪbəl | a thick wire that carries signals or power | kablo | There is a cable under the carpet.
+= heavy | adj | ˈhevi | weighing a lot | ağır | This box is too heavy for me.
+= hook | n | hʊk | a curved piece of metal for holding or pulling | kanca | Hang your coat on the hook.
+= join | v | dʒɔɪn | to put two things together | birleştirmek | Join the two pieces with glue.
+= steady | adj | ˈstedi | not moving or shaking | sabit, titremeyen | You need a steady hand for this work.
+? What is the job of the ship?
+? Why do cables often break?
+? What do the workers do on the ship?
+! Would you like to work on a ship for many weeks?
+! What do you do when your internet does not work?
+! Do you have friends or family in other countries?
+! Are your hands steady? What small work can you do?
+* Which important jobs do people never see?
+* How would your day change without the internet?
+* Is it better to work at sea or in an office? Why?
+* Should we thank people who do this kind of work? How?
+
+# 5 | Do Sharks Eat the Internet?
+It sounds like a joke, but it is a real question. In the 1980s, engineers pulled up a new cable near the Canary Islands and found something strange in it: shark teeth.
+Years later, a camera filmed a large shark that swam to a cable, bit it, and swam away. The video became very popular, and newspapers wrote that sharks were attacking the internet.
+Nobody knows exactly why they do it. Some scientists think that sharks can feel the weak electricity around a cable. Perhaps it feels like a fish that is hiding. Others believe that they are just curious. A shark has no hands, so it uses its mouth to learn about new things.
+The truth is less exciting than the headlines. Today, strong layers protect the cables, and sharks cause almost no damage. The real problem is much more ordinary: fishing boats and anchors break far more cables than any animal.
+So the shark is innocent. But people still love the story because a shark is much more interesting than a fishing net.
+= shark | n | ʃɑːrk | a large fish with sharp teeth | köpek balığı | We saw a shark at the aquarium.
+= bite | v | baɪt | to cut something with the teeth | ısırmak | Does your dog bite?
+= attack | v | əˈtæk | to try to hurt someone or something | saldırmak | Bears rarely attack people.
+= electricity | n | ɪˌlekˈtrɪsəti | energy used for light, heat, and machines | elektrik | The electricity went out during the storm.
+= layer | n | ˈleɪər | something that covers a surface or lies between other things | katman | There is a layer of snow on the roof.
+= innocent | adj | ˈɪnəsənt | not guilty of doing something bad | masum | The judge said that he was innocent.
+? What did engineers find in the cable in the 1980s?
+? Why might sharks bite cables?
+? What really breaks most of the cables?
+! Are you afraid of sharks or other animals?
+! Do you like swimming in the sea?
+! What was the strangest news story you have ever read?
+! Which animal is the most interesting for you?
+* Why do we remember strange stories better than ordinary ones?
+* Are people more dangerous to sharks than sharks are to people?
+* Should newspapers explain when a story is not very important?
+* How can we protect sea animals and still use the sea?
+
+# 6 | The Islands That Went Silent
+On January 15, 2022, a volcano under the sea exploded near Tonga, a small country in the South Pacific. The sound was heard thousands of kilometers away. A few hours later, the rest of the world noticed something even more frightening: silence.
+Tonga was connected to the world by a single undersea cable. The eruption had torn it apart and buried pieces of it under mud and stones. Families living abroad called again and again, but nobody could answer. For days, they did not know if their parents and children were alive.
+Emergency teams brought satellite equipment, which allowed a few short calls. It was a great relief, but it was slow and could not serve everyone. Banks, shops, and hospitals had to go back to paper.
+A repair ship finally arrived and searched the sea floor. The damage was much worse than usual, and long sections had to be replaced. It took about five weeks before the main island was online again.
+Many of us complain when a page takes ten seconds to load. For the people of Tonga, the lesson was different. A thin line at the bottom of the sea was not only about videos and shopping. It was the only way to say, "We are safe."
+= volcano | n | vɑːlˈkeɪnoʊ | a mountain that can throw out hot rock and gas | yanardağ | The volcano has been quiet for years.
+= silence | n | ˈsaɪləns | a time with no sound or communication | sessizlik | There was a long silence after her question.
+= bury | v | ˈberi | to put something under the ground | gömmek | Dogs like to bury their bones.
+= abroad | adv | əˈbrɔːd | in or to a foreign country | yurt dışında | My brother works abroad.
+= relief | n | rɪˈliːf | a good feeling when something bad ends | rahatlama | It was a relief to hear your voice.
+= section | n | ˈsekʃən | one of the parts of something | bölüm, kesim | This section of the road is closed.
+? What happened to the cable during the eruption?
+? How did people make calls in the first days?
+? How long did it take to repair the connection?
+! Who would you try to call first after a disaster?
+! Have you ever been without internet for more than a day?
+! Which phone numbers do you know by heart?
+! What could you still do at work with only pen and paper?
+* Should every country have more than one connection to the world?
+* Who should pay for cables to small islands?
+* Is internet access a basic need, like water and electricity?
+* Do we depend too much on systems that we never see?
+
+# 8 | Sixteen Hours for a Greeting
+In August 1858, church bells rang in New York and fireworks lit up the sky. The reason for all this excitement was a greeting. Queen Victoria had sent a message to the American president, James Buchanan, and it had crossed the Atlantic through a cable on the ocean floor.
+It had not crossed quickly. The message was fewer than a hundred words long, and it took about sixteen hours to transmit. The signal that came out at the far end was so faint that operators had to guess at some of the letters. Even so, it was a miracle of speed. Until then, news had traveled by ship, and a letter needed ten days or more.
+The celebration was premature. Two experts had been arguing about how the cable should be operated. One of them, a physicist, recommended gentle currents and sensitive instruments. The other believed in force. He raised the voltage, hoping to push the signal through, and the insulation, which was poor to begin with, was gradually destroyed. Within a few weeks the line had fallen silent.
+The public felt cheated. Some even claimed that the cable had never worked and that the whole thing had been a fraud. It took another eight years, several failures, and the largest ship in the world before a lasting connection was established in 1866.
+What can be learned from the episode is not that the first attempt was foolish. It proved that the thing could be done. But it also showed that enthusiasm is a poor substitute for understanding, and that when something does not respond, pushing harder is seldom the answer.
+= transmit | v | trænzˈmɪt | to send a signal or message | iletmek | The device can transmit data over long distances.
+= faint | adj | feɪnt | very weak and hard to see or hear | zayıf, belli belirsiz | I heard a faint noise from the kitchen.
+= premature | adj | ˌpriːməˈtʃʊr | happening too early | vakitsiz, erken | It would be premature to celebrate now.
+= insulation | n | ˌɪnsəˈleɪʃən | material that stops heat or electricity from escaping | yalıtım | Good insulation keeps the house warm.
+= fraud | n | frɔːd | a trick used to get money or an advantage | dolandırıcılık | He was accused of fraud.
+= substitute | n | ˈsʌbstɪtuːt | something used instead of something else | yerine geçen şey | Coffee is no substitute for sleep.
+? Why did people in New York celebrate in August 1858?
+? How did the two experts disagree?
+? What did the first cable prove, according to the writer?
+! What kind of news would you wait sixteen hours for?
+! Have you ever celebrated something too early?
+! Do you tend to push harder or to stop and think when something fails?
+! When did you last write or receive a letter on paper?
+* Did slow communication have any advantages?
+* How should we judge a project that fails but teaches a lot?
+* Why do people quickly turn from excitement to anger?
+* Is it good for a scientific project to be so public?
+
+# 9 | There Is No Cloud
+Few metaphors have been as successful as "the cloud." It suggests something weightless and clean, drifting somewhere above us, untouched by geography or weather. Ask people where their photographs are kept, and many will vaguely point upward.
+The reality is a good deal heavier. Our pictures sit on spinning disks and silicon chips in windowless buildings the size of several football fields. These buildings consume electricity around the clock and often large quantities of water for cooling. They are linked by cables that run along highways and across the ocean floor, and which come ashore at a small number of quiet beaches, where nothing but a manhole cover hints at their importance.
+Geography, which the metaphor so gracefully abolishes, still matters enormously. Much of the traffic between Europe and Asia squeezes through a few narrow passages, such as the waters around Egypt. When several cables are damaged there at once, as has happened more than once, connections slow down on two continents. Network operators have always known this. The rest of us are reminded of it only when something snaps.
+Why quibble over a word? Because words steer attention. If data floats in a cloud, there is no reason to ask whose land it stands on, whose laws apply to it, or how much coal was burned to keep it available at three in the morning. An honest name, "someone else's computer," for instance, would raise all of these questions immediately.
+None of this is an argument for going back to paper. The system is a triumph of engineering, and most of us could hardly do without it. But a triumph deserves to be seen for what it is: not vapor, but concrete, glass, and a remarkable number of people on call.
+= drift | v | drɪft | to move slowly without control | sürüklenmek | The boat began to drift out to sea.
+= quantity | n | ˈkwɑːntəti | an amount of something | miktar | A small quantity of salt is enough.
+= abolish | v | əˈbɑːlɪʃ | to officially end or remove something | ortadan kaldırmak | They voted to abolish the old tax.
+= snap | v | snæp | to break suddenly with a sharp sound | kopmak | The rope could snap at any moment.
+= quibble | v | ˈkwɪbəl | to argue about small, unimportant details | önemsiz ayrıntılara takılmak | Let's not quibble over a few dollars.
+= remarkable | adj | rɪˈmɑːrkəbəl | unusual and worth noticing | dikkate değer | She has a remarkable memory.
+? What does the metaphor of the cloud hide?
+? Why does geography still matter for data?
+? Which questions would an "honest name" raise?
+! Do you know where your photos and documents are stored?
+! Which other words make something sound cleaner than it is?
+! Would you change your habits if you knew how much energy they use?
+! How would you manage if all your online files disappeared?
+* Should companies be required to publish the energy use of their data centers?
+* Does it matter in which country our data is stored?
+* How do metaphors shape political decisions?
+* Is it possible to live comfortably and still see the true cost of comfort?
+
+# 10 | The Quiet Geography of Power
+Within hours of declaring war on Germany in August 1914, Britain sent out a ship on an errand that made no headlines. In the darkness of the English Channel its crew hauled up Germany's undersea telegraph cables and cut them, one after another. From that night on, much of Germany's traffic with the wider world had to travel by routes on which its enemies could listen. Among the messages later intercepted was one, sent to Mexico in 1917, that helped to bring the United States into the war.
+It would be hard to find a neater demonstration of a principle that usually escapes notice. Power does not reside only in armies, or even in information, but in the paths along which information moves. Whoever owns the path can delay, overhear, or simply refuse, and need not raise his voice to do so.
+The ownership of those paths has been changing. For generations the cables were laid by consortia of national telephone companies, slow and diplomatic bodies in which everybody had a little say. More recently, a handful of technology firms have become the principal investors, building for themselves what they once merely rented. The result is faster and more plentiful capacity. It is also an ocean floor on which the interests of a few private boards are drawn in glass.
+The law, meanwhile, moves at its own majestic pace. A convention of 1884, written for the telegraph, still forms part of the foundation, and the high seas belong to no one, which is a noble idea until something is broken there and nobody can be compelled to explain it.
+Seldom does a citizen have occasion to think about any of this. Perhaps that is the surest mark of real power: not that it is hidden, exactly, but that it lies in plain view, on charts anyone may consult, and provokes no questions at all.
+= errand | n | ˈerənd | a short trip to do a particular job | (kısa süreli) iş, görev | I have to run an errand before lunch.
+= intercept | v | ˌɪntərˈsept | to stop or catch something on its way | araya girip ele geçirmek | The police managed to intercept the package.
+= reside | v | rɪˈzaɪd | to be present in something; to live somewhere (formal) | bulunmak, ikamet etmek | The real power seems to reside in the committee.
+= principal | adj | ˈprɪnsəpəl | main, most important | başlıca | Tourism is the principal source of income here.
+= compel | v | kəmˈpel | to force someone to do something | zorlamak, mecbur etmek | No one can compel you to answer.
+= provoke | v | prəˈvoʊk | to cause a reaction | (tepki) uyandırmak | The article is likely to provoke a debate.
+? Why did Britain cut Germany's telegraph cables?
+? How has the ownership of cables changed?
+? What does the writer consider the surest mark of real power?
+! Which services do you use whose owners you know nothing about?
+! Do you read news about infrastructure, or does it bore you?
+! Have you ever noticed that someone had more influence than their title suggested?
+! Which map would you like to study for an hour?
+* Should essential infrastructure be owned by states or by private companies?
+* Is it acceptable to listen to an enemy's messages in peacetime?
+* How could the international community protect what belongs to nobody?
+* Can citizens influence systems that they do not see?

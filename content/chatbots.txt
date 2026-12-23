@@ -1,0 +1,168 @@
+@ ai | 1 | Karanlık bir çalışma odasında dizüstü bilgisayarın başında yazı yazan eller
+
+# 4 | A Study Partner That Never Sleeps
+It is eleven at night, and you want to practice English. Your friends are asleep, and your teacher is at home. But there is one partner who is always awake: a chatbot.
+A chatbot is a computer program that can write and talk with people. You ask a question, and it answers in a few seconds. You can ask the same thing ten times, and it never gets tired or angry.
+Many learners like chatbots because they feel safe. Nobody laughs when you make a mistake. You can stop, think, and try again. You can also say, "Please use easy words," and the next answer is easier.
+But a chatbot is not perfect. Sometimes it gives a wrong answer, and it sounds very sure. So check important facts in another place. And do not forget real people. A chatbot can help you practice, but it cannot drink coffee with you.
+= awake | adj | əˈweɪk | not sleeping | uyanık | I was still awake at midnight.
+= practice | v | ˈpræktɪs | to do something many times to get better | pratik yapmak | I practice the guitar every day.
+= laugh | v | læf | to make a happy sound because something is funny | gülmek | They always laugh at his jokes.
+= mistake | n | mɪˈsteɪk | something that is not right | hata | I made a mistake in my homework.
+= sure | adj | ʃʊr | having no doubt | emin | Are you sure about the time?
+= check | v | tʃek | to look again to see if something is correct | kontrol etmek | Please check the address before you go.
+? Why do many learners feel safe with a chatbot?
+? What can you say if the answer is too difficult?
+? What should you do with important facts?
+! When do you usually practice English?
+! Do you feel nervous when you speak English with people? Why?
+! What questions would you ask a chatbot?
+! Who is your best study partner?
+* Can a chatbot be a good teacher? Why or why not?
+* Is it good that help is always there, day and night?
+* What can people do that a chatbot cannot do?
+* Should students use chatbots for homework?
+
+# 5 | One Word at a Time
+When a chatbot answers your question, it can feel like magic. The sentences are clear, and the answer comes fast. But how does the program know what to say?
+The main idea is simple. Before people can use it, the program reads a huge amount of text: books, websites, and articles. It does not remember every page. Instead, it learns patterns, such as which words often come together.
+After that, it plays a guessing game. Look at this sentence: "I would like a cup of..." You probably thought of "coffee" or "tea" because you have heard it many times. A chatbot does the same thing. It guesses the next word, adds it, and then guesses again.
+People also help with the training. They read different answers and choose the better ones, so the program slowly learns to be polite and useful.
+This is why chatbots write so well, but it is also why they can be wrong. They look for words that fit together. When a true answer is hard to find, a nice sentence can still appear.
+= huge | adj | hjuːdʒ | very big | çok büyük | They live in a huge house near the lake.
+= pattern | n | ˈpætərn | something that repeats in a regular way | örüntü, kalıp | The teacher saw a pattern in our mistakes.
+= guess | v | ɡes | to give an answer without being sure | tahmin etmek | Can you guess how old this bridge is?
+= training | n | ˈtreɪnɪŋ | the process of learning the skills for a job | eğitim | New drivers need a lot of training.
+= polite | adj | pəˈlaɪt | speaking or acting in a kind, respectful way | kibar | The waiter was friendly and polite.
+= appear | v | əˈpɪr | to begin to be seen | belirmek, ortaya çıkmak | Dark clouds often appear before a storm.
+? What does the program learn when it reads a huge amount of text?
+? How is a chatbot like a person who finishes a sentence?
+? Why can a chatbot give a wrong answer?
+! Do you like guessing games? Which ones?
+! Can you often guess what your friends will say next?
+! What was the last thing you asked a chatbot or a search engine?
+! How do you check if an answer on the internet is true?
+* Is guessing the next word the same as thinking?
+* Should chatbots always say how sure they are?
+* Who should decide which answers are "better" during training?
+* Would you trust a book that was written by a chatbot?
+
+# 6 | The Therapist Made of Code
+In 1966, a computer scientist at MIT named Joseph Weizenbaum introduced a program called ELIZA. It could hold a conversation by typing, which was almost unbelievable at the time.
+The trick behind it was surprisingly simple. ELIZA imitated a therapist who answers everything with a question. If you wrote, "I am sad about my job," the program picked out a few words and replied with something like, "How long have you been sad about your job?" It had no idea what a job was.
+Weizenbaum expected people to see ELIZA as a clever game. Instead, many users began to share their private feelings with it. According to his own story, even his secretary, who had watched him build the program, once asked him to leave the room so that she could talk to it alone.
+This reaction worried him. He spent much of his later life warning people not to confuse a machine that sounds human with one that really cares.
+Today we have a name for this habit: the ELIZA effect. When something answers us kindly, we imagine a mind behind the words, even if we know better. As chatbots become more natural, that old warning feels as fresh as ever.
+= imitate | v | ˈɪmɪteɪt | to copy the way someone speaks or behaves | taklit etmek | Children often imitate their parents.
+= pick out | pv | pɪk aʊt | to choose something from a group | seçip almak | She helped me pick out the key words.
+= clever | adj | ˈklevər | smart in a quick and interesting way | zekice | That is a clever solution.
+= private | adj | ˈpraɪvət | personal and not for everyone to know | özel, kişisel | Please keep this information private.
+= reaction | n | riˈækʃən | what someone feels or does because of something | tepki | What was his reaction to the news?
+= confuse | v | kənˈfjuːz | to think that one thing is another thing | karıştırmak | People often confuse me with my brother.
+? How did ELIZA answer people?
+? What did Weizenbaum's secretary ask him to do?
+? What is the ELIZA effect?
+! Would you share your private feelings with a computer program?
+! Do you ever talk to machines, cars, or pets as if they understand you?
+! Who do you talk to when you have a problem?
+! Do you say "please" and "thank you" to a chatbot? Why?
+* Could a program ever replace a real therapist?
+* Should companies make chatbots sound less human on purpose?
+* Is it wrong to feel attached to a machine?
+* Why do kind words affect us even when we know a machine wrote them?
+
+# 7 | Ask Better, Get Better
+Two people can use the same chatbot on the same day and come away with completely different opinions. One says it is a brilliant assistant. The other says it only produces empty, general advice. Quite often, the difference lies in the question.
+Imagine asking a new colleague to "write something about our project." You would probably get a vague page that nobody needs. A chatbot is in the same position. It cannot see your office, your deadline, or the person who will read the text, so you have to spell it out.
+A useful request usually answers four questions. Who is it for? What is the goal? What should be avoided? And what does a good result look like? Adding one short example often helps more than ten lines of explanation.
+It also pays to treat the first answer as a draft. Instead of starting over, point out what is missing: "This is too formal," or "Give me three options, not one." People who get good results rarely do it in a single step.
+None of this is really about technology. Knowing what you want, explaining it clearly, and giving honest feedback are the same skills that make someone easy to work with. The machine simply shows us, rather quickly, how unclear our own thinking can be.
+= colleague | n | ˈkɑːliːɡ | a person you work with | iş arkadaşı | A colleague of mine speaks four languages.
+= vague | adj | veɪɡ | not clear or not exact | belirsiz | His answer was so vague that I asked again.
+= spell out | pv | spel aʊt | to explain something in a clear and detailed way | açıkça anlatmak | Let me spell out the rules one more time.
+= draft | n | dræft | an early version of a piece of writing | taslak | I sent her the first draft of my speech.
+= point out | pv | pɔɪnt aʊt | to tell someone about something they may not have noticed | dikkat çekmek | He was kind enough to point out my mistake.
+= rarely | adv | ˈrerli | not often | nadiren | We rarely eat out during the week.
+? Why do two people have different opinions about the same chatbot?
+? Which four questions does a useful request answer?
+? What does the writer say the machine shows us?
+! What do you use chatbots for most often?
+! Are you good at explaining what you want to other people?
+! Tell me about a time when someone misunderstood your instructions.
+! How do you prefer to receive feedback on your work?
+* Will writing good questions become an important job skill?
+* Does easy access to answers make us better or worse at asking questions?
+* What can managers learn from the way people give instructions to machines?
+* Is it more useful to know facts or to know how to ask?
+
+# 8 | Confidently Wrong
+Ask a chatbot for a book on an unusual subject and it may recommend the perfect title, complete with an author and a year. There is only one problem: the book may not exist. Engineers call this a hallucination, although the machine is not seeing anything. It is simply producing text that sounds right.
+The cause lies in how these systems are built. A language model is trained to continue a text in a likely way. It has learned how book titles usually look and what kind of names authors usually have. When it lacks the real answer, the same skill that lets it write smooth sentences also lets it fill the gap with something plausible.
+What makes the problem tricky is the tone. People tend to hesitate when they are unsure. They say "I think" or "let me check." A chatbot can deliver a fact and an invention in exactly the same calm voice, so our usual warning signs disappear. In 2023, two lawyers in New York were fined after they submitted court papers containing cases that a chatbot had made up.
+Developers are working on the issue. Newer systems can search for sources, show links, and admit uncertainty more often. Errors have become less common, but they have not been eliminated.
+Until they are, the sensible approach is to match your trust to the risk. If you need ideas for a birthday party, a small invention does no harm. If the answer concerns your health, your money, or your signature, it should be verified before it is used.
+= hallucination | n | həˌluːsəˈneɪʃən | something that seems real but does not exist | halüsinasyon | The source turned out to be a hallucination.
+= plausible | adj | ˈplɔːzəbəl | seeming likely to be true | akla yatkın | He gave a plausible reason for being late.
+= hesitate | v | ˈhezɪteɪt | to pause because you are not sure | tereddüt etmek | Please do not hesitate to call me.
+= submit | v | səbˈmɪt | to give a document to someone in an official way | sunmak, teslim etmek | You must submit the form by Friday.
+= eliminate | v | ɪˈlɪmɪneɪt | to remove something completely | ortadan kaldırmak | We cannot eliminate every risk.
+= verify | v | ˈverɪfaɪ | to check that something is true | doğrulamak | Please verify the address before you pay.
+? Why does a language model sometimes invent a book title?
+? What usually warns us that a person is unsure?
+? What does it mean to match your trust to the risk?
+! Has a website or an app ever given you wrong information?
+! How do you react when someone sounds confident but is wrong?
+! Which sources do you trust the most, and why?
+! Do you admit it easily when you do not know something?
+* Who is responsible when someone acts on a chatbot's mistake?
+* Should there be fields in which chatbots may not be used at all?
+* Are people really better than machines at admitting uncertainty?
+* How might invented information affect news and history in the long run?
+
+# 9 | The First Sentence Is the Hardest
+Anyone who has stared at an empty document knows the peculiar silence of a blank page. The first sentence is the hardest because it forces a decision: what, exactly, am I trying to say? Now there is a way around that discomfort. A chatbot will happily supply an opening paragraph, and a second, and a tidy conclusion, before your coffee has cooled.
+It would be snobbish to dismiss this as cheating. For people writing in a second language, for those with dyslexia, or for anyone drafting the forty-third routine email of the week, such help is a genuine relief. Much of what we write was never meant to be literature.
+The trouble starts when the text was supposed to do our thinking. Writing is often described as putting thoughts into words, as though the thoughts were already waiting, neatly folded, in a drawer. In practice, most of us discover what we think by struggling to phrase it. The clumsy sentence, the missing step in the argument, the example that stubbornly refuses to fit: these are the very moments when an idea either grows up or falls apart.
+If a machine glosses over those moments, the result may read beautifully while its author understands it no better than before. A manager can sign a strategy that nobody has truly thought through. A student can hand in a flawless essay and remain a stranger to its subject.
+A sensible rule might be to keep the order right. Write the rough version yourself, however awkward, and only then invite the machine to criticize, shorten, or polish it. You will still save time. More importantly, the page will have done its old, uncomfortable job of finding out what you mean.
+= peculiar | adj | pɪˈkjuːljər | strange or unusual, often in an interesting way | tuhaf, kendine özgü | There was a peculiar smell in the hallway.
+= dismiss | v | dɪsˈmɪs | to decide that something is not important or serious | küçümsemek, geçiştirmek | It would be a mistake to dismiss her concerns.
+= genuine | adj | ˈdʒenjuɪn | real and sincere | gerçek, içten | He showed genuine interest in our work.
+= clumsy | adj | ˈklʌmzi | awkward and not skillful | acemice | His first attempt at a speech was clumsy.
+= gloss over | pv | ɡlɑːs ˈoʊvər | to avoid talking or thinking about a problem | üstünü örtmek, geçiştirmek | The report tends to gloss over the real costs.
+= flawless | adj | ˈflɔːləs | having no mistakes | kusursuz | Her presentation was almost flawless.
+? Why does the writer refuse to call this kind of help cheating?
+? How do most of us discover what we think, according to the text?
+? What order does the writer recommend?
+! How do you usually begin a difficult piece of writing?
+! Would you mind if a personal message to you had been written by a machine?
+! Do you think more clearly when you write, speak, or walk?
+! Which writing tasks would you gladly hand over?
+* Should schools teach writing differently now that text is so easy to produce?
+* Does a text lose value when we learn that a machine wrote it?
+* Can an organization function if nobody has thought its plans through?
+* Is discomfort a necessary part of learning?
+
+# 10 | What Would It Take to Understand?
+In 1950, Alan Turing proposed replacing an impossible question with a practical one. Instead of asking whether machines can think, he suggested that we hold a written conversation with a hidden partner and see whether we can tell it apart from a person. For decades the test served as a distant landmark. Then, almost without ceremony, chatbots strolled past it, and hardly anyone felt that the matter had been settled.
+Why not? One answer was given long before the machines arrived. In 1980, the philosopher John Searle asked us to picture a man locked in a room with a rule book. Slips of paper covered in Chinese characters come under the door. He speaks no Chinese, yet by following the rules he sends back replies so apt that the people outside assume a native speaker is at work. The room, Searle argued, produces perfect answers and understands nothing.
+His critics have never been satisfied. Perhaps, they say, the man does not understand, but the system as a whole does, just as no single brain cell grasps a joke although the brain plainly laughs. Press the point and it becomes uncomfortable, for it is no longer clear what we claim when we say that we ourselves understand. Is it a feeling, an ability, or merely a polite way of saying that someone keeps answering correctly?
+Nor is the question purely academic. Not until we depend on a judgment do we care how it was reached. We accept a calculator that understands nothing, but few of us would want a judge or a doctor of that kind, however accurate the verdicts.
+What unsettles us, I suspect, is less the machine than the mirror it holds up. For centuries fluent language was our best evidence of a mind at work. Now that the evidence can be manufactured, we are obliged to say what we were looking for behind it.
+= tell apart | pv | tel əˈpɑːrt | to see the difference between two similar things | ayırt etmek | I can never tell the twins apart.
+= apt | adj | æpt | very suitable for the situation | yerinde, uygun | She ended her talk with an apt quotation.
+= grasp | v | ɡræsp | to understand something fully | kavramak | It took me years to grasp this idea.
+= verdict | n | ˈvɜːrdɪkt | an official or final decision | karar, hüküm | The jury reached a verdict in two days.
+= unsettle | v | ʌnˈsetəl | to make someone feel uneasy or worried | tedirgin etmek | Sudden changes can unsettle a whole team.
+= oblige | v | əˈblaɪdʒ | to make it necessary for someone to do something | mecbur bırakmak | The new law may oblige companies to publish the data.
+? How did Turing change the question about thinking machines?
+? What is Searle's room meant to show?
+? Why does the writer compare the machine to a mirror?
+! How can you tell that another person has really understood you?
+! Have you ever repeated something correctly without understanding it?
+! Would you accept a medical diagnosis from a machine that is right more often than doctors?
+! Which side of the argument about the room do you find more convincing?
+* If behavior is all we can observe, what else could understanding be?
+* Would a machine that understands deserve any rights?
+* Do we demand more explanation from machines than from people?
+* What evidence, if any, would convince you that a machine has a mind?

@@ -1,0 +1,168 @@
+@ space | 1 | Uzayda süzülen, büyük antenli bir uzay aracı
+
+# 7 r-voyager | A Message in a Bottle, Thrown into Space
+In 1977, two spacecraft left Earth to explore the outer planets. Voyager 1 and Voyager 2 were built for a mission of only a few years. Decades later, they are still traveling, farther from home than any other machines we have made. Their computers have less memory than a single photo on your phone needs, yet engineers still talk to them.
+On their way, they changed our view of the solar system. They showed active volcanoes on Io, a moon of Jupiter, and sent back detailed pictures of Saturn's rings. Voyager 2 remains the only spacecraft to have visited Uranus and Neptune.
+In 2012, Voyager 1 crossed an invisible border and entered the space between the stars. Its radio signal is now incredibly faint. Even at the speed of light, a message needs roughly a day to reach it, so a simple question and answer take about two.
+Each spacecraft carries a golden record with music, greetings in many languages, and sounds of our planet, such as wind, rain, and laughter. If anyone ever finds it, they will get a small portrait of humanity.
+Their power is slowly fading, and one day they will fall silent. Still, they will keep drifting through the galaxy, carrying our hello.
+= explore | v | ɪkˈsplɔːr | to travel through a place to learn about it | keşfetmek | We want to explore the old city on foot.
+= invisible | adj | ɪnˈvɪzəbəl | impossible to see | görünmez | The wind is invisible, but you can feel it.
+= faint | adj | feɪnt | very weak and hard to hear or see | çok zayıf | I heard a faint noise from the kitchen.
+= portrait | n | ˈpɔːrtrət | a picture or description of a person or thing | portre | The film is an honest portrait of small-town life.
+= fade | v | feɪd | to slowly become weaker | yavaşça azalmak | Colors fade if you leave the shirt in the sun.
+= drift | v | drɪft | to move slowly without control | sürüklenmek | The boat began to drift away from the shore.
+? What was the original purpose of the Voyager mission?
+? Why does it take so long to talk to Voyager 1?
+? What does the golden record contain?
+! What song would you put on the golden record?
+! What sound best represents your hometown?
+! Do you like the idea of sending messages to unknown listeners?
+! What is something old that you own and that still works perfectly?
+* Is it wise to tell possible aliens where we live?
+* Should we spend money on space while there are problems on Earth?
+* Why do modern products often have shorter lives than Voyager?
+* What should a message from humanity say today?
+
+# 4 | Our Small Blue Home
+In February 1990, a spacecraft called Voyager 1 was very far from home. It was about six billion kilometers away. Its cameras had no more planets to visit, but a group of scientists asked for one last photo.
+The spacecraft slowly turned around and looked back. It took a picture of the Earth. In the photo, our planet is only a tiny blue dot in a line of sunlight. You can easily miss it.
+There are no countries in the picture. You cannot see cities, mountains, or oceans. But everyone you know is on that dot. Every birthday, every war, and every love story happened there.
+The cameras were turned off soon after that. The photo did not teach us much about space, but it taught us something about ourselves. Our home is small, and we do not have another one. Maybe we should be a little kinder to it, and to each other.
+= spacecraft | n | ˈspeɪskræft | a machine that travels in space | uzay aracı | The spacecraft flew past the moon.
+= planet | n | ˈplænɪt | a large round object that goes around a star | gezegen | Mars is a red planet.
+= tiny | adj | ˈtaɪni | very small | minicik | The baby has tiny hands.
+= miss | v | mɪs | to not see or notice something | gözden kaçırmak | The door is easy to miss.
+= turn off | pv | tɜːrn ɔːf | to stop a machine from working | kapatmak | Please turn off the lights.
+= kind | adj | kaɪnd | nice and helpful to other people | nazik, iyi kalpli | Our neighbor is a kind woman.
+? Where was Voyager 1 when it took the photo?
+? What does the Earth look like in the picture?
+? What did the photo teach us?
+! Do you like to look at the sky at night?
+! What is the most beautiful photo on your phone?
+! What does "home" mean to you?
+! What can you do to be kind to our planet?
+* Would you like to travel to space? Why or why not?
+* Why do people feel small when they look at the stars?
+* Should we spend money on space or on problems at home?
+* Can a photo change the way people think?
+
+# 5 | Fixing a Machine You Cannot Touch
+Imagine that your computer breaks, but it is not on your desk. It is more than twenty billion kilometers away, and it was built in the 1970s. Can you still fix it?
+Engineers at NASA had this problem in November 2023. Voyager 1, the most distant machine we have ever made, suddenly began to send nonsense. The signal still arrived, but nobody could read it.
+Every step was slow. A message needed almost a whole day to reach the spacecraft, and the answer needed another day. Some people who built it had already died, so the team had to study old papers to understand how it worked.
+In the end, they found the problem. A small part of the computer's memory was broken. They could not replace it, so they cut the program into pieces and put the pieces in different places.
+In April 2024, they waited for two days, and then a clear message appeared on the screen. People in the room cheered like sports fans. An old machine was speaking again.
+= distant | adj | ˈdɪstənt | far away | uzak | We could see distant mountains.
+= nonsense | n | ˈnɑːnsens | words or information with no meaning | saçmalık, anlamsız şey | That story is complete nonsense.
+= memory | n | ˈmeməri | the part of a computer that keeps information | bellek | My phone does not have enough memory.
+= replace | v | rɪˈpleɪs | to put a new thing in the place of an old one | değiştirmek | We need to replace the old window.
+= piece | n | piːs | a part of something | parça | Can I have a piece of cake?
+= cheer | v | tʃɪr | to shout because you are happy | tezahürat yapmak, sevinçle bağırmak | The fans cheer when the team wins.
+? What was the problem with Voyager 1?
+? Why was it difficult to repair?
+? How did the engineers solve the problem?
+! Are you good at fixing things? What can you fix?
+! What is the oldest machine that you still use?
+! Do you read instructions, or do you just try?
+! How patient are you when you wait for an answer?
+* Why do some old machines work longer than new ones?
+* Should companies write better instructions for the future?
+* When should we stop repairing something and say goodbye?
+* What can a team do that one clever person cannot do?
+
+# 6 | A Lucky Line of Planets
+In 1965, a student named Gary Flandro had a summer job with a rather lonely task. He had to calculate how a spacecraft could reach the outer planets. While he was drawing the paths of Jupiter, Saturn, Uranus, and Neptune, he noticed something wonderful.
+In the late 1970s, all four planets would be on the same side of the sun. A single spacecraft could visit them one after another. This happens only about once every 175 years.
+There was an even better part. When a spacecraft flies close to a big planet, the planet's gravity pulls it and throws it forward, like a stone from a sling. It gains speed without using fuel. With this help, a trip to Neptune would take about twelve years instead of thirty.
+NASA had to decide quickly, because the next chance would come in the 22nd century. Two spacecraft, Voyager 1 and Voyager 2, were launched in 1977. Voyager 2 passed all four giants and reached Neptune in 1989.
+We often say that success is a mixture of luck and preparation. The planets did their part by standing in the right place. But somebody still had to look at the numbers, see the open door, and run through it.
+= calculate | v | ˈkælkjəleɪt | to find an answer by using numbers | hesaplamak | Can you calculate the total cost?
+= path | n | pæθ | the line along which something moves | yol, yörünge | The storm changed its path.
+= gravity | n | ˈɡrævəti | the force that pulls things toward each other | yer çekimi | Gravity keeps us on the ground.
+= gain | v | ɡeɪn | to get more of something | kazanmak | You will gain a lot of experience here.
+= launch | v | lɔːntʃ | to send a spacecraft into the sky | fırlatmak | They will launch the rocket on Monday.
+= preparation | n | ˌprepəˈreɪʃən | the work of getting ready for something | hazırlık | Good preparation is half of the job.
+? What did the student notice about the planets?
+? How does a planet help a spacecraft to gain speed?
+? Why did NASA have to decide quickly?
+! What was your most interesting summer job or project?
+! Tell me about a lucky chance that you used, or missed.
+! Do you make decisions quickly or slowly?
+! Would you start a project that takes twelve years?
+* Is success mostly luck, talent, or hard work?
+* Why do young people sometimes see things that experts miss?
+* What chances does the world have today that may not come back?
+* How can we recognize an open door when we see one?
+
+# 8 | The Volcano in the Corner
+On the morning of March 9, 1979, a young engineer named Linda Morabito sat down to do a routine job. Voyager 1 had just flown past Jupiter, and she was checking a picture to work out exactly where the spacecraft was. To do that, she needed faint stars in the background, so she made the image much brighter than anyone normally would.
+The stars appeared. So did something else. At the edge of Io, one of Jupiter's moons, a pale shape resembling an umbrella rose into the darkness. It had not been there before she adjusted the brightness.
+Her first thought was that something was wrong with the camera. Together with her colleagues, she spent the day eliminating one explanation after another: another moon, a fault in the equipment, a smudge. By the evening only one possibility was left. They were looking at a volcano that was erupting at that very moment, throwing material hundreds of kilometers into space.
+No active volcano had ever been seen beyond Earth. Until then, Io had been expected to be as cold and dead as our own moon. We know today that it is the most volcanically active place in the solar system, squeezed and heated by the enormous gravity of Jupiter.
+What makes the story so appealing is that the discovery had been available to anybody. Other people had the same picture on their desks. They were searching for the things they expected to find, however, whereas she was looking carefully at a part of the image that nobody considered interesting. Now and then, the margins are where the news is.
+= work out | pv | wɜːrk aʊt | to find an answer by thinking or calculating | çözmek, hesaplayıp bulmak | I cannot work out how much we owe.
+= resemble | v | rɪˈzembəl | to look like something | benzemek | The two houses resemble each other.
+= smudge | n | smʌdʒ | a dirty mark | leke, bulaşık iz | There is a smudge on your glasses.
+= erupt | v | ɪˈrʌpt | to explode and throw out hot material | patlamak, püskürmek | The volcano could erupt again this year.
+= enormous | adj | ɪˈnɔːrməs | extremely large | devasa | They live in an enormous apartment.
+= margin | n | ˈmɑːrdʒɪn | the edge of a page or area | kenar, marj | She wrote a note in the margin.
+? Why did the engineer make the picture brighter?
+? What did the team think before they accepted the volcano?
+? Why did other people not notice it?
+! Do you usually notice small details?
+! Have you ever found something interesting while doing a boring job?
+! What do you check first when something looks wrong?
+! Which discovery would you like to have made?
+* Do our expectations stop us from seeing what is really there?
+* Is it an advantage or a disadvantage to be a beginner?
+* Will machines make discoveries like this one instead of people?
+* Why do we need other people to confirm what we see?
+
+# 9 | Who Speaks for Earth?
+Bolted to the side of each Voyager spacecraft is a gold-plated record, packed with music, greetings in dozens of languages, and the sound of rain. It was assembled in a matter of months in 1977 by a small committee under the astronomer Carl Sagan. Few groups have ever been handed such a preposterous assignment: to introduce humanity, in under two hours, to somebody who may not exist.
+Their choices were touching, and inevitably contentious. War, poverty, and disease were left out, since the committee wished to make a good first impression. One may sympathize, yet it is a curious portrait that omits everything its subject is ashamed of. Any of us, asked to describe our own family to a stranger, would probably do the same.
+The record itself is harmless, for it will drift for ages without coming near another star. The broader question it raises is not. Radio messages have since been beamed deliberately toward distant systems, and unlike a slow spacecraft, they travel at the speed of light. Should anyone be entitled to send them? Some scientists argue that curiosity is worth the risk. Others, the late Stephen Hawking among them, pointed out that when advanced travelers met less advanced hosts on our own planet, matters seldom ended well for the hosts.
+What is awkward is that nobody has the authority to decide. No parliament represents the Earth. An observatory with a large enough antenna can, in principle, speak on behalf of eight billion people who have not been consulted.
+Perhaps that is the true value of the golden record. It was addressed to the stars, but it can only have been meant for us. Before we work out what to say to strangers, we would have to agree on who we are, and we are nowhere near finished with that conversation.
+= preposterous | adj | prɪˈpɑːstərəs | completely unreasonable or silly | akıl almaz, saçma | It is a preposterous idea, but it might work.
+= contentious | adj | kənˈtenʃəs | likely to cause disagreement | tartışmalı | Salaries are a contentious subject.
+= sympathize | v | ˈsɪmpəθaɪz | to understand and share someone's feelings | hak vermek, anlayış göstermek | I sympathize with parents of small children.
+= entitled | adj | ɪnˈtaɪtəld | having the right to do or have something | hak sahibi | You are entitled to a refund.
+= consult | v | kənˈsʌlt | to ask someone for advice or an opinion | danışmak | You should consult a lawyer first.
+= on behalf of | phr | ɑːn bɪˈhæf əv | as the representative of someone | adına | I am speaking on behalf of the whole team.
+? What did the committee leave out of the record, and why?
+? Why are radio messages different from the golden record?
+? What is awkward about sending messages into space?
+! Which sound or song would you add to the record?
+! How do you introduce yourself or your family to strangers?
+! Which weakness of your country would you mention honestly?
+! Would you answer if a message from space arrived tomorrow?
+* Is hiding the truth in order to make a good impression a form of lying?
+* Who should have the right to speak for all of humanity?
+* Is it wiser to stay silent in an unknown universe?
+* Could a message from space unite people, or would it divide them?
+
+# 10 | The Longest Goodbye
+Every so often, a small group of engineers in California meets to decide what an old machine can live without. Voyager's power declines a little every year, and to keep the spacecraft speaking they have switched off, one after another, heaters, backup systems, and finally instruments that had been working since 1977. It is delicate, unglamorous work, rather like helping an elderly relative move into a smaller apartment, room by room.
+Several of those who first built the craft are no longer alive. Some of the people who now look after it had not been born when it left. In an age that measures attention in seconds, there is something almost subversive about a project that has outlasted careers, computers, and the country which was once its great rival.
+Nor will the end of the conversation be the end of the journey. When the last transmitter falls silent, the two spacecraft will simply go on. In some forty thousand years one of them will pass, at a very respectful distance, a star that has no particular interest in us. Long after the pyramids have worn away, these two awkward bundles of antennas and gold may well be the most durable objects our species has ever made, and nobody will be there to look at them.
+It is tempting to find this melancholy. I find it oddly bracing. Medieval masons laid the foundations of cathedrals whose towers they knew they would never see. They did so not in ignorance of their mortality but as a kind of reply to it.
+To care for something that will outlive us, and to do so competently, on an ordinary Tuesday, with a budget and a cup of bad coffee: seldom does human ambition look more modest, or more magnificent. The goodbye is a long one because the hello was sincerely meant.
+= delicate | adj | ˈdelɪkət | needing careful handling | hassas | This is a delicate matter.
+= subversive | adj | səbˈvɜːrsɪv | challenging the usual order of things | düzene aykırı, sarsıcı | His jokes were gently subversive.
+= outlast | v | ˌaʊtˈlæst | to continue to exist longer than something | -den uzun ömürlü olmak | This table will outlast all of us.
+= durable | adj | ˈdʊrəbəl | able to last a long time | dayanıklı | Leather is a durable material.
+= bracing | adj | ˈbreɪsɪŋ | giving you energy and strength | canlandırıcı | We took a bracing walk along the shore.
+= mortality | n | mɔːrˈtæləti | the fact that we must die | ölümlülük | The illness reminded him of his own mortality.
+? Why are parts of the spacecraft being switched off?
+? What will happen after the last transmitter falls silent?
+? Why does the writer mention medieval masons?
+! What is the longest project you have ever been part of?
+! Which of your possessions do you think will outlast you?
+! How do you usually say goodbye to places or people?
+! What would you like to be remembered for?
+* Should societies invest in projects that no living person will see completed?
+* Is there value in an object that nobody will ever look at?
+* How does an awareness of mortality affect the way people work?
+* Can caring for a machine be a meaningful act?

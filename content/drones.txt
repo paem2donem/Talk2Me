@@ -1,0 +1,167 @@
+@ space | 4 | Sisli tarım terasları üzerinde uçan bir dron
+
+# 4 | A Helper Above the Field
+Kerem's grandfather had a farm on a hill. Every morning, he walked around his fields for two hours and looked at the plants. Now Kerem has the same farm, but he has a new helper. It has four small propellers, and it can fly.
+Every week, a drone goes up and takes pictures of the whole farm. It needs only ten minutes. A computer looks at the pictures and shows different colors. Green means that the plants are healthy. Yellow means that something is wrong.
+Yesterday, there was a yellow corner near the road. Kerem went there and found a broken water pipe. He fixed it before the plants died.
+But he still walks in the morning sometimes. The drone can see the whole field, but it cannot smell the earth or hear the birds. His grandfather always said that a good farmer leaves footprints in his field. Kerem thinks that he was right.
+= farm | n | fɑːrm | a place where people grow food or keep animals | çiftlik | My uncle has a small farm.
+= hill | n | hɪl | a high area of land, smaller than a mountain | tepe | The old school is on a hill.
+= field | n | fiːld | an area of land with plants or grass | tarla | The horses are in the field.
+= whole | adj | hoʊl | all of something | bütün, tüm | I read the whole book in one day.
+= corner | n | ˈkɔːrnər | the place where two sides meet | köşe | The lamp is in the corner.
+= smell | v | smel | to notice something with your nose | koklamak, kokusunu almak | Can you smell the coffee?
+? How does the drone help Kerem?
+? What did Kerem find near the road?
+? Why does he still walk in the field?
+! Did you ever visit or work on a farm?
+! Do you grow any plants at home?
+! What did your grandparents do every day?
+! Would you like to fly a drone? Where?
+* What jobs on a farm can machines do well?
+* What do we lose when machines do everything?
+* Is life in a village better than life in a city?
+* Will there be farmers in one hundred years?
+
+# 5 | Blood from the Sky
+A doctor in a small hospital in the hills of Rwanda has a problem. A woman has lost a lot of blood after the birth of her baby. The hospital does not have the right kind of blood, and the nearest big city is hours away on difficult roads.
+In the past, the doctor could only hope that a car would arrive in time. Since 2016, there has been another way. She sends a message, and a worker in a distribution center puts the blood into a small box. A few minutes later, an airplane without a pilot flies over the hills.
+It does not land at the hospital. It comes down low, opens a door, and drops the box. A simple paper parachute brings it gently to the ground. Then the airplane turns around and flies home.
+The whole trip often takes about half an hour. The system started with blood, but today it also carries medicine and vaccines. In a country with thousands of hills, the shortest road is in the air.
+= blood | n | blʌd | the red liquid in your body | kan | They took some blood for a test.
+= birth | n | bɜːrθ | the time when a baby is born | doğum | She called us after the birth of her son.
+= hope | v | hoʊp | to want something to happen | ummak | I hope that you feel better.
+= pilot | n | ˈpaɪlət | a person who flies an airplane | pilot | The pilot spoke to the passengers.
+= parachute | n | ˈperəʃuːt | a large cloth that helps things fall slowly | paraşüt | He jumped with a red parachute.
+= medicine | n | ˈmedəsən | something you take when you are sick | ilaç | Take this medicine after dinner.
+? Why does the doctor need help quickly?
+? How does the airplane deliver the box?
+? Why is this system so useful in Rwanda?
+! Have you ever given blood? How was it?
+! How far is the nearest hospital from your home?
+! What do you usually order for delivery?
+! Are you afraid of doctors or hospitals?
+* What other things could small airplanes carry?
+* Why do some new ideas start in small countries?
+* Would you like to see many drones over your city?
+* How can technology help people in villages?
+
+# 6 | The Airport That Stopped for a Drone
+On the evening of December 19, 2018, a worker at Gatwick, one of the busiest airports in Britain, reported something in the sky. It looked like a drone. Because even a small drone can damage an engine, the runway was closed immediately.
+Everyone expected a short delay. However, whenever the airport tried to open again, somebody saw a drone. The police searched with helicopters, and even the army was called. In the end, about a thousand flights were canceled or sent to other airports, and around 140,000 people could not travel in the week before Christmas.
+The strangest part is that nobody ever solved the mystery. The police arrested two people, but they were innocent, and they later received an apology and money. No drone was found, and there was no clear photo, although thousands of people with phones were there.
+Was there one drone, or two, or none at all? Some experts think that nervous people may have mistaken police drones for the enemy. Others are sure that there was a real attack.
+Since then, many airports have bought systems that can find drones and stop them. It is easier to protect a runway than to protect people from their own fear of missing something.
+= report | v | rɪˈpɔːrt | to tell someone about something that happened | bildirmek | You should report the accident to the police.
+= delay | n | dɪˈleɪ | a time when you have to wait longer than expected | gecikme | There is a delay of one hour.
+= cancel | v | ˈkænsəl | to decide that something will not happen | iptal etmek | I had to cancel the meeting.
+= mystery | n | ˈmɪstəri | something that nobody can explain | gizem | It is a mystery where my keys are.
+= apology | n | əˈpɑːlədʒi | words that say you are sorry | özür | He sent me a letter of apology.
+= nervous | adj | ˈnɜːrvəs | worried or a little afraid | gergin, tedirgin | I am nervous before every flight.
+? Why was the runway closed?
+? What happened to the two people who were arrested?
+? What is still unclear about the story?
+! What was your longest delay at an airport or a station?
+! What do you do when you have to wait for hours?
+! Do you like mysteries in books and films?
+! Have you ever been sure that you saw something, but you were wrong?
+* Was it right to close the airport for such a long time?
+* How can fear make people see things that are not there?
+* Should people need a license to own a drone?
+* What should the police do after they arrest an innocent person?
+
+# 7 | Painting with a Thousand Lights
+The audience looks up and waits. Suddenly, hundreds of tiny lights rise from behind a hill, spread out, and form the shape of a whale. It swims across the night sky, opens its mouth, and dissolves into stars. Nobody hears a single explosion.
+It did not take long for drone shows to catch on. One of the first took place in Austria in 2012, with only 49 machines. A few years later, the Winter Olympics used more than a thousand. Today, cities book thousands of drones for national holidays and New Year's Eve.
+How do they avoid crashing into each other? The secret is that they hardly need to think. Artists draw the pictures on a computer, and software works out a safe path for every drone. On the night of the show, each machine simply follows its own route, checking its position again and again. Usually, only a few people on the ground are in charge of the whole performance.
+Compared with fireworks, the advantages are clear. There is less smoke, less noise to frighten animals, and the drones can be used again. However, they can't fly in strong wind or heavy rain, so organizers need a Plan B.
+Will they replace fireworks altogether? Perhaps not. Some people miss the bang, the smell, and the feeling in the stomach. But a firework can only explode. A drone show can tell a story, and people have always gathered in the dark for that.
+= dissolve | v | dɪˈzɑːlv | to slowly disappear | çözülmek, dağılmak | The crowd began to dissolve after midnight.
+= catch on | pv | kætʃ ɑːn | to become popular | yaygınlaşmak, tutmak | I do not think this fashion will catch on.
+= in charge of | phr | ɪn tʃɑːrdʒ əv | responsible for something | -den sorumlu | Who is in charge of the lights?
+= performance | n | pərˈfɔːrməns | a show in front of an audience | gösteri, performans | The performance starts at eight.
+= frighten | v | ˈfraɪtən | to make someone afraid | korkutmak | Loud noises frighten my dog.
+= altogether | adv | ˌɔːltəˈɡeðər | completely | tamamen | He gave up sugar altogether.
+? How do the drones avoid each other?
+? What are the advantages of drone shows?
+? What do some people miss when there are no fireworks?
+! Do you enjoy fireworks, or do you find them too loud?
+! What is the best show you have ever seen?
+! What picture would you like to see in the sky?
+! How do you usually celebrate New Year's Eve?
+* Should fireworks be banned in cities?
+* Is a show less impressive when a computer controls it?
+* Do companies have the right to put advertisements in the night sky?
+* Why do people like to watch things together instead of alone?
+
+# 8 | Seeing Through the Forest
+For more than a century, archaeologists explored the jungles of Guatemala on foot, cutting their way through the vegetation with machetes. It was possible to walk within a few meters of a buried pyramid and notice nothing but a green hill. Then the search moved into the air.
+The technique is called lidar. An aircraft, or increasingly a drone, sends out hundreds of thousands of laser pulses every second and measures how long each takes to return. Most of them bounce off leaves. A few slip through the gaps and reach the ground. Once the leaves are removed by software, the bare shape of the land appears, together with everything people once built on it.
+In 2018, a team announced the results of a survey carried out this way in northern Guatemala. More than sixty thousand unknown structures had been identified, including houses, fortresses, canals, and raised roads connecting distant cities. The ancient Maya, it seemed, had been far more numerous and better organized than most textbooks had suggested.
+The images have not made field work unnecessary. A shape on a screen may be a temple or simply a pile of rocks, and only somebody with a shovel can tell them apart. What has changed is the order of events. Researchers now know where to dig before they start walking.
+There is an uneasy side to the story as well. The same maps that guide scientists could guide looters, so exact locations are often kept secret. To discover something has always meant exposing it. The forest had been a poor librarian, perhaps, but for a thousand years it was an excellent guard.
+= vegetation | n | ˌvedʒəˈteɪʃən | the plants in an area | bitki örtüsü | Thick vegetation covered the path.
+= bounce | v | baʊns | to hit a surface and move away from it | sekmek | The ball will bounce off the wall.
+= survey | n | ˈsɜːrveɪ | a careful study of an area or a group | araştırma, inceleme | A survey of the land took two months.
+= numerous | adj | ˈnuːmərəs | many | çok sayıda | There are numerous reasons for this decision.
+= uneasy | adj | ʌnˈiːzi | slightly worried or uncomfortable | huzursuz, tedirgin | I felt uneasy in the empty building.
+= expose | v | ɪkˈspoʊz | to show something that was hidden or protected | açığa çıkarmak | Low water can expose old shipwrecks.
+? Why was it so difficult to find ruins in the jungle?
+? What did the survey announced in 2018 reveal?
+? Why are exact locations often kept secret?
+! Would you enjoy taking part in an archaeological dig?
+! Which historical site in your country impressed you the most?
+! What do you think lies buried under your own city?
+! Do you prefer museums or ruins in the open air?
+* Should ancient places be left undisturbed?
+* How does new technology change what we believe about the past?
+* Who owns the objects found in the ground?
+* Is it always good to know more?
+
+# 9 | Who Owns the Air Above Your Garden?
+During the Second World War, military aircraft began using a small airfield in North Carolina, and they passed so low over the farm of a man named Thomas Causby that his chickens panicked. Some flew into the walls and died. The farmer lost his business, slept badly, and finally sued the government.
+His case reached the Supreme Court, which found itself confronted with an ancient maxim: whoever owns the soil owns everything above it, up to the heavens. In 1946, the judges declared that this doctrine had no place in the modern world. If every landowner could demand payment from every passing aircraft, aviation would be strangled. Yet they did not leave the farmer empty-handed. A person who owns land, they reasoned, must control at least the lower air above it, since otherwise he could neither plant a tree nor build a fence.
+Where exactly the lower air ends, the court prudently declined to say. For decades nobody minded, because airplanes stayed high and gardens stayed low. The gap in between was occupied by birds.
+Drones have moved into precisely that gap. A neighbor's machine hovering outside a bedroom window is not an airplane, nor is it quite a trespasser. Existing rules on safety, privacy, and nuisance each cover a corner of the problem, and none covers the whole of it. Some irritated homeowners have reached for a shotgun, which is illegal and ill-advised, though not altogether hard to understand.
+Before long, delivery companies will want the same few meters. We shall then have to decide something our grandparents never had to consider: whether the quiet space above a garden belongs to its owner, to the public, or to whoever happens to have a package to drop.
+= sue | v | suː | to take legal action against someone | dava etmek | She decided to sue the company.
+= prudently | adv | ˈpruːdəntli | in a careful and sensible way | ihtiyatla | He prudently saved half of his salary.
+= hover | v | ˈhʌvər | to stay in one place in the air | havada asılı kalmak | The helicopter continued to hover over the bridge.
+= trespasser | n | ˈtrespəsər | a person who enters private land without permission | izinsiz giren kişi | The dog barked at the trespasser.
+= nuisance | n | ˈnuːsəns | something annoying or causing trouble | baş belası, rahatsızlık | The noise is a nuisance to everyone in the building.
+= ill-advised | adj | ˌɪl ədˈvaɪzd | not wise and likely to cause problems | akılsızca | It would be ill-advised to travel in this storm.
+? Why did Thomas Causby sue the government?
+? What did the court decide about the old doctrine?
+? Why do drones create a new legal problem?
+! How would you react if a drone hovered above your balcony?
+! Do noises from neighbors ever disturb you?
+! Would you give up some privacy for faster deliveries?
+! Have you ever had a disagreement about borders or property?
+* Can laws keep up with technology, or do they always come too late?
+* Should the lower air be treated like a public road?
+* Is silence something that people should have a right to?
+* When does the freedom to fly become an invasion of privacy?
+
+# 10 | The Ethics of Distance
+A man leaves his house in a quiet suburb, kisses his children, and drives to work. There he sits down before a screen and, over the course of the day, decides whether a figure on a hillside seven thousand miles away will live. In the evening he picks up some milk on the way home. Few images capture so economically what is new, and what is disquieting, about war at a distance.
+The instinctive objection is that such killing must be too easy. Remove the danger and the smell, the argument runs, and you remove the last brake. It is a serious argument, though it sits awkwardly with the facts. Many operators report the very opposite of indifference. Unlike the bomber pilot of old, who was gone before the smoke rose, they may watch a person for weeks, note when he waters his goats, and then be required to stay and look.
+Distance, then, is not a single thing. There is distance in space, which cameras have all but abolished. There is distance in risk, which has never been greater, and which troubles even those who benefit from it, for reciprocity has long been thought to be part of what separates a soldier from an executioner. And there is distance in responsibility, the most treacherous of all, since a decision passed through enough screens, analysts, and lines of code may end up belonging to no one.
+It is this third kind that deserves our vigilance, not least because it is hardly confined to the battlefield. A clerk who rejects a claim, a programmer who tunes a filter, a consumer who clicks on the cheapest shirt: each acts on people who never quite come into view.
+Only seldom can we close the distance. What we can do is refuse its chief comfort, which is the whisper that whatever happens over there was not, in any meaningful sense, done by us.
+= disquieting | adj | dɪsˈkwaɪətɪŋ | causing worry | tedirgin edici | There was a disquieting silence in the house.
+= indifference | n | ɪnˈdɪfrəns | a lack of interest or feeling | umursamazlık | His indifference hurt her more than his anger.
+= reciprocity | n | ˌresɪˈprɑːsəti | a situation in which both sides give, receive, or risk the same | karşılıklılık | Friendship depends on reciprocity.
+= treacherous | adj | ˈtretʃərəs | dangerous in a way that is not obvious | sinsi, tehlikeli | The road is treacherous in winter.
+= vigilance | n | ˈvɪdʒələns | careful attention to possible danger | tetikte olma, uyanıklık | Freedom requires constant vigilance.
+= confine | v | kənˈfaɪn | to keep something within limits | sınırlamak | Please confine your remarks to the topic.
+? What is disquieting about the image in the first paragraph?
+? Why does the idea that such killing is "too easy" not fit the facts?
+? Which three kinds of distance does the writer describe?
+! Which of your everyday decisions affect people whom you never see?
+! Do you find it easier to say no by email than face to face?
+! Can you leave your work behind when you go home?
+! Has seeing something with your own eyes ever changed your opinion?
+* Is it wrong to fight without taking any risk yourself?
+* Who is responsible for a decision that was prepared by an algorithm?
+* Can consumers be expected to know the consequences of every purchase?
+* Does technology increase or reduce our sympathy for strangers?

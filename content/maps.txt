@@ -1,0 +1,167 @@
+@ ai | 5 | Alacakaranlıkta bir arabanın ön koltuğunda açılmış kâğıt harita
+
+# 9 r-maps | When the Map Does the Thinking
+There was a time when getting lost was an ordinary part of going somewhere new. You unfolded a map, misread it, argued with your passenger, and eventually asked a stranger. Today a calm voice tells us where to turn, and most of us obey without a second thought.
+The convenience is undeniable. Navigation apps steer us around traffic, make unfamiliar cities less intimidating, and give independence to people who might otherwise stay at home. A nervous driver can now arrive in a strange city on time and in a good mood. Few of us would seriously want to go back.
+Yet something subtle may be lost in the exchange. Finding your way demands attention: you notice landmarks, estimate distances, and gradually build a picture of the place in your mind. When we merely follow instructions, we tend to remember far less about the route. We arrive, but we could hardly explain how we got there.
+The same trade-off appears whenever a tool takes over a mental task. Calculators, spell checkers, and now artificial intelligence all free us from tedious work, while quietly removing the practice that once kept a skill alive. The question is not whether to use such tools, but which abilities we would regret losing.
+A modest compromise is to be deliberate. Glance at the whole route before you leave, switch the voice off on familiar roads, and occasionally allow yourself to wander. Ask a local for directions, even when you do not strictly need them. Being slightly lost, it turns out, is an excellent way of paying attention.
+= undeniable | adj | ˌʌndɪˈnaɪəbəl | so clear that it cannot be questioned | inkâr edilemez | Her talent is undeniable.
+= intimidating | adj | ɪnˈtɪmɪdeɪtɪŋ | making you feel nervous or less confident | göz korkutucu | The interview room was rather intimidating.
+= subtle | adj | ˈsʌtəl | not obvious and therefore hard to notice | ince, belli belirsiz | There is a subtle difference between the two words.
+= trade-off | n | ˈtreɪd ɔːf | a situation where you give up one thing to get another | ödünleşim | There is always a trade-off between speed and quality.
+= tedious | adj | ˈtiːdiəs | long, slow, and boring | sıkıcı | Filling in these forms is tedious.
+= deliberate | adj | dɪˈlɪbərət | done consciously and on purpose | bilinçli | She made a deliberate effort to speak slowly.
+? What benefits of navigation apps does the writer accept?
+? Why do we remember less when we follow instructions?
+? What compromise does the writer suggest?
+! How confident would you feel in a new city without your phone?
+! Which skill have you lost because a tool does it for you?
+! Tell me about a time you got lost. How did it turn out?
+! Do you ever switch technology off on purpose?
+* Which human skills should we protect even if machines perform them better?
+* Does artificial intelligence make us more capable or merely more dependent?
+* Who is responsible when a person follows a machine's bad advice?
+* Should schools limit tools that make learning effortless?
+
+# 4 | The Little Blue Dot
+You are in a new city. You open the map on your phone and see a small blue dot. The dot is you. But how does your phone know where you are?
+The answer is far above your head. More than twenty satellites fly around the Earth. They are about 20,000 kilometers away. Every satellite sends a signal that says, "This is my place, and this is the time."
+Your phone listens to these signals. A signal from a near satellite arrives a little earlier than a signal from a far one. The phone uses these small differences to find your place. It needs at least four satellites to do this well.
+Many people think that the satellites are watching them. They are not. They only send the time, and your phone does the math. In a tunnel or between tall buildings, the signals are weak, so the blue dot sometimes jumps into the sea.
+= dot | n | dɑːt | a small round mark | nokta | There is a red dot on the map.
+= satellite | n | ˈsætəlaɪt | a machine that flies around the Earth | uydu | The satellite takes pictures of the weather.
+= signal | n | ˈsɪɡnəl | information that is sent through the air | sinyal | There is no phone signal in the mountains.
+= arrive | v | əˈraɪv | to come to a place | varmak, ulaşmak | The train will arrive at six.
+= difference | n | ˈdɪfrəns | the way two things are not the same | fark | What is the difference between these two phones?
+= tunnel | n | ˈtʌnəl | a long hole under the ground or through a mountain | tünel | The car went into a dark tunnel.
+? How many satellites does the phone need?
+? What does every satellite send?
+? Why does the blue dot sometimes jump to the wrong place?
+! Do you use a map app every day or only in new places?
+! Did a map ever send you to the wrong place?
+! Can you find north without your phone?
+! What was the last new city you visited?
+* What would happen if all the satellites stopped for one day?
+* Should children learn to read paper maps?
+* Is it a problem that apps know where we are?
+* Which is better on a trip: a map, an app, or a local friend?
+
+# 5 | Twenty Minutes in a Café
+In 1956, a young Dutch man named Edsger Dijkstra was shopping in Amsterdam with the woman he was going to marry. They got tired, so they sat down at a café and had some coffee.
+Dijkstra worked with computers, and a question was on his mind: What is the shortest way from one city to another? You can try every possible road, but there are too many of them. Even a fast computer would need a very long time.
+He had no paper and no pencil, so he had to keep the idea simple. Start from your city and look at the nearest places first. Write down the shortest way to each one. Then move a little farther, and never check a place again when you are sure about it. In about twenty minutes, he had the answer.
+Today, the same idea helps map apps and the internet find their way. He later said that having no paper was lucky, because it forced him to avoid everything complicated.
+= possible | adj | ˈpɑːsəbəl | able to happen or be done | mümkün | Is it possible to change the date?
+= pencil | n | ˈpensəl | a thing for writing or drawing | kurşun kalem | Write your name in pencil.
+= nearest | adj | ˈnɪrɪst | the closest to a place | en yakın | Where is the nearest bank?
+= farther | adv | ˈfɑːrðər | at a greater distance | daha uzağa | We walked farther than yesterday.
+= lucky | adj | ˈlʌki | having good things happen by chance | şanslı | You are lucky to live near the sea.
+= avoid | v | əˈvɔɪd | to stay away from something | kaçınmak | I try to avoid sugar.
+? What question was on Dijkstra's mind?
+? Why did he have to keep the idea simple?
+? What uses the same idea today?
+! Where do your best ideas come to you?
+! Do you prefer the shortest way or the most beautiful way?
+! Do you take notes on paper or on your phone?
+! What do you usually do when you wait in a café?
+* Why do good ideas often come when we are resting?
+* Can having fewer tools make us more creative?
+* Is the shortest way always the best way? Give an example.
+* Which simple ideas from the past do we still use every day?
+
+# 6 | The Street That Used to Be Quiet
+For years, the only traffic on a small street was the neighbors' cars and a few children on bikes. Then, one winter, hundreds of strangers began to drive through it every morning. Nothing had changed on the street itself. A navigation app had simply discovered it.
+Apps are very good at saving time for each driver. When the main road is full, they send people to smaller streets nearby. If you are the only one who knows the shortcut, it works perfectly. If ten thousand people receive the same advice, the quiet street becomes a second main road.
+Many towns have tried to protect themselves. Some have added speed bumps, changed signs, or made streets one-way. In 2018, a small town in New Jersey even closed dozens of its streets to outsiders during rush hour. Angry residents elsewhere have reported accidents that never happened, hoping to fool the app.
+Whose street is it? Drivers say that everybody pays for public roads, so everybody can use them. Residents answer that a street where children play was never built for this.
+Both sides have a point. The app gives good advice to one person at a time, but a city is more than a collection of single drivers.
+= shortcut | n | ˈʃɔːrtkʌt | a quicker way to get somewhere | kestirme yol | We took a shortcut through the park.
+= protect | v | prəˈtekt | to keep someone or something safe | korumak | This cream will protect your skin.
+= rush hour | n | ˈrʌʃ aʊər | the time when most people travel to or from work | yoğun saat | Avoid the bridge during rush hour.
+= resident | n | ˈrezɪdənt | a person who lives in a place | sakin, oturan kişi | Every resident received a letter.
+= fool | v | fuːl | to make someone believe something that is not true | kandırmak | You cannot fool me with that story.
+= collection | n | kəˈlekʃən | a group of things together | bir araya gelmiş grup, koleksiyon | He has a collection of old coins.
+? Why did the quiet street suddenly become busy?
+? What have some towns done to protect their streets?
+? What do drivers say about public roads?
+! Is your street quiet or busy? Has it changed?
+! Do you use shortcuts when there is a lot of traffic?
+! How long do you spend in traffic every day?
+! What would you change about traffic in your city?
+* Should navigation apps be allowed to use every street?
+* Is it fair to close a public road to people from other places?
+* What happens when good advice for one person is bad for the group?
+* How could apps help cities instead of causing problems?
+
+# 7 | The Town a Map Invented
+In the 1930s, two mapmakers in the United States were working on a road map of New York State. Making a good map took years of travel and careful measuring, but copying one took only an afternoon. To protect their work, they set a trap.
+At a dusty crossing in the mountains, where there was nothing at all, they wrote the name of a town: Agloe. They had made it up by mixing the letters of their own initials. If Agloe ever appeared on somebody else's map, they would know at once that it had been copied.
+Some years later, it did appear, on a map by a famous rival. The case looked clear, until the rival company explained itself. Its people had checked the place, they said, and there really was an Agloe. Someone had seen the name on the original map and opened a general store there, calling it the Agloe General Store.
+So an invented town had turned into a real one, simply because a map said that it existed. The store eventually went out of business, and Agloe faded away again, although its name stayed on some maps for decades.
+We usually think of a map as a picture of the world. Now and then, the world looks at the picture and decides to follow it.
+= measure | v | ˈmeʒər | to find the size or distance of something | ölçmek | We need to measure the room before we buy a table.
+= trap | n | træp | a trick or device for catching someone | tuzak | The question was clearly a trap.
+= make up | pv | meɪk ʌp | to invent something | uydurmak | Did you make up that excuse?
+= initials | n | ɪˈnɪʃəlz | the first letters of a person's names | (ad soyad) baş harfleri | He wrote his initials on every page.
+= turn into | pv | tɜːrn ˈɪntuː | to become something different | -e dönüşmek | A small problem can turn into a big one.
+= fade away | pv | feɪd əˈweɪ | to slowly disappear | yavaş yavaş kaybolmak | The sound began to fade away.
+? Why did the two mapmakers invent a town?
+? How did Agloe become real?
+? What happened to the town in the end?
+! Have you ever visited a place that was very different from its description?
+! Would you like to live in a tiny town in the mountains?
+! What name would you give to a town that you invented?
+! Have you ever caught someone copying your work?
+* Can something become true simply because enough people believe it?
+* Is it acceptable to include a lie in order to protect your work?
+* What modern examples of "traps" against copying can you think of?
+* How do maps change the way we see a country or a border?
+
+# 8 | Mapping a Disaster from the Living Room
+When a powerful earthquake struck Haiti on January 12, 2010, rescue teams from many countries rushed to the capital, Port-au-Prince. They were about to run into a problem that no amount of equipment could solve. There was no detailed map of the city that everyone could use.
+Help came from an unexpected direction. On OpenStreetMap, a free map that anyone can edit, volunteers began tracing streets from satellite images. Most of them had never been to Haiti. They sat in kitchens and dormitories in Europe, America, and Asia, clicking along one alley after another.
+Within a couple of days, a nearly empty map had been filled with roads, and new images allowed people to mark collapsed buildings, blocked bridges, and camps where survivors were gathering. Rescue workers loaded the map onto their navigation devices and carried it into the field. For many of them it became the most complete picture available.
+The experience gave rise to a permanent movement. Volunteers now map vulnerable regions before a disaster happens, since it is far easier to draw a road calmly than in the middle of an emergency. The same method was used after the earthquakes that hit Türkiye and Syria in February 2023.
+There are limits, of course. A person looking at a photograph from space cannot know what a street is called or whether a clinic is still open. Local knowledge is indispensable. But the story does change our idea of who can help. Sometimes the most useful thing in an emergency is patience, a mouse, and a free evening.
+= collapse | v | kəˈlæps | to fall down suddenly | çökmek | The old roof may collapse under the snow.
+= run into | pv | rʌn ˈɪntuː | to meet a problem unexpectedly | (sorunla) karşılaşmak | You may run into trouble at the border.
+= trace | v | treɪs | to draw something by following its lines | üzerinden giderek çizmek | The children trace the letters with a pen.
+= survivor | n | sərˈvaɪvər | a person who stays alive after a disaster | kurtulan, hayatta kalan | Every survivor was taken to a hospital.
+= vulnerable | adj | ˈvʌlnərəbəl | easily harmed or damaged | savunmasız, kırılgan | Old buildings are vulnerable to earthquakes.
+= indispensable | adj | ˌɪndɪˈspensəbəl | too important to be without | vazgeçilmez | Her experience is indispensable to the team.
+? What problem did rescue teams run into in Port-au-Prince?
+? How did volunteers who were far away help them?
+? Why is local knowledge still necessary?
+! Have you ever volunteered for something? What was it like?
+! Is your home prepared for an earthquake or another emergency?
+! How well could you draw a map of your own neighborhood from memory?
+! What skills do you have that could be useful in a disaster?
+* Can help from a distance ever replace help on the spot?
+* Why are some places in the world still poorly mapped?
+* Should disaster preparation be taught in every school?
+* What are the risks of letting anyone edit an important map?
+
+# 10 | On Exactness
+Jorge Luis Borges once imagined an empire in which the art of cartography had reached such perfection that its scholars produced a map as large as the empire itself, matching it point for point. Later generations, less devoted to the subject, found the thing useless and left it to the sun and the winters. Tattered fragments of it survived in the deserts, sheltering animals and beggars.
+The tale takes up barely a page, yet it disposes of a stubborn illusion: that the best description is the most complete one. A map earns its keep by what it leaves out. The famous diagram of the London Underground lies cheerfully about distances and directions, and it is precisely this dishonesty that allows a stranger to change lines without breaking stride.
+The scholar Alfred Korzybski compressed the point into a slogan, reminding us that the map is not the territory. Few would dispute it when it is stated so baldly. Far more slippery are the maps that do not look like maps: a school grade, a credit score, a nation's economic output, the profile an application has quietly drawn of us. Each began as a sketch of something richer. Handled daily, the sketch comes to feel more solid than the thing, until a doctor consults the screen before the patient, and a teacher prepares children for the test rather than for the subject.
+To conclude that we should do without such simplifications would be absurd. Nobody can think at the scale of one to one. The question worth asking of any map is not whether it distorts, for it must, but who chose what to omit, and for what purpose.
+Only then does exactness recover its proper meaning. It lies less in the number of details than in an honest legend in the corner, one that tells the traveler what this map was made for, and where it should not be trusted.
+= fragment | n | ˈfræɡmənt | a small broken piece of something | parça, kırıntı | They found a fragment of an ancient cup.
+= dispose of | pv | dɪˈspoʊz əv | to get rid of something or deal with it completely | ortadan kaldırmak, işini bitirmek | One letter was enough to dispose of the rumor.
+= illusion | n | ɪˈluːʒən | a false idea or belief | yanılsama | He is under the illusion that he works hard.
+= compress | v | kəmˈpres | to make something shorter or smaller | sıkıştırmak, kısaltmak | Try to compress your idea into one sentence.
+= baldly | adv | ˈbɔːldli | in a plain, direct way | açıkça, dolandırmadan | She said baldly that the plan would fail.
+= omit | v | oʊˈmɪt | to leave something out | atlamak, dışarıda bırakmak | Please do not omit any names from the list.
+? Why did later generations consider the giant map useless?
+? What makes the London Underground diagram helpful?
+? What question should we ask of any map, according to the writer?
+! Which number in your life seems to describe you badly?
+! If you drew a map of your day, what would you leave out?
+! Do you prefer detailed explanations or simple summaries?
+! Have you ever trusted a figure more than your own eyes?
+* When does a useful simplification become a dangerous one?
+* Should people have the right to see the profile a company has made of them?
+* Can a country be understood through its statistics?
+* Is every description of a person partly a lie?

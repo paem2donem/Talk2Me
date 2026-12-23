@@ -1,0 +1,167 @@
+@ green | 2 | Denizdeki rüzgâr türbinlerine bakan bir teknisyen
+
+# 4 | An Office in the Sky
+Erik has an unusual office. It is eighty meters above the sea, and it has no chairs. Erik repairs wind turbines.
+In the morning, he takes a boat with two other workers. They wear warm orange clothes and heavy boots. When they arrive, they climb up inside the tower. There is a long ladder, and nobody talks on the way up.
+At the top, Erik opens a small door and stands on the roof. The wind is strong, so he always wears a rope. He can see the whole sea, some ships, and sometimes a dolphin. The big blades are not moving now. Erik changes some old parts and cleans the machine.
+At noon, the three workers sit down and eat their sandwiches. In the evening, his daughter asks, "Do you like your job?" Erik thinks for a moment. "It is cold and hard," he says. "But from my window, I can see tomorrow's weather."
+= boot | n | buːt | a strong shoe that covers your foot and ankle | bot | There is snow in my boot.
+= climb | v | klaɪm | to go up something | tırmanmak | We want to climb that hill.
+= ladder | n | ˈlædər | steps that you use to go up a wall | merdiven (portatif) | He is standing on a ladder.
+= strong | adj | strɔːŋ | having a lot of power | güçlü | The coffee is very strong.
+= rope | n | roʊp | a thick, strong string | halat, ip | Tie the boat with a rope.
+= blade | n | bleɪd | the long, flat arm of a turbine or fan | kanat, bıçak ağzı | One blade is longer than a bus.
+? Where is Erik's office?
+? Why does he wear a rope?
+? What does he like about his job?
+! What can you see from your window?
+! Are you afraid of high places?
+! What do you wear to work or school?
+! What do you eat at noon?
+* Would you like to do this job?
+* Which jobs are dangerous but important?
+* Is it better to work inside or outside?
+* What do children think about their parents' jobs?
+
+# 5 | From Flour to Light
+People have used the wind for a very long time. More than a thousand years ago, windmills in Persia turned heavy stones and made flour. Later, windmills in the Netherlands had to pump water away from the land, because much of the country is lower than the sea.
+In 1887, a Scottish teacher named James Blyth had a new idea. He built a small windmill in his garden, but he did not want to make flour. He wanted to make light. It worked, and his house was one of the first in the world with electricity from the wind.
+Blyth was a generous man. He had more electricity than he needed, so he offered to light the main street of the village for free. The people said no. They thought that the strange light was the work of the devil.
+Today, one large turbine at sea can make enough electricity for thousands of homes. The idea is the same as in Blyth's garden. And there are still people who do not like the look of it.
+= flour | n | ˈflaʊər | white powder for making bread | un | We need flour and eggs for the cake.
+= pump | v | pʌmp | to move water or air with a machine | pompalamak | They pump water from the river.
+= garden | n | ˈɡɑːrdən | land near a house with plants | bahçe | She grows tomatoes in her garden.
+= generous | adj | ˈdʒenərəs | happy to give things to other people | cömert | My uncle is a generous man.
+= village | n | ˈvɪlɪdʒ | a very small town | köy | Only two hundred people live in the village.
+= devil | n | ˈdevəl | the most powerful evil spirit | şeytan | He was dressed as the devil at the party.
+? What did windmills do in the Netherlands?
+? What was James Blyth's new idea?
+? Why did the village say no to his offer?
+! Is it windy where you live?
+! Would you say yes to free light from a neighbor?
+! What new thing were you afraid of at first?
+! What do you use electricity for every day?
+* Why are people often afraid of new things?
+* Is it better to make electricity at home or to buy it?
+* What do you think about the look of wind turbines?
+* What would you do for a week without electricity?
+
+# 6 | What Happens When the Wind Stops?
+The wind does not care about your schedule. It may blow all night, when everybody is asleep, and stop at six in the evening, when millions of people start to cook. This is the most common question about wind power, and it is a fair one.
+There is not one answer, but several. The first is distance. When it is calm in one region, it is often windy somewhere else, so long power lines can help countries to share. The second is mixture. The sun often shines when there is little wind, and in winter it is usually the other way around.
+The third answer is storage. Batteries are good for a few hours. For a longer time, some countries use two lakes, one high and one low. When there is too much electricity, they pump the water up the mountain. When they need it, they let the water run down again.
+The last answer is us. A washing machine does not have to run at six o'clock. If electricity is cheaper at night, many people are happy to wait.
+A sailor would find all of this quite normal. For thousands of years, people planned their work around the wind. We simply forgot about it for a while.
+= blow | v | bloʊ | (of the wind) to move | esmek | The wind can blow very hard here.
+= share | v | ʃer | to use something together with others | paylaşmak | Let's share the last piece of cake.
+= mixture | n | ˈmɪkstʃər | different things put together | karışım | The drink is a mixture of juice and tea.
+= storage | n | ˈstɔːrɪdʒ | keeping things until you need them | depolama | We use this room for storage.
+= sailor | n | ˈseɪlər | a person who works on a ship | denizci | The sailor had been at sea for a year.
+= normal | adj | ˈnɔːrməl | usual, not strange | normal | It is normal to be nervous.
+? What is the most common question about wind power?
+? How can two lakes store energy?
+? How can ordinary people help?
+! At what time do you use the most electricity?
+! Would you run your washing machine at night to save money?
+! Do you check the weather before you make plans?
+! What do you do when the electricity goes out?
+* Should electricity be more expensive in the evening?
+* Can neighboring countries depend on each other for energy?
+* Is it good or bad for people to live more with the weather?
+* What is the best mixture of energy for your country?
+
+# 7 | One Black Blade
+On the Norwegian island of Smøla, there's a wind farm with a problem. The island is also home to a lot of white-tailed eagles, and some of them kept flying into the turning blades.
+You'd think an eagle could see a thing as big as a church tower. But there's a catch. When the blades spin, the tips move so fast that they blur together, and to the bird, the air looks empty. On top of that, a hunting eagle is usually looking down at the ground, not ahead.
+Researchers came up with a solution that sounds almost too simple. On a few of the turbines, they painted one of the three blades black. That broke up the blur, and the birds could make out that something was moving. Over the next few years, the number of dead birds at those turbines went down by around seventy percent.
+It was a small study, and the scientists were careful to point out that it would have to be repeated elsewhere. What works for an eagle in Norway may not work for a bat in Texas.
+It's still worth remembering. The argument about wind power often sounds as if we had to choose between the climate and the birds. Sometimes that's true. And sometimes it turns out that nobody had asked what things look like from the other side. All it took was a bucket of paint and a change of perspective.
+= there's a catch | phr | ðerz ə kætʃ | there is a hidden problem | işin bir püf noktası var | The ticket is free, but there's a catch.
+= spin | v | spɪn | to turn around and around quickly | hızla dönmek | The wheels began to spin on the ice.
+= on top of that | phr | ɑːn tɑːp əv ðæt | in addition | üstüne üstlük | I was late, and on top of that, it was raining.
+= make out | pv | meɪk aʊt | to be able to see or hear something with difficulty | seçmek, ayırt etmek | I could not make out his face in the dark.
+= point out | pv | pɔɪnt aʊt | to tell someone an important fact | belirtmek | Let me point out one small mistake.
+= perspective | n | pərˈspektɪv | a way of seeing or thinking about something | bakış açısı | Try to see it from her perspective.
+? Why couldn't the eagles see the blades?
+? What did the researchers do, and what was the result?
+? Why were the scientists careful about their conclusion?
+! Have you ever solved a big problem with a small change?
+! Do you see any wild birds where you live?
+! When did you last look at something from another person's perspective?
+! Do you like the look of wind turbines?
+* What other machines are designed without thinking of animals?
+* How much should we pay to protect birds?
+* Why do simple solutions often come late?
+* Can we protect the climate and nature at the same time?
+
+# 8 | The Six Missing Minutes
+In the first weeks of 2018, millions of Europeans began to arrive late. The clocks on their ovens and radios were losing time, and by March they were almost six minutes behind. Nothing was wrong with the clocks. They had simply been counting the pulse of the electricity network, and the pulse had slowed down.
+A power grid does not work like a water tank. Hardly any electricity is stored in it, so at every moment the amount that is produced must match the amount that is used. If too little is produced, the heavy generators all over the continent turn slightly more slowly, and the frequency falls below its normal value of fifty cycles per second. That winter, a dispute between two neighbors in the Balkans had left a gap that nobody was filling. An oven clock in Spain could feel it.
+Keeping the balance is the job of a few people in quiet control rooms. They have always had to deal with surprises, such as the moment when an important soccer match ends and half a country switches on the kettle. Wind and solar power make their work more demanding, because now the supply can change as quickly as the demand. They study weather forecasts as carefully as any farmer.
+The missing minutes were eventually paid back. The network was made to run a little faster until the clocks were right again.
+Most of us never think about the grid unless the lights go out. But there is something impressive about a machine that reaches from Portugal to Türkiye, has no off switch, and depends on neighbors who do not always like each other.
+= grid | n | ɡrɪd | a network that carries electricity | elektrik şebekesi | The whole grid failed for an hour.
+= match | v | mætʃ | to be equal to or the same as something | denk olmak, uymak | The two numbers should match.
+= dispute | n | dɪˈspjuːt | a serious disagreement | anlaşmazlık | The dispute lasted for years.
+= gap | n | ɡæp | an empty space or something that is missing | boşluk, açık | There is a gap between the two buildings.
+= demanding | adj | dɪˈmændɪŋ | needing a lot of effort or skill | zorlu | Nursing is a demanding job.
+= eventually | adv | ɪˈventʃuəli | in the end, after a long time | sonunda | Eventually, we found the right street.
+? Why were the clocks late?
+? Why must production and use always be equal?
+? How do wind and solar power change the work in the control rooms?
+! Have you ever been late because of a clock?
+! Which systems do you use every day without noticing them?
+! How would your day change if there were no power until the evening?
+! Would you enjoy working in a control room?
+* Is it risky for so many countries to share one network?
+* What else do neighboring countries have to share, whether they like it or not?
+* Why do we notice good systems only when they fail?
+* Should electricity networks be owned by the state or by companies?
+
+# 9 | A View with Enemies
+When the Eiffel Tower was going up, some of the most distinguished writers and artists in France signed a furious protest. A gigantic black factory chimney, they called it, that would humiliate every monument in Paris. One of them, Guy de Maupassant, is said to have lunched regularly in its restaurant, because it was the only place in the city from which he could not see it. Today it would take a brave politician to propose pulling it down.
+One thinks of this whenever the subject of wind farms comes up. Those who object to them are not, as a rule, opposed to clean energy. They are attached to a horizon. They have looked at it every morning for forty years, and it is now to be handed over to a company whose directors live elsewhere. To call this selfish is cheap. A landscape is not only scenery. It is also where one's memories are kept.
+And yet the horizon they are defending was itself made, for the most part, by somebody's intrusion. The picturesque windmills that Rembrandt drew were industrial machinery. The fields were once a forest, and the charming stone bridge was put there to carry coal. Many a view that we think of as eternal was, at some point, a novelty with enemies.
+It does not follow that whatever is built will come to be loved. A great deal of what was called progress is still ugly after a century, and the protesters were right. What seems to help is whether people were asked, whether they have a share in the benefit, and whether somebody took the trouble to place the thing with care.
+A child who is growing up within sight of those slow white arms may one day paint them. She may also campaign to save them, when something newer is proposed.
+= distinguished | adj | dɪˈstɪŋɡwɪʃt | respected and admired for one's work | seçkin | The distinguished professor gave the first speech.
+= attached | adj | əˈtætʃt | feeling love or loyalty for someone or something | bağlı | He is very attached to his old car.
+= scenery | n | ˈsiːnəri | the natural features you see around you | manzara | We stopped to admire the scenery.
+= intrusion | n | ɪnˈtruːʒən | entering a place where you are not wanted | izinsiz girme, müdahale | Please forgive the intrusion.
+= eternal | adj | ɪˈtɜːrnəl | lasting forever | ebedî | They promised each other eternal friendship.
+= novelty | n | ˈnɑːvəlti | something new and unusual | yenilik | Electric light was still a novelty at that time.
+? How did some artists react to the Eiffel Tower?
+? What are the opponents of wind farms really defending, according to the writer?
+? What helps people to accept a new building?
+! Which view are you attached to?
+! Is there a building in your town that you find ugly?
+! Have you ever changed your mind about how something looks?
+! Would you accept a turbine near your home if it lowered your bills?
+* Who should decide what a landscape looks like?
+* Is beauty a serious argument in politics?
+* Do we grow to love everything we see often enough?
+* What will people in a hundred years want to save from our time?
+
+# 10 | On Speaking Terms with the Sky
+For most of history, to be at work was to be on terms with the sky. The miller ground when there was wind and slept when there was none; sailors bound for India sat for weeks in a harbor, eating into their provisions and playing cards; and in several languages a single word still serves for both "time" and "weather." Nobody thought it an outrage. One arranged oneself accordingly.
+Then came coal, and with it a new idea of freedom. Here was a wind that could be kept in a shed. A steam engine would turn at three in the morning in a dead calm, and before long it was the workers who were expected to turn with it. We have lived inside that promise for two centuries, so thoroughly that we no longer recognize it as one. That a lamp should light whenever we touch the switch seems to us less like a luxury than like a law of physics.
+It is this, I believe, rather than the look of the turbines, that makes some people uneasy about the change now under way. An economy that runs on sunlight and wind is being asked to renew an acquaintance it had thought was over. Engineers will soften the blow with batteries, cables, and clever software, and most of the time we shall notice nothing. But on certain still, gray days in January, the old creditor will be at the door.
+Need that be a humiliation? I am not so sure. There is a kind of dignity in being refused occasionally. Somebody who has had to wait for the wind knows a thing about his place in the world that is very hard to learn from a socket. Were the washing to be done on a bright day because it is bright, no civilization would fall.
+We will not go back to the miller's hours, nor should anyone wish it. But between a world that must obey us at every moment and one that ignores us altogether, there may be room for a third: one with which we are, once again, on speaking terms.
+= provisions | n | prəˈvɪʒənz | food and other supplies for a journey | erzak | They packed provisions for three days.
+= luxury | n | ˈlʌkʃəri | something expensive or pleasant that is not necessary | lüks | A quiet hour is a luxury for young parents.
+= under way | phr | ˌʌndər ˈweɪ | happening now | sürmekte, başlamış | Preparations for the visit are under way.
+= creditor | n | ˈkredɪtər | someone to whom money is owed | alacaklı | He sold his house to pay his creditor.
+= dignity | n | ˈdɪɡnəti | calm and serious behavior that earns respect | vakar, haysiyet | She accepted the defeat with dignity.
+= obey | v | oʊˈbeɪ | to do what you are told | itaat etmek | Soldiers must obey orders.
+? How did coal change people's relationship with nature?
+? Why are some people uneasy about wind and solar power, according to the writer?
+? What positive side does the writer see in waiting for the wind?
+! How does the weather affect your work or your mood?
+! When did you last have to wait for something you could not control?
+! What do you take for granted that your grandparents considered a luxury?
+! Could you adapt your daily schedule to the sun?
+* Does constant comfort make people weaker?
+* Is freedom the same thing as independence from nature?
+* Which limits might actually be good for us?
+* Would you accept a less reliable service for the sake of the climate?

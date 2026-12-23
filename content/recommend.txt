@@ -1,0 +1,168 @@
+@ ai | 4 | Gece metrosunda telefonuna bakan bir yolcu
+
+# 4 | What Should I Watch Tonight?
+It is Friday evening. You sit on the sofa, open an app, and see many movies. The app says, "Because you watched a space movie, you may like this." How does it know?
+The app remembers what you do. It knows which movies you finish and which movies you stop after ten minutes. It also looks at other people. If they like the same movies as you, the app shows you their other favorites.
+This can be very helpful because there are thousands of movies, and nobody can look at all of them. But there is a small problem. The app often shows you the same kind of movie again and again.
+So try something new sometimes. Ask a friend, choose a movie from a different country, or let your grandmother decide. You may be surprised. The app knows what you liked yesterday, but it does not know who you want to be tomorrow.
+= sofa | n | ˈsoʊfə | a long, soft seat for two or more people | kanepe | The cat always sleeps on the sofa.
+= finish | v | ˈfɪnɪʃ | to come to the end of something | bitirmek | I want to finish this book tonight.
+= favorite | n | ˈfeɪvərɪt | the thing you like best | en sevilen | This song is my favorite.
+= helpful | adj | ˈhelpfəl | useful for someone | yardımcı, faydalı | Thank you, that was very helpful.
+= choose | v | tʃuːz | to decide which thing you want | seçmek | You can choose any seat.
+= decide | v | dɪˈsaɪd | to make a choice after thinking | karar vermek | We must decide before Friday.
+? How does the app know what you like?
+? What is the small problem with the app?
+? What ideas does the text give for trying something new?
+! What kind of movies do you like?
+! Who chooses the movie in your family?
+! What was the last movie you did not finish? Why?
+! Do you like it when an app chooses music or movies for you?
+* Is it good or bad to have thousands of movies at home?
+* Do apps know us better than our friends do?
+* Why do people watch the same movie many times?
+* Is going to the movies still important?
+
+# 5 | People Like You
+Ayla likes jazz, long walks, and old cameras. Tom lives in another country. They have never met, but a music app knows that they are similar, because they often listen to the same songs.
+One day Tom discovers a new singer and plays her songs all week. The next morning, the app shows this singer to Ayla. It does not know what jazz is, and it does not understand the words. It only knows that when Tom likes something, Ayla often likes it too.
+Many shops and video sites use this idea. They compare millions of people and look for small groups with similar taste. That is why a shop can say, "Customers who bought this book also bought these."
+The method is simple, but it has a weak point. When you are new, the app knows nothing about you, so its first ideas are usually boring. It shows you what everybody likes.
+And sometimes it gets confused. If you buy one present for a baby, you may see baby clothes for a month.
+= similar | adj | ˈsɪmələr | almost the same | benzer | My sister and I have similar voices.
+= discover | v | dɪˈskʌvər | to find something for the first time | keşfetmek | We often discover good cafés by accident.
+= compare | v | kəmˈper | to look at how things are the same or different | karşılaştırmak | Always compare prices before you buy.
+= taste | n | teɪst | the kind of things that a person likes | zevk | We have the same taste in music.
+= customer | n | ˈkʌstəmər | a person who buys something | müşteri | The customer asked for a smaller size.
+= weak | adj | wiːk | not strong | zayıf | The phone signal is weak here.
+? Why does the app think that Ayla and Tom are similar?
+? What do shops compare?
+? What is the problem when a person is new?
+! Who has the same taste in music as you?
+! How do you discover new songs or books?
+! Has an app ever shown you something very strange?
+! What present did you buy last, and for whom?
+* Is it comfortable or scary that an app knows your taste?
+* Should shops be allowed to save what we buy?
+* Do we all start to like the same things because of these apps?
+* Is advice from a friend better than advice from an app? Why?
+
+# 6 | The Million-Dollar Contest
+In October 2006, Netflix made an unusual offer. The company would pay one million dollars to anyone who could make its recommendations ten percent more accurate. It published a huge list of movie ratings, without names, and invited the world to try.
+Thousands of teams from more than a hundred countries joined the contest. Some were professors, while others were students working at night. In the beginning, progress was quick. Then it slowed down, and every tiny improvement became harder than the last one.
+The teams discovered that nobody could win alone. Rivals began to combine their methods, because a mixture of many different ideas worked better than any single brilliant one. In 2009, one of these combined teams finally passed the ten percent line. Another team reached the same score, but it had sent its answer about twenty minutes later. The first team got the money.
+There was a surprising ending, too. Netflix never fully used the winning solution. It was so complicated that the extra accuracy was not worth the work.
+Still, nobody called the contest a failure. The company learned a lot from it, and so did everyone else. The best answer on paper is not always the best answer in real life.
+= accurate | adj | ˈækjərət | correct and exact | doğru, isabetli | This watch is very accurate.
+= contest | n | ˈkɑːntest | a competition that people try to win | yarışma | She won a cooking contest last year.
+= progress | n | ˈprɑːɡres | movement toward a better state | ilerleme | You are making good progress.
+= rival | n | ˈraɪvəl | a person or team that you compete with | rakip | The two rival teams met in the final.
+= combine | v | kəmˈbaɪn | to put things together | birleştirmek | Combine the eggs with the sugar.
+= complicated | adj | ˈkɑːmpləkeɪtɪd | having many parts and difficult to understand | karmaşık | The rules of this game are complicated.
+? What did Netflix ask people to do?
+? Why did rival teams start to work together?
+? Why did the company not use the winning solution?
+! Have you ever taken part in a contest? How did it go?
+! How do you choose a film: ratings, friends, or the picture?
+! Do you prefer to compete or to cooperate?
+! Tell me about a time when a simple solution was better than a clever one.
+* Are prizes a good way to solve difficult problems?
+* Why are twenty minutes sometimes more important than three years?
+* Is it right to publish data about people if the names are removed?
+* When is "good enough" better than "perfect"?
+
+# 7 | Just One More Video
+You pick up your phone to check the weather. Forty minutes later you are watching a stranger restore an old axe, and you still do not know whether it will rain. What happened in between?
+Nothing about it was an accident. Feeds without an end, videos that start on their own, and small red numbers were all designed to keep you around. In the past, a newspaper had a last page and a TV show had closing credits. These were natural places to stop. Remove them, and stopping suddenly requires a decision.
+The recommendations behind the feed work hard as well. They learn from what you actually watch, not from what you say you want. If you slow down for a second in front of an angry headline, you will probably get more of them, even though you went to bed wishing you had read a book.
+The good news is that you can put the stopping points back. Turn off autoplay. Move the most tempting apps away from the first screen. Decide what you are looking for before you unlock the phone, and say it aloud if you have to. It feels silly, but it works.
+None of this means that you should give up videos altogether. A lazy hour can be a real pleasure when you choose it. The trick is to be the person who picks the hour, rather than the one who wonders where it went.
+= require | v | rɪˈkwaɪər | to need something | gerektirmek | This job will require a lot of patience.
+= headline | n | ˈhedlaɪn | the title of a news story | manşet | The headline was more exciting than the story.
+= tempting | adj | ˈtemptɪŋ | attractive in a way that is hard to resist | cazip, ayartıcı | That chocolate cake looks tempting.
+= silly | adj | ˈsɪli | not serious or sensible | aptalca, gülünç | I felt silly in that hat.
+= give up | pv | ɡɪv ʌp | to stop doing or having something | bırakmak, vazgeçmek | It is hard to give up sugar.
+= pleasure | n | ˈpleʒər | a feeling of enjoyment | keyif, zevk | Reading in bed is a simple pleasure.
+? Why was it easier to stop in the days of newspapers?
+? What do recommendations learn from?
+? Which stopping points does the writer suggest?
+! What do you usually do on your phone when you are tired?
+! Which app takes the most of your time?
+! Have you ever tried to use your phone less? What worked?
+! What would you do with one extra free hour every day?
+* Should companies be forced to put stopping points in their apps?
+* Is attention something that can be stolen?
+* Who is more responsible: the designer or the user?
+* Are children more at risk than adults, or is it the same for everyone?
+
+# 8 | Is the Bubble Real?
+In 2011, the writer and activist Eli Pariser gave a name to a growing fear. He described how search engines and social networks were quietly adjusting what each of us sees, and warned that we might end up living in a "filter bubble," surrounded only by opinions we already shared.
+The idea spread quickly because it seemed to explain so much. Why were political arguments becoming so bitter? Perhaps the two sides were no longer looking at the same world. The metaphor was simple, visual, and slightly frightening, which is usually enough to make an idea famous.
+Researchers who went looking for these bubbles, however, came back with a messier picture. Most people, it turned out, still come across a fairly wide range of sources, often more than they would if they relied on a single newspaper. Strong bubbles do exist, but they tend to be built by a small number of highly engaged users who choose them deliberately. The software plays a role; so do we.
+There is a further complication. Meeting the other side online does not necessarily make us more open-minded. When an opposing view arrives in its rudest and most extreme form, it may simply confirm our worst suspicions.
+So the problem may be less a wall than a distorting mirror. What we need is not only more contact with different opinions, but better contact: slower, calmer, and preferably with a real person across the table. A feed can show us what others think. It rarely shows us why.
+= adjust | v | əˈdʒʌst | to change something slightly to make it fit | ayarlamak | You can adjust the height of the chair.
+= end up | pv | end ʌp | to finally be in a place or situation | sonunda kendini bulmak | We might end up staying for dinner.
+= bitter | adj | ˈbɪtər | full of anger and disappointment | acı, öfkeli | It was a bitter argument between two old friends.
+= come across | pv | kʌm əˈkrɔːs | to meet or find something by chance | rastlamak | You may come across some old photos in the box.
+= confirm | v | kənˈfɜːrm | to show that something is definitely true | doğrulamak | The results confirm what we already suspected.
+= distort | v | dɪˈstɔːrt | to change something so that it looks or sounds wrong | çarpıtmak | Bad microphones distort the voice.
+? What did Pariser fear?
+? What did researchers find about most people's sources?
+? Why might contact with opposing views fail to open our minds?
+! Do you follow anyone whose opinions you disagree with?
+! When did you last change your mind about something important?
+! How do you react to rude comments online?
+! Do you talk about politics with friends, or do you avoid it?
+* Do we want to be informed, or do we want to be right?
+* Should platforms show us views we dislike on purpose?
+* Why do simple metaphors become more popular than careful research?
+* What makes a conversation between opponents productive?
+
+# 9 | In Praise of the Wrong Shelf
+In 1754, the English writer Horace Walpole coined a word for happy accidents. Borrowing from a tale about three princes of Serendip, who kept finding things they had not been looking for, he called the gift serendipity. It is hard to think of a word that sits more awkwardly beside the phrase "recommended for you."
+A recommendation engine is, by design, an enemy of accident. Its purpose is to shorten the distance between a person and the thing that person will probably enjoy, and it performs this task with impressive skill. No bookseller could possibly remember the habits of a hundred million readers.
+Yet anyone who loves bookstores knows the particular joy of the wrong shelf. You go in for a travel guide and leave with a history of salt. Nothing in your past suggested that you would care about salt. That is precisely the point: the book did not match your interests, it created one.
+Defenders of the algorithm will reply, quite fairly, that a little randomness can be programmed in. Many services do so, sprinkling a few unexpected items among the reliable ones. But an accident that has been arranged in advance is a curious thing, rather like a surprise party to which one has received an invitation.
+There is no need to be nostalgic about it, let alone to throw away the phone. What serendipity requires is some slack: a walk without a destination, a magazine on a subject you know nothing about, a conversation with the least likely guest at the table. The algorithm knows who you have been. For everything else, you will have to wander over to the wrong shelf.
+= coin | v | kɔɪn | to invent a new word or phrase | (sözcük) türetmek | Scientists often coin new terms.
+= awkwardly | adv | ˈɔːkwərdli | in a way that does not fit well or feels uncomfortable | eğreti, sakil biçimde | He stood awkwardly by the door.
+= precisely | adv | prɪˈsaɪsli | exactly | tam olarak | That is precisely what I meant.
+= sprinkle | v | ˈsprɪŋkəl | to scatter small amounts over or among something | serpiştirmek | Sprinkle some cheese on the soup.
+= nostalgic | adj | nəˈstældʒɪk | thinking about the past with warm, slightly sad feelings | geçmişe özlem duyan | Old songs make me nostalgic.
+= slack | n | slæk | extra time or freedom that is not planned | boşluk, esneklik payı | Leave some slack in your schedule.
+? Where does the word "serendipity" come from?
+? Why does the writer call a recommendation engine an enemy of accident?
+? What is meant by the comparison with a surprise party?
+! What is the best thing you have ever found by accident?
+! Do you enjoy wandering around without a plan?
+! Tell me about an interest that began in an unexpected way.
+! Do you still go to bookstores, or do you buy everything online?
+* Can real surprise be designed by a machine?
+* Are efficient lives less interesting lives?
+* Do cities need places where people meet by accident?
+* Is it possible to be too well informed about what you like?
+
+# 10 | Whose Taste Is It, Anyway?
+We tend to speak of taste as though it were a kind of fingerprint, private, stable, and unmistakably our own. On this view a recommendation system is a mere valet, laying out the clothes we would have picked for ourselves. The picture is flattering, and it conceals a question that grows harder to ignore: what if the valet has been choosing the wardrobe for years?
+Consider how preferences are formed. A song heard once is a stranger; heard five times, it becomes an acquaintance; by the tenth, we may well call it a favorite. Psychologists have long known that mere exposure breeds liking. A system that decides what we are exposed to, and then measures what we like, is therefore grading an examination for which it has also supplied the answers.
+It would be naive to suppose that taste was ever pure. Long before the algorithm there were parents, older cousins, record shops, critics, and the tyranny of whatever everybody else at school was listening to. Never has anyone chosen from nowhere. What has changed is less the fact of influence than its character. A cousin has a face and can be argued with. The feed is anonymous, tireless, and adjusts itself to our reaction before we have noticed having one.
+Does it matter, so long as we are enjoying ourselves? Only if we believe that a preference can be more or less our own. I am inclined to think it can, and that ownership comes not from the origin of a taste but from what we do with it afterward: whether we can say why we love something, defend it at dinner, or outgrow it.
+Autonomy, on that account, is no birthright to be guarded but a habit to be exercised. The feed may introduce us to anything it pleases. The acquaintance becomes a friendship only once we have asked it a few questions.
+= conceal | v | kənˈsiːl | to hide something | gizlemek | He could not conceal his disappointment.
+= acquaintance | n | əˈkweɪntəns | a person you know slightly | tanıdık | She is an acquaintance rather than a friend.
+= exposure | n | ɪkˈspoʊʒər | the experience of coming into contact with something | maruz kalma | Early exposure to music helps children.
+= breed | v | briːd | to cause something to develop | doğurmak, yol açmak | Secrets breed suspicion.
+= tyranny | n | ˈtɪrəni | cruel or unfair control over people | zorbalık, tahakküm | They escaped the tyranny of the clock.
+= outgrow | v | ˌaʊtˈɡroʊ | to stop liking or needing something as you change | (büyüyüp) geride bırakmak | Most children outgrow this fear.
+? Why does the writer compare the system to an examiner who supplies the answers?
+? How is the influence of a cousin different from that of a feed?
+? When does a taste become our own, according to the writer?
+! Which of your tastes can you trace back to a particular person?
+! Is there something you loved years ago and have since outgrown?
+! Can you explain why you love your favorite song or book?
+! Have you ever pretended to like something because everybody else did?
+* Is a preference less valuable if it was planted by someone else?
+* Can people be free if they do not know what is influencing them?
+* Should children be protected from systems that shape their taste?
+* Does popular culture become poorer when everyone receives a personal feed?

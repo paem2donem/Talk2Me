@@ -1,0 +1,167 @@
+@ ai | 2 | Eski bir bilgisayarın rölelerine konmuş gerçek bir güve
+
+# 4 | The Moth in the Machine
+Today, when a computer program has a problem, we say it has a "bug." But one day in 1947, there was a real bug inside a computer.
+The computer was called the Mark II. It was at Harvard University in the United States. It was as big as a room and had thousands of small moving parts. One day it stopped working well, so the workers opened it and looked inside.
+They found a dead moth between two metal parts. They took it out carefully and put it in their notebook with tape. Next to it, they wrote a small joke. They said it was the first time that someone found a real bug.
+The word was not new. Engineers already used "bug" for small problems. But this moth became famous, and now people can see the notebook in a museum. Computers are much smaller today, but we still look for bugs every day.
+= bug | n | bʌɡ | a small insect, or a problem in a computer program | böcek; yazılım hatası | There is a bug in this app.
+= inside | prep | ˌɪnˈsaɪd | in the inner part of something | içinde | What is inside the box?
+= part | n | pɑːrt | one piece of something bigger | parça | This part of the machine is broken.
+= carefully | adv | ˈkerfəli | slowly and with attention | dikkatlice | Please carry the glasses carefully.
+= joke | n | dʒoʊk | something funny that you say | şaka | He told us a joke at dinner.
+= notebook | n | ˈnoʊtbʊk | a book of paper for writing | defter | I write new words in my notebook.
+? Where was the Mark II computer?
+? What did the workers find inside it?
+? Where can people see the notebook now?
+! Do you have problems with your phone or computer? What kind?
+! What do you do first when a machine stops working?
+! Do you keep a notebook? What do you write in it?
+! What old machine do you remember from your childhood?
+* Why do people like small stories about famous machines?
+* Are computers easier or harder to use than before?
+* What old things should a technology museum keep?
+* Is it better to repair a machine or buy a new one?
+
+# 5 | Talk to the Duck
+Imagine a programmer who has a problem. The code looks right, but it does not work. After two hours, she stops typing, turns to a small yellow rubber duck on her desk, and starts to explain the code to it, line by line.
+It sounds crazy, but many programmers really do this. It even has a name: rubber duck debugging. The duck never answers, of course. The secret is in the explaining.
+When we read our own work in silence, our brain is lazy. It sees what we wanted to write, not what we really wrote. But when we explain something aloud, we have to go slowly and give a reason for every step. Suddenly we hear ourselves say, "And then this number becomes... oh!"
+You do not need a duck, and you do not need to be a programmer. You can explain a difficult email to a plant or a plan to your cat. Your cat will probably walk away, but you may find the answer before it leaves the room.
+= explain | v | ɪkˈspleɪn | to make something clear by talking about it | açıklamak | Can you explain this rule to me?
+= secret | n | ˈsiːkrət | the special reason why something works | sır | The secret of good bread is time.
+= lazy | adj | ˈleɪzi | not wanting to work | tembel | I feel lazy on Sunday mornings.
+= aloud | adv | əˈlaʊd | in a voice that people can hear | yüksek sesle | She read the letter aloud.
+= reason | n | ˈriːzən | why something happens or why you do something | sebep | What is the reason for the delay?
+= suddenly | adv | ˈsʌdənli | quickly and without warning | aniden | Suddenly all the lights went out.
+? What does the programmer do with the rubber duck?
+? Why is it hard to find mistakes when we read in silence?
+? Who else can use this method?
+! Do you ever talk to yourself? When?
+! Who do you talk to when you cannot solve a problem?
+! What do you do when you are stuck on a task?
+! Do you have a lucky or funny object on your desk?
+* Why do we often understand something better when we teach it?
+* Is it better to solve a problem alone or with other people?
+* Could a chatbot replace the rubber duck? What would change?
+* Should schools ask students to explain more and write less?
+
+# 6 | Two Missing Numbers
+On the last night of 1999, while most people were celebrating, thousands of computer experts were sitting at work, watching their screens. They were waiting to see whether the world's computers would survive midnight.
+The problem had started decades earlier. In the early days of computing, memory was very expensive, so programmers saved space by writing years with only two numbers. 1975 became 75. It was a smart idea, and nobody believed that those programs would still be running in the year 2000.
+But many of them were. When the date changed to 00, a computer might think that it was 1900. Banks, airports, hospitals, and power stations could all be affected if their systems suddenly calculated the wrong dates.
+Governments and companies around the world spent huge amounts of money on checking and correcting old code. When midnight finally came, there were only small problems. Some people laughed and said that the danger had never been real.
+Others see it differently. Very little went wrong because so many people had prepared so well. It is a strange kind of success: if you do the job perfectly, everyone thinks that the job was not necessary.
+= survive | v | sərˈvaɪv | to continue to live or work after a dangerous time | hayatta kalmak, atlatmak | Very few plants survive the winter here.
+= decade | n | ˈdekeɪd | a period of ten years | on yıl | She has lived abroad for a decade.
+= expensive | adj | ɪkˈspensɪv | costing a lot of money | pahalı | Hotels are expensive in summer.
+= affect | v | əˈfekt | to change someone or something | etkilemek | Bad sleep can affect your work.
+= prepare | v | prɪˈper | to get ready for something | hazırlanmak | We need to prepare for the exam.
+= necessary | adj | ˈnesəseri | needed | gerekli | It is not necessary to bring food.
+? Why did early programmers use only two numbers for the year?
+? What could happen when the date changed to 00?
+? Why did some people think the danger had never been real?
+! What do you remember, or what have you heard, about New Year's Eve 1999?
+! Do you usually prepare early, or do you wait until the last minute?
+! Have you ever done important work that nobody noticed?
+! What would be difficult for you if computers stopped for one day?
+* Why is it hard to thank people for problems that never happened?
+* Which old systems do we still depend on today?
+* Should companies be forced to replace old software?
+* How can experts warn the public without causing fear?
+
+# 7 | Lost in Conversion
+In September 1999, a spacecraft reached Mars after a journey of more than nine months. The Mars Climate Orbiter was supposed to circle the planet and study its weather. Instead, it flew far too close, and contact was lost for good.
+When investigators looked into the accident, they did not find a broken engine or a solar storm. They found a misunderstanding about units. One piece of software on the ground produced its results in American units based on pounds. The team that used those numbers assumed they were metric.
+Each error was tiny. But the spacecraft made many small corrections on its long trip, and the mistakes added up until it was far off course. The most uncomfortable part of the story is that some navigators had noticed something odd along the way. Their concerns were raised, yet nobody followed them up properly.
+Engineers still talk about this mission because it shows how ordinary a disaster can be. Everyone involved was highly qualified. Each team did its own part well. The failure happened in the space between them, where each side thought the meaning was obvious.
+The lesson reaches far beyond Mars. Whenever work passes from one person to another, a short, slightly boring question can save a fortune: "Just to be sure, what exactly do you mean by that number?"
+= investigator | n | ɪnˈvestɪɡeɪtər | a person who tries to find out why something happened | soruşturmacı | The investigator spoke to every witness.
+= assume | v | əˈsuːm | to think something is true without checking | varsaymak | Do not assume that everyone knows the plan.
+= add up | pv | æd ʌp | to become a large amount little by little | birikmek | Small costs add up very quickly.
+= concern | n | kənˈsɜːrn | a feeling of worry about something | endişe | She raised a concern about safety.
+= qualified | adj | ˈkwɑːlɪfaɪd | having the right training or experience | nitelikli | We need a qualified engineer for this job.
+= obvious | adj | ˈɑːbviəs | very easy to see or understand | açık, bariz | The answer was obvious to everyone.
+? What was the Mars Climate Orbiter supposed to do?
+? What misunderstanding caused the accident?
+? Why was the warning from some navigators not enough?
+! Tell me about a misunderstanding that caused a problem for you.
+! Do you find it easy to ask questions that seem too simple?
+! How does your team check that everyone understands the same thing?
+! Have you ever mixed up units, dates, or time zones?
+* Why do qualified people sometimes miss simple mistakes?
+* Should the whole world use a single system of units?
+* How can a company encourage people to speak up about small doubts?
+* Is it fair to blame one person when a large system fails?
+
+# 8 | The Rocket That Trusted Old Code
+On June 4, 1996, Europe's new Ariane 5 rocket lifted off for the first time from French Guiana. Less than a minute later it swung violently off course, broke apart, and was destroyed together with the four scientific satellites it was carrying.
+The hardware had worked as designed. The fault was traced to a small piece of software that had been borrowed from the previous rocket, Ariane 4. It had flown reliably for years, and reusing it seemed both cheap and safe. Nobody had checked closely enough whether the old assumptions still held.
+They did not. Ariane 5 was faster, and one of its measurements became too large for the space that had been set aside for it. The program tried to squeeze a big number into a small box, failed, and shut down. The backup computer, which was running exactly the same code, had failed in the same way a moment earlier. What the rocket's main computer received was an error message, which it interpreted as flight data.
+Perhaps the bitterest detail is that this part of the program was not even needed after liftoff. It had simply been left running because that was how things had always been done.
+The accident is now taught in universities as a warning about success. Code that has never failed is easy to trust, and trust tends to replace testing. Something can be proven in one environment and dangerous in another. Experience is valuable, but only as long as we remember the conditions in which it was gained.
+= destroy | v | dɪˈstrɔɪ | to damage something so badly that it no longer exists | yok etmek | The fire could destroy the whole forest.
+= trace | v | treɪs | to find where something came from | izini sürmek, kaynağını bulmak | Doctors tried to trace the source of the illness.
+= assumption | n | əˈsʌmpʃən | something you believe is true without proof | varsayım | The plan is based on a false assumption.
+= set aside | pv | set əˈsaɪd | to keep something for a special purpose | ayırmak | We set aside some money every month.
+= squeeze | v | skwiːz | to push something into a small space | sıkıştırmak | I cannot squeeze another shirt into this bag.
+= interpret | v | ɪnˈtɜːrprɪt | to understand something in a particular way | yorumlamak | How do you interpret these results?
+? Where did the faulty piece of software come from?
+? Why did the backup computer not save the rocket?
+? What warning about success does the writer describe?
+! Have you ever continued a habit simply because it had always been done that way?
+! How do you test something new before you rely on it?
+! Can you think of a time when past success made you careless?
+! What do you keep a backup of, and why?
+* Is reusing old solutions a sign of laziness or of wisdom?
+* How much testing is enough when lives are not at risk?
+* Why do organizations learn more from failure than from success?
+* Can a backup be useful if it is identical to the original?
+
+# 9 | Never Quite Finished
+A carpenter can step back from a table and declare it done. Software offers no such satisfaction. Even programs that have been polished for decades receive a steady trickle of corrections, and users have come to regard the phrase "an update is available" as a kind of weather.
+It is tempting to blame carelessness, but the deeper reason is scale. A modern application may contain millions of lines, written by people who never met, resting on layers of older code that few of them have read. The number of possible situations grows so fast that testing every combination would take longer than the age of the universe. Testing, in other words, can reveal the presence of errors, but it can never prove their absence.
+Then there is the pressure of time. Teams routinely choose a quick solution over a clean one, promising to return to it later. Programmers call this technical debt, and the metaphor is precise. A loan can be perfectly sensible, provided that somebody intends to pay it back. Left alone, the interest accumulates, until even a trivial change becomes risky and slow.
+None of this excuses shoddy work. It does suggest that we have been using the wrong image. Software resembles a garden far more than a table: it lives in an environment that never stops changing, and what is neglected does not stay the same but slowly deteriorates.
+Seen this way, the endless updates are less an embarrassment than a sign of care. The programs that ought to worry us are not the ones that keep changing. They are the ones that everybody uses, that nobody maintains, and that have been silent for a suspiciously long time.
+= trickle | n | ˈtrɪkəl | a small, slow flow of something | ince akış, tek tük gelme | A trickle of visitors arrived in the morning.
+= reveal | v | rɪˈviːl | to show something that was hidden | ortaya çıkarmak | The study may reveal some surprising facts.
+= accumulate | v | əˈkjuːmjəleɪt | to increase gradually over time | birikmek | Dust will accumulate behind the shelves.
+= shoddy | adj | ˈʃɑːdi | badly made or done with little care | baştan savma | Customers complained about the shoddy repairs.
+= neglect | v | nɪˈɡlekt | to not give enough attention to something | ihmal etmek | It is easy to neglect your health at work.
+= deteriorate | v | dɪˈtɪriəreɪt | to become worse over time | kötüleşmek, bozulmak | The road will deteriorate without repairs.
+? Why can testing never prove that a program has no errors?
+? What does the metaphor of technical debt mean?
+? Which programs should worry us most, according to the writer?
+! How do you feel when your phone asks you to install yet another update?
+! What in your own life resembles technical debt?
+! Do you prefer work that can be finished or work that continues?
+! Describe something you own that needs constant care.
+* Should companies be legally responsible for serious errors in their software?
+* Why is maintenance less admired than invention?
+* Is a quick, imperfect solution often better than a late, perfect one?
+* Which services in your country are used by everyone but neglected?
+
+# 10 | The Courage to Write It Down
+When a hospital, an airline, or a data center fails, the first question is almost always the same: who did it? The question is ancient and deeply satisfying, for a culprit restores our sense of order. It is also, more often than not, the least useful thing we could ask.
+Some engineering teams have adopted a different ritual. After a serious outage they write what is known as a blameless postmortem, an account of what happened in which individuals are described only by their roles. The premise is generous but hardly naive: people generally act sensibly given what they could see at the time. If an exhausted operator was able to erase a database with a single command, the interesting question is not why the operator was tired but why the system allowed a tired person so much power.
+Critics object that such generosity lets the careless escape. The worry is understandable, yet it confuses blame with responsibility. Blame looks backward and seeks a person; responsibility looks forward and seeks a repair. Only where the two are kept apart will people volunteer the embarrassing details on which any repair depends. Punish the messenger once, and the next hundred messages will never be sent.
+Seldom, however, does the document itself change anything. Its value lies in the discipline of writing it. To describe a failure in plain sentences, without heroes or villains, one must abandon the comforting story and reconstruct the confusing hour as it was actually lived, with its false alarms and reasonable mistakes.
+There is something to be learned here beyond computing. Most of us keep a private archive of errors, edited to protect the author. Were we to write them down with the same calm curiosity, we might find fewer sins there than we feared, and rather more broken handrails.
+= culprit | n | ˈkʌlprɪt | the person or thing that caused a problem | suçlu, sorumlu | The real culprit was an old cable.
+= outage | n | ˈaʊtɪdʒ | a period when a service does not work | kesinti | The outage lasted almost six hours.
+= premise | n | ˈpremɪs | an idea on which an argument is based | temel varsayım, öncül | I do not accept the premise of your question.
+= volunteer | v | ˌvɑːlənˈtɪr | to offer information or help without being asked | kendiliğinden sunmak, gönüllü olmak | He did not volunteer any details about the meeting.
+= abandon | v | əˈbændən | to give something up completely | bırakmak, terk etmek | They had to abandon the original plan.
+= reconstruct | v | ˌriːkənˈstrʌkt | to build a picture of a past event from evidence | yeniden kurmak, canlandırmak | Police tried to reconstruct the accident.
+? What is the basic premise of a blameless postmortem?
+? How does the writer distinguish blame from responsibility?
+? What does the image of "broken handrails" suggest?
+! How do people around you react when someone makes a serious mistake?
+! Do you find it easy to admit an error in front of others?
+! Tell me about a mistake that taught you something useful.
+! Would your workplace benefit from writing such reports?
+* Are there mistakes for which individuals should always be punished?
+* Can a society function without someone to blame?
+* Why do we edit our own memories to protect ourselves?
+* Is it possible to be both forgiving and demanding as a leader?

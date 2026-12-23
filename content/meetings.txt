@@ -1,0 +1,167 @@
+@ work | 2 | Toplantı bittikten sonra boş kalmış bir toplantı odası
+
+# 7 r-meetings | This Meeting Could Have Been an Email
+It is ten in the morning. Eight people are sitting around a table, and one of them is reading slides aloud. Everyone else is nodding politely while secretly answering messages. Most office workers know this scene very well.
+Meetings are not bad in themselves. They are useful when a group has to make a difficult decision, solve a conflict, or build trust. The trouble starts when a meeting is only a habit, or when nobody can say what it is for.
+The hidden cost is easy to overlook. An hour with eight people is not one hour of work, but eight. Few managers would pay for a whole day of work without asking what they got for it. It also breaks the day into pieces, and it can take a while to concentrate again after an interruption.
+Some teams have found simple remedies. They write a clear agenda, invite only the people who are needed, and finish early if the job is done. Others begin with a few quiet minutes in which everyone reads the same short document.
+Before you send the next invitation, try one question: what should be different when this meeting ends? If you cannot answer, a short message will probably do.
+= nod | v | nɑːd | to move your head up and down to show you agree | başını sallamak | Just nod if you understand the question.
+= conflict | n | ˈkɑːnflɪkt | a serious disagreement | anlaşmazlık | A good manager can solve a conflict calmly.
+= overlook | v | ˌoʊvərˈlʊk | to fail to notice something | gözden kaçırmak | It is easy to overlook small mistakes.
+= interruption | n | ˌɪntəˈrʌpʃən | something that stops you from continuing | bölünme | I need one hour without any interruption.
+= remedy | n | ˈremədi | a way of solving a problem | çare | Fresh air is a good remedy for a tired mind.
+= agenda | n | əˈdʒendə | a list of things to discuss in a meeting | gündem | The first item on the agenda is the budget.
+? When are meetings useful, according to the article?
+? Why does an hour-long meeting cost more than an hour?
+? What remedies have some teams found?
+! What was the worst meeting you have ever attended?
+! Do you speak a lot in meetings, or do you mostly listen?
+! Do you prefer online meetings or face-to-face ones?
+! How do you protect your time when you need to concentrate?
+* Does working from home make teams stronger or weaker?
+* How do meetings differ between cultures?
+* Should workers have the right to refuse a meeting?
+* Could artificial intelligence replace some meetings completely?
+
+# 4 | Let's Start on Time
+The meeting is at nine o'clock. At nine, three people are in the room. At five past nine, two more people come in with coffee. At ten past nine, the last person opens the door and says, "Sorry, the traffic was terrible."
+Now they can start. But three people waited for ten minutes. Together, that is half an hour. If this happens every day, the team loses many hours in one month.
+Kemal, the new manager, does something simple. He closes the door at nine and starts. He does not get angry, and he does not wait. In the first week, some people are surprised. In the second week, everybody is there on time.
+Kemal also finishes on time. When the clock says nine thirty, he stands up and says, "Thank you, that's all." People like this very much. They know that their day will not disappear in a room without windows. Now even the coffee is still hot when the meeting is over.
+= traffic | n | ˈtræfɪk | all the cars on the road | trafik | The traffic is bad on Fridays.
+= together | adv | təˈɡeðər | with each other, in total | birlikte, toplam | Together, we have ten dollars.
+= lose | v | luːz | to not have something anymore | kaybetmek | I do not want to lose my keys.
+= surprised | adj | sərˈpraɪzd | feeling that something is not expected | şaşırmış | I was surprised by her answer.
+= on time | phr | ɑːn taɪm | not late | zamanında | The train was on time today.
+= disappear | v | ˌdɪsəˈpɪr | to go away so that you cannot see it | kaybolmak | My pens always disappear.
+? How many people are in the room at nine o'clock?
+? What does Kemal do when people are late?
+? Why do people like the way Kemal finishes?
+! What time do you start work or school?
+! What do you say when you are late?
+! How do you feel when you wait for somebody?
+! Do you drink coffee or tea in meetings?
+* Is it rude to be five minutes late?
+* Why are some people always late?
+* Should a meeting have a clock on the wall?
+* What makes a day feel full and good?
+
+# 5 | A Meeting Without Chairs
+In many software teams, the day begins with a strange scene. Ten people stand in a circle. There are no chairs, no table, and no cookies. Each person speaks for about one minute, and then everybody goes back to work.
+It is called a stand-up meeting. The rules are easy. Say what you finished yesterday, say what you will do today, and say if you need help. The whole thing should take less than fifteen minutes.
+Why do they stand? Because standing is a little uncomfortable, and that is good. When we sit in soft chairs, we forget the time. When our legs are tired, we get to the point quickly.
+Of course, the method does not always work. If someone wants to discuss a big problem, the others shift from one foot to the other and look at the door. A good team has an answer for this: "Let's talk about it after the meeting." Then only the two people who need the talk stay, and the others are free.
+= circle | n | ˈsɜːrkəl | a round shape | daire, çember | The children sat in a circle.
+= uncomfortable | adj | ʌnˈkʌmftərbəl | not feeling relaxed | rahatsız | These shoes are uncomfortable.
+= tired | adj | ˈtaɪərd | needing rest | yorgun | I am too tired to cook.
+= point | n | pɔɪnt | the main idea | asıl konu | Please get to the point.
+= discuss | v | dɪˈskʌs | to talk about something with other people | konuşmak, tartışmak | We need to discuss the plan.
+= method | n | ˈmeθəd | a way of doing something | yöntem | This method saves a lot of time.
+? What three things does each person say?
+? Why do people stand in this meeting?
+? What does a good team do with a big problem?
+! What did you finish yesterday, and what will you do today?
+! Can you think better when you stand, walk, or sit?
+! How long can you listen before you get bored?
+! Do you like working in a team?
+* Does every team need to meet every day?
+* Why do some people talk too long in meetings?
+* Is it polite to stop a person who talks too much? How?
+* What other small discomforts can be useful?
+
+# 6 | The Meeting That Begins in Silence
+Imagine that you walk into an important meeting at a large company. Nobody says hello for long, and nobody turns on a projector. Instead, everyone sits down, takes a few printed pages, and reads in complete silence for twenty minutes.
+This is how many meetings at Amazon start. In 2004, its founder decided to ban slides from meetings with top managers. If you wanted to present an idea, you had to write it down in full sentences, in a text of no more than six pages.
+The reason was simple. Slides can hide weak thinking. A few words next to a colorful picture look convincing, even if the speaker has not thought about the details. Full sentences are less forgiving. You have to explain why one thing leads to another, and if you do not know, everybody can see it.
+The silent reading has another advantage. Busy people often pretend that they have read a document, although they have only looked at the title. Here, nobody has to pretend.
+The method is not for everyone. Writing six good pages can take days. However, you can try a small version with your own team. Start the next meeting with one page and five quiet minutes, and see how the conversation changes.
+= founder | n | ˈfaʊndər | a person who starts a company | kurucu | The founder of the company is only thirty.
+= ban | v | bæn | to say officially that something is not allowed | yasaklamak | They want to ban phones at school.
+= present | v | prɪˈzent | to show or explain something to a group | sunmak | You will present your idea on Monday.
+= hide | v | haɪd | to put something where nobody can see it | gizlemek | He could not hide his surprise.
+= pretend | v | prɪˈtend | to behave as if something is true when it is not | -mış gibi yapmak | Do not pretend that you understand.
+= version | n | ˈvɜːrʒən | a slightly different form of something | sürüm | This is a shorter version of the story.
+? How do many meetings at Amazon start?
+? Why can slides hide weak thinking?
+? What does silent reading prevent?
+! Do you prefer to read or to listen when you learn something new?
+! Have you ever pretended that you had read something?
+! How comfortable are you with silence in a group?
+! Do you enjoy making presentations?
+* Is clear writing a sign of clear thinking?
+* Which people have an advantage in a meeting like this?
+* Should schools teach students to write instead of making slides?
+* Can silence make a group work better together?
+
+# 8 | The Committee and the Bike Shed
+In 1957, the British writer C. Northcote Parkinson described the meeting of an imaginary finance committee. The first item on the agenda is a nuclear reactor that will cost ten million pounds. Hardly anyone understands reactors, and nobody wishes to admit it. After two and a half minutes, the sum is approved.
+The next item is a shed for the employees' bicycles, at a price of 350 pounds. Suddenly the room comes alive. Should the roof be made of aluminum or something cheaper? Is a shed really necessary? Everyone has seen a shed, so everyone has an opinion. The debate lasts forty-five minutes and results in a small saving, with which the members are thoroughly satisfied.
+Parkinson was joking, but the law he drew from the scene is remarkably reliable: the time spent on any item will be in inverse proportion to the sum involved. Programmers still use the word "bikeshedding" for endless arguments about trivial matters.
+The behavior is less foolish than it looks. People want to contribute, and they do so where they feel competent. The real failure happened earlier, when nobody explained the reactor in terms that the members could question, and nobody dared to say, "I'm lost."
+A skillful chairperson can prevent much of this. Small decisions can be delegated to one person who is trusted to get them right. For large ones, somebody should be invited to ask the naive questions aloud. If a discussion is unusually lively, it may be worth wondering whether the subject is truly important or merely comfortable. And if ten million has just been approved in silence, that is the moment to put down your pen and object.
+= agenda | n | əˈdʒendə | a list of things to discuss at a meeting | gündem | What is the first item on the agenda?
+= trivial | adj | ˈtrɪviəl | not important | önemsiz, sıradan | Do not waste time on trivial matters.
+= competent | adj | ˈkɑːmpətənt | having the skill to do something well | yetkin | She is a competent engineer.
+= delegate | v | ˈdelɪɡeɪt | to give part of your work to someone else | (işi) devretmek | A good manager knows how to delegate.
+= lively | adj | ˈlaɪvli | full of energy and interest | canlı, hareketli | We had a lively discussion after dinner.
+= dare | v | der | to be brave enough to do something | cesaret etmek | Nobody would dare to interrupt him.
+? Why was the reactor approved so quickly?
+? Why did the shed cause a long debate?
+? What can a chairperson do to avoid this problem?
+! What trivial subject do people around you argue about endlessly?
+! When did you last say, "I'm lost," in front of a group?
+! Do you find it easy to delegate small decisions?
+! On which topics do you always have an opinion?
+* Are silence and agreement the same thing?
+* Should decisions be made only by people who understand the details?
+* Why is it so hard to ask simple questions?
+* Do governments also spend more time on sheds than on reactors?
+
+# 9 | The Trip Nobody Wanted
+On a sweltering afternoon in Texas, a family sits contentedly on the porch playing dominoes. The father-in-law suggests driving fifty miles to a town called Abilene for dinner. The daughter says it sounds like a great idea. Her husband has misgivings, but he assumes that he is the only one and agrees. So does the mother. Four hours later they return, hot, dusty, and full of dreadful food, and discover that not one of them had wanted to go. The father-in-law had only suggested it because he thought the others were bored.
+The management scholar Jerry Harvey told this story in 1974, and what he called the Abilene paradox has since been observed in boardrooms the world over. We are used to thinking of conflict as the great danger to groups. Harvey's point was that false agreement can be every bit as destructive. Projects that everyone privately regards as doomed are pursued for years, because each member mistakes the silence of the others for conviction.
+What sustains the misunderstanding is hardly stupidity. Rather, it is a kind of courtesy, mixed with fear of standing alone. We overestimate how confident other people are, since we hear their words and only our own doubts.
+The remedy, then, is to make doubt audible at low cost. Some teams vote anonymously before the discussion begins. Others ask every member to name one reason why the plan might fail, so that criticism becomes a task rather than a betrayal. The most senior person can help enormously by speaking last.
+Or one may simply try the sentence that would have spared the family from Texas a miserable evening. It requires no training whatsoever: "I'm happy to go, but do we actually want to?"
+= sweltering | adj | ˈsweltərɪŋ | extremely and uncomfortably hot | bunaltıcı sıcak | We walked for hours in the sweltering heat.
+= misgiving | n | ˌmɪsˈɡɪvɪŋ | a feeling of doubt or worry | kuşku, endişe | My only misgiving concerns the price.
+= doomed | adj | duːmd | certain to fail | başarısızlığa mahkûm | The expedition was doomed from the start.
+= sustain | v | səˈsteɪn | to make something continue | sürdürmek | It is hard to sustain such a high speed.
+= betrayal | n | bɪˈtreɪəl | the act of being disloyal to someone who trusts you | ihanet | He saw her silence as a betrayal.
+= whatsoever | adv | ˌwɑːtsoʊˈevər | at all (used after a negative) | hiçbir şekilde | I have no doubt whatsoever.
+? Why did the family go to Abilene?
+? According to Harvey, what can be as dangerous as conflict?
+? Why should the most senior person speak last?
+! Have you ever been on a trip that nobody really wanted?
+! Do you tell your friends when you do not like their plan?
+! How do people in your family decide where to eat?
+! When did you last discover that others shared your secret doubt?
+* Is politeness sometimes a form of dishonesty?
+* Are some cultures more likely to go to "Abilene" than others?
+* How can leaders find out what people really think?
+* Can a democracy suffer from the same paradox?
+
+# 10 | The Devil's Advocate Retires
+For roughly four centuries, no one could be declared a saint by the Catholic Church without an adversary. While witnesses praised the candidate's virtues and recounted miracles, an official known popularly as the devil's advocate was obliged to argue the other side: the miracle had a natural explanation, the virtue was tinged with vanity, the witness was somebody's cousin. He need not believe a word of it. Doubt was simply his job.
+In 1983 the office was greatly reduced, and the number of new saints rose steeply thereafter. One may draw from this whatever theological conclusions one likes. The administrative conclusion is hard to resist. When nobody is paid to say no, yes becomes astonishingly easy.
+Modern organizations profess to love dissent. Posters in their corridors urge employees to challenge everything. But dissent that depends on courage will always be in short supply, for the person who objects pays at once, in raised eyebrows and shortened conversations, whereas the disaster that has been averted sends nobody a thank-you note. The genius of the old arrangement lay in removing the matter from the realm of character altogether. The skeptic was not a difficult colleague. He was a colleague whose difficulty had been scheduled.
+Critics rightly observe that appointed opposition can decay into ritual. An objection raised out of duty is easily waved aside, and an advocate who is known not to mean it may even lend a false air of rigor to a bad idea. The role works only where it rotates, where it is given time to prepare, and where, once in a while, it is seen to win.
+Even so, I would rather have the ritual than the poster. Not until an institution has reserved a chair for its own opponent can it be said to take itself seriously.
+= recount | v | rɪˈkaʊnt | to tell a story or describe events | anlatmak, nakletmek | He loved to recount his adventures at sea.
+= vanity | n | ˈvænəti | too much pride in your appearance or achievements | kibir, gösteriş | She refused to wear glasses out of vanity.
+= profess | v | prəˈfes | to claim something, often falsely | iddia etmek | They profess to care about the environment.
+= dissent | n | dɪˈsent | disagreement with an official or common opinion | muhalefet, karşı görüş | The leader did not tolerate dissent.
+= avert | v | əˈvɜːrt | to prevent something bad from happening | önlemek | Quick action helped to avert a crisis.
+= rigor | n | ˈrɪɡər | the quality of being careful and exact | titizlik, kesinlik | The study was carried out with great rigor.
+? What was the task of the devil's advocate?
+? Why is dissent usually in short supply?
+? Under what conditions does an appointed opponent work well?
+! Do you enjoy arguing for a position you do not hold?
+! What happens to people who object at your workplace or school?
+! Has anyone ever saved you from a bad decision by saying no?
+! Would you accept the role of official opponent for a month?
+* Can disagreement be organized, or must it be spontaneous?
+* Are institutions with strong internal critics more successful?
+* Why do we rarely thank people for disasters that did not happen?
+* Does social media encourage real dissent or merely noise?

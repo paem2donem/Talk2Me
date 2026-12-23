@@ -1,0 +1,168 @@
+@ science | 3 | Go tahtasına siyah bir taş yerleştiren el
+
+# 7 r-qr | How a Car Factory Gave Us the QR Code
+You scan them in restaurants, at airports, and on posters. QR codes feel like a product of the smartphone age, but they were invented in Japan in 1994, long before most people had a camera in their pocket.
+The problem was simple. Workers in the car industry had to scan many barcodes to track parts, because an ordinary barcode holds only a little information. A small team at a company called Denso Wave wanted a code that could store far more and be read very quickly.
+Their solution was a square pattern that stores data in two directions. The three large squares in the corners tell the scanner where the code is and which way it is turned. That is why you can scan one from almost any angle.
+The code is also hard to break. It contains extra information, so it can often be read even when part of it is dirty or torn. Designers sometimes use this feature to place a logo in the middle.
+The company held a patent, but it chose to let people use the code freely. That generous decision helped a factory tool spread to every corner of daily life.
+= track | v | træk | to follow the movement of something | takip etmek | You can track your package online.
+= store | v | stɔːr | to keep something for later use | depolamak | My phone can store thousands of photos.
+= angle | n | ˈæŋɡəl | the direction from which you look at something | açı | Try taking the photo from a different angle.
+= torn | adj | tɔːrn | damaged by being pulled apart | yırtık | The ticket was torn, but they accepted it.
+= patent | n | ˈpætənt | a legal right to control an invention | patent | She has a patent for a new kind of battery.
+= generous | adj | ˈdʒenərəs | willing to give more than expected | cömert | It was generous of you to share your notes.
+? Why did the car industry need a new kind of code?
+? What do the three large squares do?
+? Why can a damaged QR code still work?
+! Where do you usually see QR codes in your daily life?
+! Do you prefer a paper menu or a QR code menu, and why?
+! Have you ever felt unsure about scanning a code?
+! What small invention makes your life easier?
+* Should companies share useful inventions for free?
+* Do patents encourage new ideas or slow them down?
+* How can people protect themselves from fake QR codes?
+* What happens to people who do not own a smartphone as services move online?
+
+# 4 | The Little Black Squares
+You sit down in a café and ask for the menu. The waiter smiles and points to a small picture on the table. It is a square with many little black and white squares inside. You hold your phone over it, and the menu opens.
+This picture is a QR code. "QR" means "quick response." Your eyes see only a strange pattern, but your phone can read it like a sentence. Often, the sentence is just the address of a website.
+You can find these codes on tickets, boxes, posters, and even on some trees in a park. They are cheap because you only need paper and ink.
+But be a little careful. You cannot read the code with your eyes, so you do not know where it takes you. Before you open the page, look at the address on your screen. And if you do not like phones at the table, you can always ask for a paper menu.
+= menu | n | ˈmenjuː | a list of food and drinks in a restaurant | menü | Can we see the menu, please?
+= square | n | skwer | a shape with four equal sides | kare | Draw a square on the paper.
+= point | v | pɔɪnt | to show something with your finger | işaret etmek | Do not point at people.
+= quick | adj | kwɪk | fast | hızlı, çabuk | We had a quick lunch.
+= ticket | n | ˈtɪkɪt | a paper that lets you enter or travel | bilet | I bought a ticket for the concert.
+= ink | n | ɪŋk | colored liquid for writing or printing | mürekkep | The printer needs new ink.
+? What does "QR" mean?
+? Why are these codes cheap?
+? What should you do before you open the page?
+! Do you like paper menus or menus on your phone?
+! Where did you see a QR code this week?
+! What do you usually order in a café?
+! Do you use your phone when you eat with friends?
+* Is it a problem when a restaurant has no paper menu?
+* What about people who do not have a smartphone?
+* What would you like to write in a secret code?
+* Do phones make our lives easier or busier?
+
+# 5 | Lines in the Sand
+In the winter of 1949, a young American named Joseph Woodland was sitting on a beach in Miami. He was not on a normal vacation. He was thinking about a problem: How can a store know the price of every product without typing it?
+As a boy, he had learned Morse code, the language of short and long signals. He put his fingers into the sand and drew some dots and dashes. Then, without a clear reason, he pulled his fingers toward himself. The dots became thin lines, and the dashes became thick ones.
+He looked at the sand and saw the answer. A machine could read thin and thick lines!
+The idea was good, but it was too early. Computers and lasers were not ready yet. The world had to wait until June 1974. Then, in a supermarket in Ohio, a worker moved a pack of chewing gum over a glass window, and the machine said "beep."
+Today, billions of products are scanned every day. The sound began with four fingers in the sand.
+= vacation | n | veɪˈkeɪʃən | time when you do not work and can travel | tatil | We are going on vacation in July.
+= price | n | praɪs | how much money something costs | fiyat | The price of bread went up again.
+= sand | n | sænd | the soft material on a beach | kum | There is sand in my shoes.
+= thin | adj | θɪn | not thick | ince | Cut the bread into thin pieces.
+= thick | adj | θɪk | wide from one side to the other, not thin | kalın | He was reading a thick book.
+= supermarket | n | ˈsuːpərmɑːrkɪt | a large store for food and other things | süpermarket | I met her at the supermarket.
+? What problem was Woodland thinking about?
+? How did Morse code help him?
+? Why did the world have to wait until 1974?
+! Where do you get your best ideas?
+! Do you like shopping at big supermarkets or small shops?
+! What do you like to do on a beach?
+! Do you use the machines where customers scan their own products?
+* Why are some good ideas too early for their time?
+* Would you like to live in a world without cashiers?
+* Is it useful to learn things that seem to have no purpose?
+* What small invention changed your daily life the most?
+
+# 6 | A Lunch Break and a Board Game
+In the early 1990s, an engineer in Japan named Masahiro Hara had a difficult task. His team had to create a code that could hold much more information than an ordinary barcode. It also had to be read very fast, even in a dirty factory.
+Hara liked to play Go during his lunch break. In this old game, two players place black and white stones on a wooden board with many lines. One day, while he was looking at the stones, he had an idea. A pattern of black and white squares could carry information in two directions at once, not just in one line.
+However, a problem remained. How could a scanner find the code quickly on a page full of other text and pictures? The team decided to put a special mark in the corners. But which mark? It had to be something that almost never appears by accident.
+So they studied magazines, leaflets, and boxes for weeks, and measured the black and white areas on everything. Finally, they found the rarest pattern and used it for the three squares that you know today.
+The result was the QR code. Part of it came from hard work, and part of it came from a man who took his lunch break seriously.
+= task | n | tæsk | a piece of work that must be done | görev, iş | The first task is to clean the room.
+= stone | n | stoʊn | a small piece of rock | taş | He threw a stone into the lake.
+= direction | n | dəˈrekʃən | the way that something moves or points | yön | We are going in the wrong direction.
+= remain | v | rɪˈmeɪn | to continue to exist or stay | kalmak | Only two questions remain.
+= leaflet | n | ˈliːflət | a printed paper that gives information | broşür | Take a leaflet about the museum.
+= rare | adj | rer | not seen or found very often | nadir | This is a rare bird.
+? What did the new code have to do?
+? How did a board game help the engineer?
+? Why did the team study magazines and boxes?
+! What do you usually do during your lunch break?
+! Do you play any board games or games on your phone?
+! Has a hobby ever helped you in your work or studies?
+! Are you patient enough to do the same thing for weeks?
+* Why do breaks sometimes help us more than extra work?
+* Should companies give people time to play?
+* What can old games teach us today?
+* Is creativity a gift, or can anyone learn it?
+
+# 8 | How to Send a Message That Repairs Itself
+Tear a corner off a printed code, spill coffee on it, or let a designer cover the middle with a logo, and your phone will usually still read it. The missing part has not been guessed. It has been calculated. Behind this small miracle lies one of the most useful ideas of the twentieth century.
+In the late 1940s, a mathematician named Richard Hamming was working with an early computer at Bell Labs. On weekends the machine ran without anyone watching. Whenever it detected an error, it simply gave up on his job and moved on to the next one. After losing two weekends in a row, he was thoroughly fed up. If the machine can tell that there is a mistake, he thought, why can't it work out where the mistake is and correct it?
+The answer was to add carefully chosen extra information to every message. A simple version is familiar from daily life. When you read out a phone number and then repeat it, you use twice as many words, but your listener can notice an error. Hamming, and others after him, discovered how to achieve far more with far less repetition.
+Methods of this kind are now hidden almost everywhere. They let scratched discs play, keep cell phone calls understandable, and allow pictures from distant spacecraft to arrive in one piece despite the noise of space.
+There is a principle here that applies to people, too. A message containing nothing superfluous is efficient but fragile. If something really matters, it is wise to say it in more than one way.
+= spill | v | spɪl | to let a liquid fall by accident | dökmek | Be careful not to spill your tea.
+= detect | v | dɪˈtekt | to notice or discover something | tespit etmek | The alarm can detect smoke.
+= in a row | phr | ɪn ə roʊ | one after another | üst üste | It has rained for three days in a row.
+= fed up | phr | fed ʌp | annoyed and unwilling to accept something any longer | bıkmış | I am fed up with this noise.
+= achieve | v | əˈtʃiːv | to succeed in doing something | başarmak | You can achieve a lot in one hour.
+= superfluous | adj | suːˈpɜːrfluəs | more than is needed | gereksiz, fazla | The last sentence is superfluous.
+? What annoyed Hamming about the early computer?
+? How does repeating a phone number help the listener?
+? Where are such methods used today?
+! When did frustration last lead you to a good idea?
+! How do you make sure that people understand an important message?
+! Have you ever ruined something by spilling a drink on it?
+! Do you give up quickly when a machine does not do what you want?
+* Is repetition a weakness or a strength in communication?
+* Why does anger sometimes produce better ideas than calm?
+* Where in public life would "extra information" prevent mistakes?
+* Can a society be too efficient to repair itself?
+
+# 9 | The Last Coin
+In a growing number of cities, one can go for weeks without touching money. A phone is waved over a small patterned square, there is a discreet chime, and lunch has been paid for. Buskers display codes in their guitar cases. In certain countries, a banknote is met with the slightly pained expression once reserved for checks.
+The benefits are hardly imaginary. Digital payment is quick and hygienic, it spares shopkeepers the nightly trip to the bank, and it has brought millions of people with no bank branch nearby into the formal economy. A thief, moreover, has little use for an empty cash drawer.
+What is lost is harder to photograph. A coin asks no questions. It does not know who you are, what you bought, or whether your political opinions are in order, and it works during a power failure. A digital payment, by contrast, leaves a trace, and somebody always owns the archive in which traces accumulate. For most of us, most of the time, this is of no consequence whatsoever. The value of discretion becomes apparent only on the day one needs it.
+Nor does everyone move at the same speed. The elderly, the very poor, and visitors whose cards are inexplicably declined can find themselves unable to buy a bottle of water while holding perfectly good money in their hands. Several governments have accordingly begun to require that shops go on accepting cash.
+Perhaps the sensible attitude is the one we take toward stairs in a building with elevators. Hardly anybody uses them. No responsible architect would dream of leaving them out.
+= discreet | adj | dɪˈskriːt | careful not to attract attention | göze batmayan, ölçülü | He gave me a discreet nod.
+= spare | v | sper | to save someone from an unpleasant experience | (zahmetten) kurtarmak | A phone call would spare you the trip.
+= archive | n | ˈɑːrkaɪv | a place where records are kept | arşiv | The letters are kept in the city archive.
+= apparent | adj | əˈperənt | easy to notice or understand | belirgin, açık | The problem became apparent only later.
+= inexplicably | adv | ˌɪnɪkˈsplɪkəbli | in a way that cannot be explained | açıklanamaz biçimde | The lights inexplicably went out.
+= accordingly | adv | əˈkɔːrdɪŋli | for that reason | bu nedenle, buna göre | It was cold, and we dressed accordingly.
+? What are the main advantages of digital payment?
+? In what way does a coin protect privacy?
+? What does the comparison with stairs suggest?
+! How do you usually pay, and how much cash do you carry?
+! Do you spend more easily when you pay with a card or a phone?
+! Has your card ever been refused? What did you do?
+! Did you save coins as a child?
+* Should people have a legal right to pay in cash?
+* Who should be allowed to see what a person buys?
+* What happens to those who cannot keep up with new technology?
+* Would a world without cash have less crime or merely different crime?
+
+# 10 | Not Written for Us
+For some five thousand years, writing had one kind of reader. A merchant in Mesopotamia pressing marks into clay, a monk bent over parchment, a teenager carving initials into a bench: all of them took it for granted that whatever they set down would be read, if at all, by somebody with a pair of eyes and a fair chance of being bored.
+Look around any street now, and you will notice a second script. It covers packages, tickets, and shop windows; it is printed on medicine and stitched into shirts. We can neither read it nor, for the most part, even see it as writing. A child who points at the little squares and asks what they say receives an answer unprecedented in the history of literacy: they are not talking to us.
+One should not make too much of this. A lock does not talk to us either, and no one feels excluded by the grooves of a key. Yet writing has never been quite so innocent as a key. To be able to read the notice on the wall was once the difference between a subject and a citizen, and generations fought for schools on the strength of that conviction. It gives one pause to find the walls filling up again with notices that only instruments can decipher.
+Convenience, naturally, is the reason, and it is a good one. The code is faster than the sentence and does not depend on the language of the passerby. But sentences have a virtue which codes lack. They can be doubted at a glance. Before us stands a claim, and we may frown at it. A code asks to be obeyed first and understood afterward.
+Perhaps nothing more is called for than an old courtesy: wherever machines are addressed, let a line in plain words be added for the rest of us. It would cost a centimeter of paper. Seldom has so little ink been asked to defend so much.
+= parchment | n | ˈpɑːrtʃmənt | animal skin prepared for writing on in the past | parşömen | The treaty was written on parchment.
+= unprecedented | adj | ʌnˈpresɪdentɪd | never having happened before | benzeri görülmemiş | The city faced an unprecedented flood.
+= literacy | n | ˈlɪtərəsi | the ability to read and write | okuryazarlık | Literacy rose quickly after the reform.
+= conviction | n | kənˈvɪkʃən | a strong belief | inanç, kanaat | She spoke with great conviction.
+= decipher | v | dɪˈsaɪfər | to work out the meaning of something difficult to read | çözmek, deşifre etmek | I cannot decipher his handwriting.
+= at a glance | phr | æt ə ɡlæns | after one quick look | bir bakışta | You can see the result at a glance.
+? What assumption did all writers in the past share?
+? Why does the writer feel that codes are different from keys?
+? What simple solution is proposed at the end?
+! How much of what surrounds you can you not read or understand?
+! Do you read instructions, labels, and contracts carefully?
+! How did you feel in a country whose writing you could not read?
+! What was the first thing you remember reading?
+* Is the ability to read still the basis of being a free citizen?
+* Should people have the right to an explanation in plain words?
+* What is the difference between convenience and obedience?
+* What might "literacy" mean fifty years from now?

@@ -1,0 +1,165 @@
+@ green | 1 | Akşam vakti sokakta şarj olan elektrikli bir otomobil
+
+# 4 | The Quiet Car
+Mrs. Green has a new electric car. It is small and blue. On the first morning, she sits in it and pushes the button. She hears nothing. She pushes it again. Nothing. She calls her son. "The car is broken," she says. "Mom," he laughs, "it is on!"
+On the street, she drives slowly. A cat is sitting in the middle of the road. It looks at the quiet car, but it does not move. Mrs. Green stops, waits, and says, "Excuse me." Finally, the cat goes away.
+In the evening, she takes a cable and connects the car to the wall, like a phone. "Good night," she says. The next morning, the battery is full.
+On Sunday, she rides in her son's old car. It is loud, and it shakes, and it does not smell good. "Is something wrong with it?" asks Mrs. Green. "No, Mom," he says. "It was always like this."
+= electric | adj | ɪˈlektrɪk | working with electricity | elektrikli | We have an electric heater.
+= drive | v | draɪv | to make a car move | araba sürmek | My sister can drive a truck.
+= road | n | roʊd | a hard way for cars | yol | This road goes to the airport.
+= cable | n | ˈkeɪbəl | a thick wire that carries electricity | kablo | The cable is too short.
+= full | adj | fʊl | with no more space | dolu | The bus is full.
+= shake | v | ʃeɪk | to move quickly from side to side | sallanmak | The windows shake when a train passes.
+? Why does Mrs. Green call her son?
+? What is the problem with the cat?
+? What does she think about her son's car?
+! Do you have a car? What is it like?
+! What sounds do you hear on your street?
+! What do you charge at night?
+! Do you like quiet or loud places?
+* Would you like to have an electric car?
+* Is it good that new cars are so quiet?
+* How can cities become quieter?
+* What other old machines will disappear?
+
+# 5 | The Taxis of 1897
+Electric cars are the future, people say. But they are also the past. In 1897, there were electric taxis on the streets of London. People called them "hummingbirds," because they made a soft, humming sound.
+Around 1900, about a third of the cars in America were electric. They were clean and easy to drive. A gasoline car was loud and smelly, and you had to start it by hand with a heavy metal bar.
+So why did gasoline win? Electric cars were slow, and they could not go far. Outside the cities, there was often no electricity. Then gasoline became cheap, and after 1912 a small electric motor made it easy to start a gasoline car. In a way, electricity helped its own enemy.
+For almost a hundred years, most people forgot the quiet cars. Now they are back, with better batteries. If a taxi driver from 1897 could see our streets, he would probably not be surprised. He would only ask, "What took you so long?"
+= future | n | ˈfjuːtʃər | the time that will come | gelecek | What are your plans for the future?
+= soft | adj | sɔːft | quiet and pleasant, or not hard | yumuşak | She has a soft voice.
+= gasoline | n | ˈɡæsəliːn | a liquid that cars burn | benzin | The price of gasoline is going up.
+= electricity | n | ɪˌlekˈtrɪsəti | the power that we use for lights and machines | elektrik | There was no electricity in the village.
+= enemy | n | ˈenəmi | a person or thing that is against you | düşman | The cat is the enemy of the mouse.
+= battery | n | ˈbætəri | a thing that stores electricity | pil, batarya | The battery in my phone is empty.
+? Why did people call the electric taxis "hummingbirds"?
+? What was difficult about early gasoline cars?
+? How did electricity help gasoline cars?
+! How do you usually travel in your city?
+! Do you take taxis often?
+! What old thing would you like to see again?
+! What will your next car or bike be like?
+* Why do some good ideas fail the first time?
+* Will gasoline cars disappear completely?
+* What else from the past could come back?
+* Is new technology always better?
+
+# 6 | The Fear of the Empty Battery
+There is a special kind of fear that only drivers of electric cars know. It begins when the number on the screen falls below twenty percent. Suddenly, the mountain ahead looks higher, and the music is turned off, as if silence could save energy. Experts call it range anxiety.
+Is the fear reasonable? On most days, no. The average driver travels less than fifty kilometers a day, and a modern electric car can go several times as far. If you can charge it at home, it starts every morning with a full battery.
+The problem is the one long trip a year. People imagine the road to their vacation and not the road to work. In winter, the battery gets weaker, and sometimes a charging station is busy or out of order. So many buyers pay for a big, heavy battery that they hardly ever need.
+What helps most is good information. Drivers who can find reliable charging points on a map worry less, and after a few months, many of them say that the fear has almost disappeared.
+Perhaps it was never really about cars. We all like to know that we could go far away, even if we are only going to the supermarket.
+= fear | n | fɪr | the feeling of being afraid | korku | He has a fear of flying.
+= anxiety | n | æŋˈzaɪəti | a strong feeling of worry | kaygı | She felt some anxiety before the exam.
+= reasonable | adj | ˈriːzənəbəl | fair and sensible | makul | That sounds like a reasonable plan.
+= charge | v | tʃɑːrdʒ | to put electricity into a battery | şarj etmek | I have to charge my phone.
+= vacation | n | veɪˈkeɪʃən | a time when you do not work | tatil | We are going on vacation in July.
+= out of order | phr | aʊt əv ˈɔːrdər | not working | bozuk, hizmet dışı | The elevator is out of order.
+? What is range anxiety?
+? Why is the fear not reasonable on most days?
+? What helps drivers to worry less?
+! How many kilometers do you travel in a normal day?
+! What do you do when your phone battery is almost empty?
+! Do you plan your trips carefully?
+! What small fears do you have in everyday life?
+* Do we often buy things for situations that hardly ever happen?
+* What should a country do first: sell more electric cars or build more charging stations?
+* Why is it hard to change our minds with numbers?
+* Is the freedom to go anywhere important to you?
+
+# 7 | The Second Life of a Battery
+The battery of an electric car doesn't suddenly die. It slowly begins to run down over the years, like a phone that no longer makes it through the day. Once it has lost around a quarter of its strength, long trips become less fun. But throwing it out at that point would be like firing someone because they can't run marathons anymore.
+A battery that's too weak for a car is still perfectly good for an easier job. It can sit quietly in a basement and store energy from solar panels, or keep the lights on during a power outage. At a large soccer stadium in Amsterdam, a system built partly from used car batteries has been ready to take on that kind of work since 2018.
+It isn't as simple as it sounds. Used batteries come in all shapes and conditions, and each one has to be checked before anyone can rely on it.
+And when the second life is over? Then it's time for recycling. The lithium, nickel, and cobalt inside don't wear out. They can be taken out and turned into something new, although it takes a lot of effort to do it well.
+It's a useful way of looking at things in general. Before you get rid of something, ask what else it could do. Retirement isn't always the end. Sometimes it's just a quieter job near the stadium.
+= run down | pv | rʌn daʊn | to slowly lose power | (pil) bitmek, zayıflamak | Turn off the radio, or the battery will run down.
+= basement | n | ˈbeɪsmənt | the part of a building below the ground | bodrum | We keep our bikes in the basement.
+= power outage | n | ˈpaʊər ˌaʊtɪdʒ | a time when there is no electricity | elektrik kesintisi | The storm caused a power outage.
+= take on | pv | teɪk ɑːn | to accept a task or responsibility | üstlenmek | I cannot take on any more work.
+= wear out | pv | wer aʊt | to become useless after a lot of use | aşınmak, eskimek | These shoes will wear out quickly.
+= get rid of | pv | ɡet rɪd əv | to throw away or remove something | kurtulmak, atmak | It's time to get rid of this old sofa.
+? What can an old car battery still do?
+? Why is it not simple to use old batteries again?
+? What happens after the second life?
+! What old thing do you use for a new purpose?
+! Is it hard for you to get rid of things?
+! What would you like to do after you retire?
+! What do you do during a power outage?
+* Should companies be responsible for their products after they are sold?
+* Do we throw things away too early?
+* How could a city use hundreds of old batteries?
+* What "second careers" can people have?
+
+# 8 | Bertha Benz Takes the Car
+One August morning in 1888, Bertha Benz left her house in Mannheim without waking her husband. She and her two teenage sons were going to visit her mother, about a hundred kilometers away. What her husband did not know was that they had taken the car.
+It was a three-wheeled vehicle that Carl Benz had patented two years before. It worked, but he was a perfectionist and a poor salesman, and the public tended to regard it as a strange toy. It had never been driven farther than a short test run. Bertha, whose own money had helped to pay for it, had apparently waited long enough.
+No road had been built for such a machine, and naturally there were no gas stations. When the fuel was about to run out, she stopped at a pharmacy and bought a cleaning fluid that the engine could burn. She unblocked a pipe with her hatpin. When the brakes became weak, she asked a shoemaker to cover them with leather. On the steep hills, the boys had to get out and push. That evening they arrived, and a telegram was sent home.
+The trip turned a laboratory object into a means of transportation. It also showed that the machine was only half of the invention. The other half was everything around it: fuel, spare parts, and people who knew what to do.
+In many places, electric cars are at a similar stage today. Engineers argue about batteries, while drivers ask a simpler question: where can I stop? A new technology has not really arrived until every town has its pharmacy.
+= vehicle | n | ˈviːəkəl | a machine that carries people or things | araç | No vehicle may enter this street.
+= regard | v | rɪˈɡɑːrd | to think of someone or something in a particular way | olarak görmek | I regard her as a friend.
+= run out | pv | rʌn aʊt | to be finished, with nothing left | tükenmek | The milk will run out tomorrow.
+= steep | adj | stiːp | rising sharply | dik | The road to the village is steep.
+= spare | adj | sper | extra and ready to be used if needed | yedek | Do you have a spare key?
+= stage | n | steɪdʒ | a period in the development of something | aşama | The project is at an early stage.
+? Why was Carl Benz's invention not a success at first?
+? How did Bertha Benz solve the problems on the way?
+? What did the trip show about new technology?
+! Have you ever repaired something with an unusual tool?
+! Would you have told your husband or wife about the plan?
+! What was your most adventurous trip by car?
+! Which new technology do you find difficult to use in daily life?
+* Why are the people who test inventions less famous than the inventors?
+* What infrastructure is missing where you live?
+* Is it sometimes better to act first and ask later?
+* Which current "strange toy" could become normal in twenty years?
+
+# 9 | How Clean Is Clean?
+At dinner parties, the electric car tends to divide the table into believers and debunkers. The believers point out that it has no exhaust pipe. The debunkers reply that the exhaust pipe has merely been moved to the power station. Each has hold of a fact, and each is inclined to stop there.
+The sums have been done many times, and the outline is fairly clear. An electric car begins its life in debt. Making the battery requires a great deal of energy, so that on the day it leaves the factory the car has caused more emissions than its gasoline cousin. From the first kilometer onward, however, it pays the debt back, quickly where the electricity comes from wind or water, slowly where it comes from coal. Over a whole lifetime it comes out ahead almost everywhere, and in many countries by a wide margin. Moreover, the power supply can become cleaner with time, which cannot be said of an engine that has already been built.
+So far the believers may feel vindicated. But carbon is not the only item on the bill. Lithium and cobalt have to come out of the ground, sometimes in places where the people who dig enjoy little protection. Heavy cars wear down roads and tires, and the dust has to go somewhere. And a traffic jam made up entirely of electric vehicles is still a traffic jam.
+The habit of asking whether a thing is "clean" may itself be the problem, for it invites a verdict where what we need is a comparison. Nothing that weighs two tons and is made by human hands is innocent. The question is what it replaces, how long it lasts, and who pays the part of the price that is not on the label.
+= outline | n | ˈaʊtlaɪn | the main facts without the details | ana hatlar | She gave us an outline of the plan.
+= emission | n | ɪˈmɪʃən | gas or another substance sent into the air | salım, emisyon | The city wants to reduce every harmful emission.
+= margin | n | ˈmɑːrdʒɪn | the amount by which one thing is greater than another | fark, pay | They won by a narrow margin.
+= moreover | adv | mɔːrˈoʊvər | in addition (formal) | üstelik | The house is small. Moreover, it is far from the station.
+= vindicated | adj | ˈvɪndɪkeɪtɪd | proved to be right after being doubted | haklı çıkmış | She felt vindicated by the court's decision.
+= verdict | n | ˈvɜːrdɪkt | a final decision or judgment | hüküm, karar | The jury reached a verdict in two hours.
+? Why does an electric car begin its life "in debt"?
+? On what does the speed of repayment depend?
+? Why is "Is it clean?" the wrong question, according to the writer?
+! Are you a believer or a debunker when it comes to new technology?
+! Which of your possessions do you think has the largest hidden cost?
+! How do you decide whether to repair or replace something?
+! When did you last argue about a topic like this at dinner?
+* Is it hypocritical to protect the climate and drive a car?
+* Who should pay for the hidden costs of a product?
+* Why do people prefer simple verdicts to comparisons?
+* Should cities have fewer cars or merely cleaner ones?
+
+# 10 | Everyone Is in the Way
+Photographs of American streets taken before the First World War have a peculiar effect on the modern eye. Everyone is in the way. Children play in the middle of the road, women cross wherever they please, and a man has stopped between the rails to light his pipe. It takes a moment to realize that nobody in the picture is doing anything wrong. The street was not a channel for vehicles with a strip of mercy on either side. It was simply the part of the city that had no roof on it.
+That this changed was no law of nature. In the 1920s, as the number of deaths began to mount, public anger was directed at the drivers. The friends of the automobile fought back, and one of their most effective weapons was a word. A "jay" was a country bumpkin; a "jaywalker," accordingly, was anyone foolish enough to cross the street in the manner of his grandfather. Leaflets were handed out, and in some towns performers were hired to mock the offenders. Within a generation the question had been turned around. It was no longer what the car was doing there, but what the child was.
+I mention this because our present debate is conducted almost wholly in terms of engines. Let the motor be electric, we are told, and the problem is solved. A part of it certainly will be, and not a small part: the air will be cleaner and the nights quieter. But an electric car is exactly as wide as the other kind, and it separates the two sides of a street just as thoroughly.
+Rarely does a society get to ask the same question twice. We are replacing the whole fleet in any case, at enormous expense, and it would be a pity to do so without once looking at the old photographs. Had anybody asked the people in them whether they would care to exchange the street for speed, they might have wanted to think it over. We never heard their answer. Nobody stopped to put the question.
+= peculiar | adj | pɪˈkjuːliər | strange or unusual | tuhaf, kendine özgü | There was a peculiar smell in the hall.
+= mount | v | maʊnt | to increase gradually | artmak, tırmanmak | The pressure on the minister began to mount.
+= accordingly | adv | əˈkɔːrdɪŋli | in a way that follows from what was said | buna göre, dolayısıyla | He is the owner and must be treated accordingly.
+= mock | v | mɑːk | to laugh at someone in an unkind way | alay etmek | It is cruel to mock a person's accent.
+= thoroughly | adv | ˈθɜːroʊli | completely, in every way | tamamen, adamakıllı | I thoroughly enjoyed the evening.
+= pity | n | ˈpɪti | something that is sad or disappointing | yazık | It is a pity that you cannot stay longer.
+? What surprises the modern viewer in the old photographs?
+? How did the word "jaywalker" change public opinion?
+? Why is the electric car only part of the solution, according to the writer?
+! Did you play in the street as a child?
+! How do you feel as a pedestrian in your city?
+! What would you do with your street if there were no cars in it?
+! Do you ever cross the road where you are not supposed to?
+* Can a single word shift the blame from one group to another?
+* To whom should city streets belong?
+* Which other "normal" arrangements were never really voted on?
+* Is speed worth what we have paid for it?

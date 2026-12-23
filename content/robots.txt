@@ -1,0 +1,168 @@
+@ science | 2 | Kahverengi bir yumurtayı nazikçe tutan robot el
+
+# 4 | The Robot and the Egg
+Take an egg from the fridge and hold it in your hand. It is easy. You do not even think about it. Now ask a robot to do the same thing.
+A robot in a car factory can lift a heavy door all day. It never gets tired. But an egg is a big problem. If the robot holds it too softly, the egg falls. If it holds it too hard, there is an egg on the floor and on the robot.
+Your hand is full of tiny sensors under the skin. They tell you if something is cold, wet, or slippery. When the egg starts to move, your fingers hold it a little harder. You learned this as a small child, and now it is free.
+Engineers are making robot hands with soft fingers and a kind of skin. They are getting better every year. Still, the best hand in the world is already at the end of your arm.
+= hold | v | hoʊld | to keep something in your hand | tutmak | Can you hold my bag for a minute?
+= lift | v | lɪft | to move something up | kaldırmak | This box is too heavy to lift.
+= factory | n | ˈfæktəri | a building where things are made | fabrika | She works in a shoe factory.
+= skin | n | skɪn | the outside of your body | deri, cilt | The sun is bad for my skin.
+= finger | n | ˈfɪŋɡər | one of the five long parts of your hand | parmak | I cut my finger with a knife.
+= slippery | adj | ˈslɪpəri | wet or smooth and difficult to hold | kaygan | The floor is slippery.
+? What can a robot in a car factory do well?
+? Why is an egg a problem for a robot?
+? How does your hand know what to do?
+! What can you make with your hands?
+! Would you like to have a robot at home? What should it do?
+! Did you break anything last week?
+! Which jobs at home do you not like?
+* Which jobs are too difficult for robots today?
+* Is it good if robots look like people?
+* Would you eat in a restaurant with a robot cook?
+* What can hands say without words?
+
+# 5 | Why We Give Robots Names
+A small round robot moves across the living room and cleans the floor. It bumps into a chair, turns, and gets stuck under the sofa. "Oh, poor Pasha!" says the owner. "Wait, I am coming."
+Pasha is a vacuum cleaner. It has no eyes, no feelings, and no idea that it has a name. But many people give names to these machines. Some of them even talk to them or clean the room a little before the robot starts, because they do not want it to have problems.
+When a company offers a new machine for a broken one, some customers say no. They want their own robot back.
+Why do we do this? Our brains are made for living with others. When something moves by itself and seems to have a plan, we feel that somebody is there. Children do the same with toys.
+It is a little funny, but it also shows something nice. We are always ready to make a friend.
+= bump into | pv | bʌmp ˈɪntuː | to hit something by accident | çarpmak | I often bump into this table.
+= owner | n | ˈoʊnər | a person who has something | sahip | Who is the owner of this car?
+= feeling | n | ˈfiːlɪŋ | something you feel, such as joy or anger | duygu | It was a wonderful feeling.
+= broken | adj | ˈbroʊkən | damaged or not working | bozuk, kırık | The elevator is broken again.
+= seem | v | siːm | to look or feel like something | gibi görünmek | You seem tired today.
+= ready | adj | ˈredi | prepared to do something | hazır | Dinner is ready.
+? What happens to the robot in the living room?
+? What do some customers want when their robot breaks?
+? Why do people treat machines like living things?
+! Do you give names to your things, such as a car or a computer?
+! What name would you give to a small cleaning robot?
+! Who cleans your home, and how often?
+! Did you have a favorite toy when you were a child?
+* Is it a problem if people love machines?
+* Should a robot say "ouch" when it hits a wall?
+* Can a robot be a good friend for a lonely person?
+* Are people kinder to machines than to other people sometimes?
+
+# 6 | A Word from the Theater
+Many people think that the word "robot" comes from science or engineering. In fact, it was born in a theater.
+In 1920, the Czech writer Karel Čapek wrote a play about a factory that produces artificial workers. They look like people, but they have no feelings and never ask for a vacation. He needed a name for them and asked his brother Josef, who was a painter. Josef was standing in front of his picture with a brush in his mouth, and he suggested "roboti." In Czech, "robota" means hard work that people are forced to do.
+The play became a success in many countries, and the word traveled with it. Within a few years, it had entered English, Turkish, Japanese, and many other languages, usually without any translation.
+The story of the play is surprisingly modern. At first, everyone is happy because the workers are cheap. Later, people become lazy, the robots become angry, and things end badly for humans.
+More than a hundred years later, we still tell this story again and again in movies and novels. Perhaps we are not really afraid of machines. Perhaps we are afraid of what happens when somebody has to work without rights, and we know that this has happened before.
+= theater | n | ˈθiːətər | a building where plays are performed | tiyatro | We went to the theater last night.
+= play | n | pleɪ | a story performed by actors | oyun, piyes | The play has only two actors.
+= artificial | adj | ˌɑːrtəˈfɪʃəl | made by people, not natural | yapay | These flowers are artificial.
+= translation | n | trænzˈleɪʃən | words changed from one language into another | çeviri | The translation of the poem is excellent.
+= cheap | adj | tʃiːp | not costing much money | ucuz | The food was good and cheap.
+= rights | n | raɪts | things that the law allows you to have or do | haklar | Workers should know their rights.
+? Who suggested the word "robot"?
+? What does the original Czech word mean?
+? What happens to people later in the play?
+! When did you last go to the theater?
+! Which words in your language come from other languages?
+! Do you like films about robots and the future?
+! Would you like never to work again? What would you do?
+* Why do stories about robots often end badly?
+* Does easy life make people lazy?
+* Should very intelligent machines have rights one day?
+* Can a writer change the world more than an engineer?
+
+# 7 | Easy Is Hard
+A computer beat the world chess champion in 1997. Almost thirty years later, a robot that can reliably clear a messy dinner table still makes the news. That is very odd. Which of the two tasks would you call difficult?
+In the 1980s, researchers in artificial intelligence, among them Hans Moravec, noticed this strange pattern. The things we find hard, such as algebra or chess, turned out to be fairly easy for machines. The things we do without thinking, such as walking across a room, recognizing a face, or folding a towel, turned out to be terribly hard.
+One explanation is age. Humans have been doing algebra for a few thousand years at most. Our ancestors have been seeing, balancing, and grabbing things for hundreds of millions of years. By now, those skills are so polished that we no longer notice them.
+This turns our ideas about work upside down. For decades, people took it for granted that machines would replace cleaners and gardeners first, while office workers had nothing to worry about. It isn't working out that way. Software can draft a contract in seconds, but nobody has come up with a machine that can fix a leaking pipe behind an old bathroom wall.
+So the next time you tie your shoes while talking on the phone, give yourself some credit. You are doing something that the best laboratories in the world would love to copy.
+= reliably | adv | rɪˈlaɪəbli | in a way that can be trusted every time | güvenilir biçimde | This old car starts reliably every morning.
+= turn out | pv | tɜːrn aʊt | to be discovered to be something in the end | (sonunda) olduğu ortaya çıkmak | The rumor may turn out to be true.
+= fold | v | foʊld | to bend cloth or paper so that one part covers another | katlamak | Please fold the towels.
+= ancestor | n | ˈænsestər | a family member who lived long ago | ata | My ancestors came from the Balkans.
+= upside down | adv | ˌʌpsaɪd ˈdaʊn | with the top part at the bottom | ters, baş aşağı | The picture is hanging upside down.
+= credit | n | ˈkredɪt | praise for something good that you did | takdir, hak | She deserves credit for the success.
+? What strange pattern did researchers notice?
+? How does age explain the difference?
+? Which jobs seemed safe in the past but are less safe now?
+! Which everyday skill was hardest for you to learn?
+! What can you do well without thinking about it?
+! Do you repair things at home, or do you call someone?
+! Are you good at doing two things at the same time?
+* Should we pay more for work that machines cannot do?
+* Which skills should young people learn now?
+* Why do we respect difficult-looking skills more than useful ones?
+* Is there anything that machines will never be able to do?
+
+# 8 | The Engineer of Diyarbakır
+Around the year 1206, in the palace of a local dynasty in Diyarbakır, an engineer finished a book that he had been asked to write by his ruler. His name was Ismail al-Jazari, and he had been building machines for some twenty-five years. The book described about fifty of them, with instructions so precise that craftsmen today have been able to reconstruct several.
+The devices are a delight. A servant figure offers a guest a basin, a towel, and a mirror for washing the hands. A boat carries four mechanical musicians, intended to entertain the king's friends at drinking parties. The most famous of all is a clock in the form of an elephant, on whose back a bird sings, a dragon drops a ball, and a rider moves his pen as the hours pass. With its Indian, Chinese, Greek, and Egyptian elements, the elephant seems to announce that knowledge has no single home.
+It would be wrong, however, to treat him as a maker of toys. Among his inventions was a water pump in which a crank turned rotating movement into a back-and-forth motion, a principle that is found in countless engines today. He also designed locks and tools for measuring.
+What sets him apart from many scholars of his age is his honesty about practice. He tested everything, noted what had failed, and openly criticized designs that existed only on paper.
+Visitors to Türkiye are often shown palaces, mosques, and ruins. They are less often told that one of the ancestors of the robot was born from water, wood, and patience on the banks of the Tigris.
+= dynasty | n | ˈdaɪnəsti | a family that rules for several generations | hanedan | The dynasty ruled for two centuries.
+= craftsman | n | ˈkræftsmən | a person who makes things skillfully by hand | zanaatkâr | Every craftsman has his own tools.
+= entertain | v | ˌentərˈteɪn | to amuse people or look after guests | eğlendirmek, ağırlamak | He told stories to entertain the guests.
+= countless | adj | ˈkaʊntləs | too many to be counted | sayısız | We have spent countless hours on this project.
+= set apart | pv | set əˈpɑːrt | to make someone different or special | farklı kılmak | Her patience sets her apart from the others.
+= criticize | v | ˈkrɪtɪsaɪz | to say what is wrong with something | eleştirmek | It is easy to criticize from the outside.
+? Why did al-Jazari write his book?
+? What is special about the elephant clock?
+? What distinguished him from many scholars of his time?
+! How would you describe al-Jazari to a foreign guest in two sentences?
+! Which of his machines would you like to see working?
+! Do you learn better from books or from practice?
+! What do visitors to your country usually not know?
+* Why are some inventors famous and others almost forgotten?
+* How should schools teach the history of science?
+* Is it important for a country to be proud of its inventors?
+* Does knowledge belong to nations or to humanity?
+
+# 9 | What the Luddites Really Wanted
+Call somebody a Luddite today and you mean that he cannot cope with his own telephone. The original Luddites deserve better. They were skilled textile workers in the English Midlands and the North who, from 1811 onward, broke into workshops at night and smashed certain machines with heavy hammers. Remarkably, they often left the machine next to it untouched.
+The selection was deliberate. Many of these men had used machinery all their lives and were perfectly at ease with it. What they objected to was a particular way of using it: to produce shoddy cloth quickly, to replace trained workers with underpaid beginners, and to get around customs that had protected a decent wage. Their quarrel was not with the machine but with the bargain that came with it.
+Parliament responded by sending troops and making machine-breaking punishable by death. The movement was crushed within a few years, and the victors, as usual, wrote the dictionary.
+Two centuries on, the argument has returned in a fresh set of clothes. Each new wave of automation brings two choruses, one promising abundance and the other predicting ruin. Historically, neither has been entirely right. Total employment has tended to recover, sometimes in unexpected ways. Yet "tended to recover" can conceal a great deal of misery, for the new jobs seldom appear in the same town, at the same time, or for the same people.
+The questions the Luddites raised with their hammers are therefore still worth raising with words. Who gains from the machine? Who bears the cost of the transition? And who was in the room when it was decided? To ask such things is not to be afraid of technology. It is to notice that a machine never arrives alone.
+= cope with | pv | koʊp wɪð | to deal successfully with something difficult | başa çıkmak | She cannot cope with so much stress.
+= smash | v | smæʃ | to break something violently | paramparça etmek | Someone tried to smash the window.
+= wage | n | weɪdʒ | money paid to a worker | ücret | He earns a decent wage.
+= abundance | n | əˈbʌndəns | a very large quantity of something | bolluk | There is an abundance of fruit in summer.
+= misery | n | ˈmɪzəri | great unhappiness or suffering | sefalet, ıstırap | The war brought nothing but misery.
+= transition | n | trænˈzɪʃən | the process of changing from one state to another | geçiş | The transition to the new system was painful.
+? How does the modern meaning of "Luddite" differ from the original?
+? What did the Luddites actually object to?
+? Why can the phrase "tended to recover" be misleading?
+! Which part of your work could be automated tomorrow?
+! Have you ever resisted a change and later been glad that you did?
+! How would you feel if a machine did your job better than you?
+! Do you prefer handmade or machine-made things?
+* Should workers have a say in how new technology is introduced?
+* Is it the duty of the state to retrain people who lose their jobs?
+* Do the winners always write the dictionary?
+* Can progress be fair, or does somebody always pay for it?
+
+# 10 | A Hand to Hold
+In some nursing homes there is a seal. It is white and plump, it blinks at the sound of its name, and when it is stroked it wriggles with every appearance of contentment. Residents who have not spoken for days have been known to confide in it. It is, of course, a machine, and the staff will tell you so without embarrassment, for it calms people whom nothing else had calmed.
+Presented with such a scene, most of us feel two things at once. The first is relief. Loneliness is a real affliction, and where a remedy exists it would be callous to withhold it on philosophical grounds. The second is harder to name, a faint chill, as though something had been settled over the head of the person concerned.
+What exactly is wrong with the seal? Hardly that it deceives, since many who love it know perfectly well what it is; we weep at films without filing a complaint. Nor is it that the affection runs only one way, for the same may be said of a photograph on a bedside table. The unease, I believe, has another source. It arises not when we look at the seal but when we look around for the grandchildren.
+A machine that comforts can be a supplement or a substitute, and nothing in its circuits determines which. That is decided elsewhere, in budgets, in rosters, in the number of minutes a nurse may spend at a bedside before an alarm calls her away. Only too readily does a society congratulate itself on solving a problem that it has merely made quieter.
+None of this is an argument for removing the seal. Let it blink; let it be stroked. But we should be wary of judging care by the calm it produces. A hand that is held may be equally warm in either case. Someone, nonetheless, ought to be able to say whose hand it was.
+= affliction | n | əˈflɪkʃən | something that causes pain or suffering | dert, ıstırap | Loneliness is an affliction of modern cities.
+= callous | adj | ˈkæləs | not caring about the suffering of others | duygusuz, katı yürekli | It was a callous remark.
+= grounds | n | ɡraʊndz | reasons for doing or saying something | gerekçe | They refused him on medical grounds.
+= supplement | n | ˈsʌpləmənt | something added to complete another thing | ek, takviye | Videos are a supplement to lessons, not a replacement.
+= readily | adv | ˈredəli | quickly and easily, without hesitation | kolayca, seve seve | She readily agreed to help.
+= nonetheless | adv | ˌnʌnðəˈles | in spite of this | yine de | It was raining; nonetheless, they went out.
+? What effect does the seal have on some residents?
+? Which two feelings does the scene produce?
+? What decides whether the machine is a supplement or a substitute?
+! Would you give such a robot to a member of your own family?
+! What comforts you when you are lonely?
+! How often do you see the oldest people in your family?
+! Have you ever felt affection for an object?
+* Is it acceptable to comfort people with an illusion?
+* Who should look after the elderly: families, the state, or machines?
+* Can a problem become worse because it becomes quieter?
+* What is it about another person that no machine can replace?
