@@ -1,9 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractString, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES } from '../public/logic.js';
-test('extractString', () => {
-  assert.equal(extractString('{"transcript":"a","reply":"He said \\"hi\\"', 'reply'), null);
-  assert.equal(extractString('{"transcript":"x \\"reply\\": \\"no\\"","reply":"yes"', 'reply'), 'yes');
+import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES } from '../public/logic.js';
+test('partialString', () => {
+  assert.deepEqual(partialString('{"reply":"He said \\"hi\\"', 'reply'), { text: 'He said "hi"', done: false });
+  assert.deepEqual(partialString('{"reply":"a\\', 'reply'), { text: 'a', done: false });
+  assert.deepEqual(partialString('{"reply":"a\\u00', 'reply'), { text: 'a', done: false });
+  assert.deepEqual(partialString('{"reply":"x \\"transcript\\": \\"no\\"","transcript":"yes"', 'transcript'), { text: 'yes', done: true });
+  assert.deepEqual(partialString('{"rep', 'reply'), { text: '', done: false });
+});
+test('readyLength yalnızca biten cümleleri verir', () => {
+  const r = (text, done = false) => text.slice(0, readyLength({ text, done }));
+  assert.equal(r('Oh nice! Version 3.'), 'Oh nice! ');
+  assert.equal(r('Hello'), '');
+  assert.equal(r('Hello', true), 'Hello');
 });
 test('sse parçalı gelir', () => {
   const p = sseParser(), ev = (t) => `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: t }] } }] })}\r\n\r\n`;
