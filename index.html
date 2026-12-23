@@ -5,44 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; img-src 'self' data:; media-src 'self' blob:">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#14213d">
+<meta name="description" content="Sesli İngilizce sohbet ve okuma pratiği">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121d2f" media="(prefers-color-scheme: dark)">
 <title>Talk2Me</title>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <button id="back" class="icon" aria-label="Ana sayfaya dön" hidden>←</button>
-  <h1 id="title">Talk2Me</h1>
-  <button id="toggleText" class="pill" aria-pressed="true" hidden>Yazı açık</button>
-  <button id="openSettings" class="icon" aria-label="Ayarlar">⚙️</button>
+<body data-view="home">
+<svg hidden aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9.5 17h5M10 20.5h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2V17h5v-1c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v5M13.5 11v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4L16 5a2.1 2.1 0 0 1 3 3L8.5 18.5z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM4.5 20L19.5 4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 4.5v13c3 0 6 .5 8 2 2-1.5 5-2 8-2v-13c-3 0-6 .5-8 2zM12 6.5v13"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 15.5h5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10.5h1.3a2.2 2.2 0 0 1 0 4.5H17M9 3.5V6M13 3.5V6"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V5h6v3M3.5 13h17"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.7 5.3 3.7 8.5s-1.2 6.1-3.7 8.5c-2.5-2.4-3.7-5.3-3.7-8.5s1.2-6.1 3.7-8.5z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 5L2.5 9.5 12 14l9.5-4.5zM6.5 11.5V16c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4.5M21.5 9.5V15"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3.5h6M10.5 3.5v6l-5 8.6a1.6 1.6 0 0 0 1.4 2.4h10.2a1.6 1.6 0 0 0 1.4-2.4l-5-8.6v-6M8 15h8"/></symbol>
+  <symbol id="i-column" viewBox="0 0 24 24"><path d="M4 20.5h16M5.5 17.5h13M12 3.5L4 8h16zM7 8v9.5M12 8v9.5M17 8v9.5"/></symbol>
+  <symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12 12.5a1.5 1.5 0 0 1 1.5-1.5c1.5 0 2.5 1.2 2.5 2.7 0 2-1.7 3.5-3.9 3.5-2.8 0-4.9-2.2-4.9-5C7.2 8.8 9.7 6.3 13 6.3c3.9 0 6.7 3 6.7 6.9 0 2.9-1.5 5.3-3.7 6.8"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5.5 18.5C4 11 9 5 19.5 4.5 20 14 14.5 20 7.5 18.8M4.5 20.5c2-4.5 5-7.5 9.5-10"/></symbol>
+</svg>
+
+<header id="bar">
+  <button id="back" class="icon" aria-label="Geri" hidden><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+  <button id="brand" aria-label="Talk2Me ana sayfa">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="tone" width="64" height="64" rx="15"/><path class="one" transform="translate(20.5 36.5) rotate(180) scale(1.12)" d="M10 0A10 10 0 1 0-1 9.95C-1.6 13.4-4 16-8 17.6 3.4 18.4 10 11 10 0Z"/><path class="two" transform="translate(43.5 27.5) scale(1.12)" d="M10 0A10 10 0 1 0-1 9.95C-1.6 13.4-4 16-8 17.6 3.4 18.4 10 11 10 0Z"/></svg>
+    <span>Talk<b>2</b>Me</span>
+  </button>
+  <h1 id="title" hidden></h1>
+  <button id="toggleText" class="pill" aria-pressed="true" hidden></button>
+  <button id="navRead"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Okuma</span></button>
+  <button id="openSettings" class="icon" aria-label="Ayarlar"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
 </header>
 
 <main id="home">
-  <div id="setup" class="card notice" hidden>
-    <strong>Başlamak için ücretsiz anahtar gerekli</strong>
-    <p>Google AI Studio'dan kredi kartı eklemeden bir anahtar oluşturup Ayarlar'a yapıştır.</p>
+  <div class="hero">
+    <div>
+      <p id="today" class="eyebrow"></p>
+      <h1>Bugün ne konuşalım?</h1>
+    </div>
+    <dl id="stats"></dl>
+  </div>
+  <div id="setup" class="panel" hidden>
+    <div>
+      <h2>Başlamak için ücretsiz bir anahtar gerekli</h2>
+      <p class="muted">Google AI Studio’dan kredi kartı eklemeden bir anahtar oluşturup Ayarlar’a yapıştır.</p>
+    </div>
     <button id="setupBtn" class="primary">Anahtarı ekle</button>
   </div>
-  <div id="stats"></div>
   <p id="syncInfo" class="muted" role="status"></p>
-  <button id="resume" class="card resume" hidden></button>
-  <button id="resumeLesson" class="card resume" hidden></button>
-  <h2>Bugün ne konuşalım?</h2>
+  <div class="resumes">
+    <button id="resume" hidden></button>
+    <button id="resumeLesson" hidden></button>
+  </div>
   <div id="modes"></div>
-  <section id="wordbook" hidden>
-    <h2>Telaffuz defterim</h2>
-    <p class="muted">Dinlemek için dokun.</p>
-    <div id="wordbookList" class="pills"></div>
+  <section id="picks" hidden>
+    <div class="bar"><h2>Bugünün okumaları</h2><button id="allLessons" class="link">Bütün dersler</button></div>
+    <div id="pickList"></div>
   </section>
-  <section id="notebook" hidden>
-    <h2>Hata defterim</h2>
-    <div id="notebookList"></div>
-  </section>
-  <p class="muted">Bağımsız, kişisel bir pratik aracıdır. IELTS dâhil hiçbir sınav veya marka ile bağlantısı yoktur.</p>
+  <div class="books">
+    <section id="wordbook" hidden>
+      <h2>Telaffuz defterim</h2>
+      <p class="muted">Dinlemek için dokun.</p>
+      <div id="wordbookList" class="pills"></div>
+    </section>
+    <section id="notebook" hidden>
+      <h2>Hata defterim</h2>
+      <div id="notebookList"></div>
+    </section>
+  </div>
+  <p class="fine">Bağımsız, kişisel bir pratik aracıdır. IELTS dâhil hiçbir sınav veya marka ile bağlantısı yoktur. Okuma metinleri bu uygulama için özgün yazılmıştır, görseller yapay zekâ ile üretilmiştir.</p>
 </main>
 
 <main id="chat" hidden>
@@ -51,9 +104,9 @@
   <footer>
     <p id="status" role="status"></p>
     <div class="controls">
-      <button id="hint" class="side">💡<span>Takıldım</span></button>
-      <button id="mic" aria-label="Konuş">🎙️</button>
-      <button id="replay" class="side">🔁<span>Tekrarla</span></button>
+      <button id="hint" class="side"><svg class="i" aria-hidden="true"><use href="#i-hint"/></svg><span>Takıldım</span></button>
+      <button id="mic" aria-label="Konuş"></button>
+      <button id="replay" class="side"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span>Tekrarla</span></button>
     </div>
     <div class="controls small">
       <button id="cancel" class="link" hidden>Kaydı sil</button>
@@ -61,56 +114,65 @@
     </div>
     <form id="typeForm">
       <input id="typeInput" autocomplete="off" lang="en" placeholder="Konuşamıyorsan yaz…" aria-label="Mesaj yaz">
-      <button class="pill">Gönder</button>
+      <button class="icon send" aria-label="Gönder"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button>
     </form>
   </footer>
 </main>
 
 <main id="library" hidden>
-  <div class="filters">
-    <label>Kategori <select id="fCat"></select></label>
-    <label>Zorluk <select id="fLevel"></select></label>
-  </div>
-  <div class="tools">
-    <button id="makeLesson" class="primary">✨ Yeni ders üret</button>
-    <button id="ownLesson" class="pill">Kendi konum veya metnim</button>
-  </div>
-  <p id="makeInfo" class="muted"></p>
+  <fieldset class="choices"><legend>Kategori</legend><div id="fCat"></div></fieldset>
+  <fieldset class="choices seg"><legend>Zorluk</legend><div id="fLevel"></div></fieldset>
   <div id="shelves"></div>
+  <section class="panel maker">
+    <div>
+      <h2>Aradığın konu yok mu?</h2>
+      <p id="makeInfo" class="muted"></p>
+    </div>
+    <div class="tools">
+      <button id="makeLesson" class="primary">Yeni ders yazdır</button>
+      <button id="ownLesson" class="pill">Kendi konum veya metnim</button>
+    </div>
+  </section>
 </main>
 
 <main id="lesson" hidden></main>
 
 <main id="report" hidden></main>
 
-<dialog id="topicDialog"><h2 id="topicTitle"></h2><div id="topics"></div>
-  <form id="customTopic"><input id="customInput" placeholder="Ya da kendi konunu yaz…" aria-label="Kendi konun"><button class="pill">Başla</button></form>
+<dialog id="topicDialog"><h2 id="topicTitle"></h2><div id="topics" class="pills"></div>
+  <form id="customTopic"><input id="customInput" placeholder="Ya da kendi konunu yaz…" aria-label="Kendi konun"><button class="primary">Başla</button></form>
   <form id="ownText" hidden><textarea id="ownInput" rows="5" maxlength="6000" lang="en" placeholder="Ya da okumak istediğin İngilizce metni yapıştır…" aria-label="Kendi metnin"></textarea><button class="pill">Bu metinle başla</button>
   <p class="muted">Yapıştırdığın metin yayınlanmaz, yalnızca bu cihazda kalır ve ders hazırlamak için Google’a gönderilir.</p></form>
   <button class="link" data-close>Vazgeç</button></dialog>
 
 <dialog id="settings">
   <h2>Ayarlar</h2>
-  <label>Gemini API anahtarı
-    <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
-  <p class="muted"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ücretsiz anahtar al ↗</a><br>
-  Anahtar yalnızca bu cihazda saklanır. Ücretsiz katmanda Google, konuşma içeriğini ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma.</p>
-  <label>Ses <select id="voice"></select></label>
-  <label>Konuşma hızı <span id="rateVal"></span>
-    <input id="rate" type="range" min="0.7" max="1.3" step="0.05"></label>
-  <button id="testVoice" class="pill" type="button">Sesi dinle</button>
-  <label class="check"><input id="handsfree" type="checkbox"> Eller serbest: bot susunca mikrofon açılsın, ben susunca göndersin</label>
-  <label>Yanıt <select id="speed"><option value="fast">Hızlı</option><option value="smart">Daha akıllı, daha yavaş</option></select></label>
-  <label>Düzeltme açıklamaları <select id="explain"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
-  <details id="syncBox"><summary>☁️ Telefon–bilgisayar eşitleme</summary>
+  <section>
+    <label>Gemini API anahtarı
+      <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+    <p class="muted"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ücretsiz anahtar al</a>. Anahtar yalnızca bu cihazda saklanır. Ücretsiz katmanda Google, konuşma içeriğini ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma.</p>
+  </section>
+  <section>
+    <label>Ses <select id="voice"></select></label>
+    <label>Konuşma hızı <span id="rateVal"></span>
+      <input id="rate" type="range" min="0.7" max="1.3" step="0.05"></label>
+    <button id="testVoice" class="pill" type="button"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg><span>Sesi dinle</span></button>
+  </section>
+  <section>
+    <label>Yanıt hızı <select id="speed"><option value="fast">Hızlı</option><option value="smart">Daha akıllı, daha yavaş</option></select></label>
+    <label>Düzeltme açıklamaları <select id="explain"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
+    <label class="check"><input id="handsfree" type="checkbox"> Eller serbest: bot susunca mikrofon açılsın, ben susunca göndersin</label>
+  </section>
+  <details id="syncBox"><summary>Telefon ve bilgisayar eşitlemesi</summary>
     <p class="muted">Derslerin, tiklerin, defterlerin ve konuşma sürelerin kendi GitHub hesabındaki <b>gizli</b> bir depoda tutulur. Gemini anahtarın, ayarların ve yapıştırdığın metinler gönderilmez.</p>
     <label>Gizli depo <input id="syncRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kullanici/talk2me-data"></label>
     <label>Eşitleme anahtarı <input id="syncToken" type="password" autocomplete="off" spellcheck="false"></label>
-    <p class="muted"><a href="https://github.com/settings/personal-access-tokens/new?name=Talk2Me&amp;contents=write" target="_blank" rel="noopener noreferrer">GitHub’da anahtar oluştur ↗</a><br>
-    “Only select repositories” ile yalnızca bu depoyu seç, “Contents” iznini “Read and write” yap. Her cihaz için ayrı anahtar oluşturabilirsin.</p>
+    <p class="muted"><a href="https://github.com/settings/personal-access-tokens/new?name=Talk2Me&amp;contents=write" target="_blank" rel="noopener noreferrer">GitHub’da anahtar oluştur</a>. “Only select repositories” ile yalnızca bu depoyu seç, “Contents” iznini “Read and write” yap. Her cihaz için ayrı anahtar oluşturabilirsin.</p>
   </details>
-  <button id="saveSettings" class="primary">Kaydet</button>
-  <button class="link" data-close>Vazgeç</button>
+  <div class="actions">
+    <button class="pill" data-close>Vazgeç</button>
+    <button id="saveSettings" class="primary">Kaydet</button>
+  </div>
 </dialog>
 <script type="module" src="app.js"></script>
 </body>

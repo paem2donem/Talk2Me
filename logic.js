@@ -8,7 +8,12 @@ export const FAST_MODELS = [LITE, MID, SMART];
 export const SMART_MODELS = [SMART, MID, LITE];
 export const LESSON_MODELS = [MID, SMART, LITE];
 
-export const CATEGORIES = ['Teknoloji', 'Bilim', 'Uzay', 'Sağlık', 'İş dünyası', 'Kültür ve seyahat', 'Çevre', 'Tarih', 'Spor', 'Günlük yaşam', 'Toplum ve düşünce'];
+// Dosya adı → kategori. Hazır derslerin metinleri lessons/<ad>.json içindedir.
+export const CATS = {
+  ai: 'Yapay zekâ ve yazılım', cyber: 'Siber güvenlik', space: 'Uzay ve havacılık', science: 'Bilim ve mühendislik',
+  work: 'İş hayatı ve kariyer', protocol: 'Diplomasi ve protokol', history: 'Tarih ve kültür', mind: 'Psikoloji ve alışkanlık', green: 'Çevre ve enerji',
+};
+export const CATEGORIES = Object.values(CATS);
 
 // Metin zorlukları. guide, modele verilen yazım ölçüsüdür.
 export const LEVELS = {
@@ -41,36 +46,52 @@ export const isComplete = (l) => doneCount(l) === Object.keys(STEPS).length;
 export function upsertLesson(list, l) {
   let made = 0;
   return [l, ...list.filter((x) => x.id !== l.id && !(l.own && x.own))]
-    .filter((x) => x.id.startsWith('r-') || ++made <= 60);
+    .filter((x) => isReady(x.id) || ++made <= 60);
+}
+
+export const isReady = (id) => id.startsWith('r-');
+// Hazır dersin metni zaten uygulamada; cihazda yalnızca başlığı ve ilerlemesi saklanır.
+export function slim(l) {
+  if (!isReady(l.id)) return l;
+  const { id, at, title, topic, level, reads, done, doneAt, last } = l;
+  return { id, at, title, topic, level, reads, done, doneAt, last };
+}
+
+// Her gün değişen, kategorileri karışık bir seçki.
+export function dailyPick(list, n, seed) {
+  const hash = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  const sorted = list.map((l) => [hash(seed + l.id), l]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const seen = new Set(), first = sorted.filter((l) => !seen.has(l.topic) && seen.add(l.topic));
+  return [...first, ...sorted.filter((l) => !first.includes(l))].slice(0, n);
 }
 
 export const MODES = {
   reading: {
-    icon: '📖', title: 'Okuma dersi', desc: 'Kelimeler, sesli okuma, telaffuz, tartışma',
+    icon: 'book', title: 'Okuma dersi', desc: 'Kelimeler, sesli okuma, telaffuz, tartışma',
     topics: [],
   },
   tech: {
-    icon: '🛠️', title: 'Teknik sohbet', desc: 'Yazılım, yapay zekâ, donanım, bilim',
+    icon: 'chip', title: 'Teknik sohbet', desc: 'Yazılım, yapay zekâ, donanım, bilim',
     topics: ['Sürpriz konu', 'Yapay zekâ', 'Yazılım geliştirme', 'Siber güvenlik', 'Donanım ve robotik', 'Uzay ve havacılık', 'Enerji ve otomobil'],
     prompt: `You are a curious, funny, tech-savvy American friend chatting about technology. Have real opinions, share a surprising fact now and then, and politely disagree sometimes so the user has to defend a view. Get them to explain how things work in their own words.`,
   },
   daily: {
-    icon: '☕', title: 'Günlük sohbet', desc: 'Hayattan, rahat muhabbet',
+    icon: 'cup', title: 'Günlük sohbet', desc: 'Hayattan, rahat muhabbet',
     topics: ['Sürpriz konu', 'Günüm nasıl geçti', 'Film ve dizi', 'Yemek', 'Seyahat', 'Spor', 'Tuhaf varsayımlar'],
     prompt: `You are a warm, witty American friend having a relaxed everyday chat. Share small stories of your character, tease lightly, and use natural idioms a B2 speaker can pick up from context.`,
   },
   interview: {
-    icon: '💼', title: 'İş mülakatı', desc: 'Gerçekçi mülakat provası',
+    icon: 'briefcase', title: 'İş mülakatı', desc: 'Gerçekçi mülakat provası',
     topics: ['Genel İK mülakatı', 'Teknik mülakat', 'Davranışsal sorular (STAR)', 'Maaş pazarlığı', 'Kendini tanıtma'],
     prompt: `You are a friendly but professional American hiring manager running a realistic job interview. In your first turn ask which role they are applying for. Then ask one question at a time and probe vague answers with follow-ups. Stay in character.`,
   },
   delegation: {
-    icon: '🤝', title: 'Heyet mihmandarlığı', desc: 'Yabancı heyeti karşıla ve ağırla',
+    icon: 'globe', title: 'Heyet mihmandarlığı', desc: 'Yabancı heyeti karşıla ve ağırla',
     topics: ['Havalimanında karşılama', 'Programı anlatma', 'Tesis / kurum gezdirme', 'Resmî yemek', 'Şehir ve kültür turu', 'Beklenmedik sorun çıktı', 'Uğurlama'],
     prompt: `Role-play: the user is the liaison officer hosting a foreign delegation in Türkiye. You are a member of the visiting delegation (invent a name and position and introduce yourself). Ask realistic questions about schedule, protocol, transport, food, culture and history, and occasionally raise a small complication the user must handle diplomatically. Use fictional organizations only and never ask for sensitive or confidential information. Corrections should also cover politeness and formality.`,
   },
   ielts: {
-    icon: '🎓', title: 'IELTS Speaking', desc: 'Part 1, 2, 3 ve tahmini band',
+    icon: 'cap', title: 'IELTS Speaking', desc: 'Part 1, 2, 3 ve tahmini band',
     topics: ['Tam sınav', 'Part 1', 'Part 2 (cue card)', 'Part 3'],
     prompt: `You are an IELTS Speaking examiner. Follow the real format. Part 1: short familiar questions, one at a time (about 5). Part 2: put a full cue card (topic and 3-4 bullet points) in "card", and in "reply" just invite them to take a minute to prepare and then speak for one to two minutes. Part 3: abstract discussion questions linked to the Part 2 topic. For a full test go through all three parts in order. Stay neutral and do not comment on quality in "reply".`,
   },
@@ -168,13 +189,6 @@ export function lessonPrompt(ownText, level) {
 Questions are in English, one sentence each, with wording that suits this level.`;
 }
 
-export const PICTURE_SCHEMA = obj({ svg: str });
-export const PICTURE_PROMPT = `Draw one original flat illustration for the article the user gives you, as a single SVG.
-- viewBox="0 0 800 500" with xmlns="http://www.w3.org/2000/svg". Fill the whole background.
-- One clear central scene that explains the topic at a glance, built from simple, well-aligned shapes. 25 to 60 elements.
-- Colors: #14213d, #1f3a5f, #2a9d8f, #f4e3c1, #e76f51, #f6bd60, #ffffff.
-- No text, letters, logos, brands, flags, known characters or real people. No scripts, external images, fonts or links.`;
-
 export function readPrompt(explain, max = 6) {
   return `You are an American English pronunciation coach. The user, a Turkish speaker, reads the TARGET text aloud. Listen to the audio and compare it with TARGET.
 - heard: what you actually hear, word for word. If there is no intelligible speech, return "" with empty lists.
@@ -186,10 +200,42 @@ export function readPrompt(explain, max = 6) {
 }
 
 const norm = (w) => w.toLowerCase().replace(/’/g, "'");
+const WORD = /([\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*)/u;
 // Metni parçalara ayırır; işaretlenecek kelimelere bad: true koyar.
 export function markWords(text, words) {
   const set = new Set(words.map(norm));
-  return text.split(/([\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*)/u).filter(Boolean).map((t) => ({ t, bad: set.has(norm(t)) }));
+  return text.split(WORD).filter(Boolean).map((t) => ({ t, bad: set.has(norm(t)) }));
+}
+
+const IRREGULAR = Object.fromEntries(`begin began begun,bite bit bitten,blow blew blown,break broke broken,breed bred,bring brought,build built,catch caught,choose chose chosen,come came,deal dealt,dig dug,do did done,draw drew drawn,drive drove driven,fall fell fallen,feed fed,find found,forget forgot forgotten,freeze froze frozen,get got gotten,give gave given,go went gone,grow grew grown,have has had having,hear heard,hide hid hidden,hold held,keep kept,lay laid,lead led,leave left,lend lent,lose lost,make made,meet met,overhear overheard,pay paid,rise rose risen,run ran,see saw seen,sell sold,send sent,shake shook shaken,shrink shrank shrunk,sit sat,sleep slept,speak spoke spoken,spin spun,stand stood,steal stole stolen,stick stuck,strike struck,take took taken,teach taught,tear tore torn,think thought,throw threw thrown,tread trod trodden,wake woke woken,wear wore worn,withhold withheld,foresee foresaw foreseen,leaf leaves,thief thieves,life lives,craftsman craftsmen`
+  .split(',').map((x) => x.split(' ')).map(([w, ...f]) => [w, f]));
+const SMALL = /^(?:a|an|the|to|of|in|on|at|by|up|off|out|for|from|with|over|down|away|back|about|into|and|no|it)$/;
+const WHOSE = /^(?:my|your|his|her|its|our|their|one's)$/;
+// Kelimenin çekimli hâllerini tanıyan sınayıcı: "hand" → hands, handed, handing…
+function inflected(w) {
+  if (WHOSE.test(w)) return (t) => WHOSE.test(t);
+  if (SMALL.test(w)) return (t) => t === w;
+  const all = new Set([w, `${w}s`, `${w}es`, `${w}ly`, ...(IRREGULAR[w] ?? [])]);
+  const stem = w.endsWith('ie') ? [w] : /[^aeiou]y$/.test(w) ? [w, w.slice(0, -1) + 'i'] : w.endsWith('e') ? [w.slice(0, -1)] : /[^aeiou][aeiou][bdglmnprt]$/.test(w) ? [w, w + w.at(-1)] : [w];
+  for (const x of stem) for (const end of ['ed', 'ing', 'er', 'est', 'es']) all.add(x + end);
+  return (t) => all.has(t) || all.has(t.replace(/'s$/, ''));
+}
+// Dersin kelimelerini metinde çekimleriyle bulur; "hand the job down" gibi araya söz giren hâlleri de.
+export function knownWords(text, vocab) {
+  const t = text.split(WORD), known = new Set();
+  for (const { word, pos } of vocab) {
+    const parts = norm(word).split(/\s+/).map(inflected);
+    for (let gap = 0, hit = false; !hit && gap <= (/^phras/.test(pos) ? 3 : 0); gap++) {
+      for (let i = 1; i < t.length; i += 2) {
+        const at = parts.map((_, k) => i + 2 * (k && k + gap));
+        if (at.at(-1) >= t.length || !parts.every((is, k) => is(norm(t[at[k]])))) continue;
+        if (t.slice(i, at.at(-1)).some((x, k) => k % 2 && !/^\s+$/.test(x))) continue; // araya noktalama girmesin
+        at.forEach((k) => known.add(k));
+        hit = true;
+      }
+    }
+  }
+  return t.map((x, i) => ({ t: x, known: known.has(i) })).filter((x) => x.t);
 }
 
 // Yapıştırılan metni okunabilir uzunlukta paragraflara böler.
