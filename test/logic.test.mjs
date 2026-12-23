@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, splitParagraphs } from '../public/logic.js';
+import { readFileSync, existsSync } from 'node:fs';
+import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, splitParagraphs, STEPS, isComplete, upsertLesson } from '../public/logic.js';
 test('partialString', () => {
   assert.deepEqual(partialString('{"reply":"He said \\"hi\\"', 'reply'), { text: 'He said "hi"', done: false });
   assert.deepEqual(partialString('{"reply":"a\\', 'reply'), { text: 'a', done: false });
@@ -51,4 +52,24 @@ test('splitParagraphs', () => {
   const out = splitParagraphs(long);
   assert.ok(out.length > 1 && out.every((p) => p.length <= 701));
   assert.equal(out.join(' '), long);
+});
+test('hazır dersler eksiksiz', () => {
+  const pub = new URL('../public/', import.meta.url);
+  const list = JSON.parse(readFileSync(new URL('lessons.json', pub), 'utf8'));
+  assert.equal(new Set(list.map((l) => l.id)).size, list.length);
+  const sw = readFileSync(new URL('sw.js', pub), 'utf8');
+  for (const l of list) {
+    assert.ok(existsSync(new URL(`img/${l.id}.svg`, pub)) && sw.includes(`'${l.id}'`), l.id);
+    assert.ok(l.id.startsWith('r-') && l.title && l.topic && l.article.length >= 4, l.id);
+    assert.ok(l.vocabulary.length === 6 && l.vocabulary.every((v) => v.length === 6 && v.every(Boolean)), l.id);
+    assert.ok(l.questions.length === 3 && l.discussion.length === 4 && l.further.length === 4, l.id);
+  }
+});
+test('upsertLesson ve tamamlanma', () => {
+  const own = (id) => ({ id, own: true });
+  assert.deepEqual(upsertLesson([own('g-1'), { id: 'r-a' }], own('g-2')).map((l) => l.id), ['g-2', 'r-a']);
+  const many = Array.from({ length: 60 }, (_, i) => ({ id: `g-${i}` }));
+  const out = upsertLesson([...many, { id: 'r-a' }], { id: 'g-new' });
+  assert.ok(out.length === 61 && out.some((l) => l.id === 'r-a') && !out.some((l) => l.id === 'g-59'));
+  assert.ok(isComplete({ done: Object.fromEntries(Object.keys(STEPS).map((k) => [k, true])) }) && !isComplete({ done: { article: true } }));
 });

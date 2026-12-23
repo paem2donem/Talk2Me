@@ -1,6 +1,7 @@
 import {
-  FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
+  FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, STEPS, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
   LESSON_SCHEMA, READ_SCHEMA, lessonPrompt, readPrompt, markWords, splitParagraphs,
+  PICTURE_SCHEMA, PICTURE_PROMPT, doneCount, isComplete, upsertLesson,
   partialString, readyLength, sseParser, splitSentences, encodeWav, dayKey, streak,
 } from './logic.js';
 
@@ -375,7 +376,7 @@ function redraw(old, m) {
 function renderLog() { $('log').replaceChildren(); session?.messages.forEach(addMessage); }
 
 function show(view, title = 'Talk2Me') {
-  for (const v of ['home', 'chat', 'lesson', 'report']) $(v).hidden = v !== view;
+  for (const v of ['home', 'chat', 'library', 'lesson', 'report']) $(v).hidden = v !== view;
   $('back').hidden = view === 'home';
   $('toggleText').hidden = view !== 'chat';
   $('title').textContent = title;
@@ -388,9 +389,11 @@ function stopAll() {
   session = null;
 }
 function leave() { stopAll(); lesson = null; renderHome(); }
-// Dersin sohbetinden veya özetinden derse, diğer yerlerden ana sayfaya döner.
+// Dersin sohbeti veya özeti → ders → kitaplık → ana sayfa.
 function goBack() {
-  if (lesson && $('lesson').hidden) { stopAll(); renderLesson(); } else leave();
+  if (!$('lesson').hidden) { stopAll(); lesson = null; renderLibrary(); }
+  else if (lesson) { const at = session?.section ?? lesson.last; stopAll(); renderLesson(at); }
+  else leave();
 }
 
 function start(mode, topic, extra = {}) {
@@ -472,7 +475,7 @@ function renderReport(r, s) {
   section('Üzerinde çalış', r.focus.map((t) => el('div', '', `🎯 ${t}`)));
   section('Düzeltmeler', r.mistakes.map(pair));
   section('İşine yarayacak kalıplar', r.phrases.map((p) => { const d = el('div', 'pair'); d.append(el('b', '', p.en), el('p', 'muted', p.tr)); return d; }));
-  if (s.section && lesson) { (lesson.done ??= {})[s.section] = true; store.set('lesson', lesson); }
+  if (s.section && lesson) { lesson.last = s.section; setDone(lesson, s.section, true); }
   const b = el('button', 'primary', lesson ? 'Derse dön' : 'Yeni sohbet');
   b.onclick = goBack;
   root.append(b);
@@ -482,17 +485,98 @@ function renderReport(r, s) {
 
 /* ---------- Okuma dersi ---------- */
 
+// Eski sürümde kaydedilen tek dersi kitaplığa taşır.
+const legacy = store.get('lesson', null);
+if (legacy) {
+  store.set('lessons', upsertLesson(store.get('lessons', []), { id: `g-${Date.now()}`, topic: 'Okuma', at: Date.now(), ...legacy }));
+  store.del('lesson');
+}
+
+const myLessons = () => store.get('lessons', []);
+const saveLesson = (l) => { l.at = Date.now(); store.set('lessons', upsertLesson(myLessons(), l)); };
+const pictureOf = (l) => (l.svg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(l.svg)}` : `img/${l.id.startsWith('r-') ? l.id : 'book'}.svg`);
+function picture(l, cls = '') {
+  const i = el('img', cls);
+  i.alt = '';
+  i.onerror = () => { i.onerror = null; i.src = 'img/book.svg'; };
+  i.src = pictureOf(l);
+  return i;
+}
+
+let ready = null; // uygulamayla gelen hazır dersler
+async function readyLessons() {
+  if (!ready) {
+    const res = await fetch('lessons.json');
+    if (!res.ok) throw new Error('hazır dersler yüklenemedi');
+    ready = (await res.json()).map((r) => ({
+      ...r, reads: {}, done: {},
+      vocabulary: r.vocabulary.map(([word, pos, ipa, definition, tr, example]) => ({ word, pos, ipa, definition, tr, example })),
+    }));
+  }
+  return ready;
+}
+
+function openLesson(l) {
+  lesson = l;
+  saveLesson(l);
+  renderLesson();
+}
+
+async function renderLibrary() {
+  show('library', '📖 Okuma dersleri');
+  const mine = myLessons(), have = new Set(mine.map((l) => l.id));
+  let fresh = [], problem = '';
+  try { fresh = (await readyLessons()).filter((l) => !have.has(l.id)); } catch { problem = 'Hazır dersler yüklenemedi. İnternetini kontrol et.'; }
+  if ($('library').hidden) return;
+  const book = (l) => {
+    const w = el('div', 'book'), b = el('button'), info = el('span', 'info'), n = doneCount(l);
+    info.append(el('strong', '', l.title), el('small', 'muted', `${l.topic}${isComplete(l) ? ' · ✅ Tamamlandı' : n ? ` · ${n}/5 bölüm` : ''}`));
+    b.append(picture(l), info);
+    b.onclick = () => openLesson(structuredClone(l));
+    w.append(b);
+    if (!l.id.startsWith('r-')) {
+      const d = el('button', 'del', '🗑️');
+      d.setAttribute('aria-label', `Sil: ${l.title}`);
+      d.onclick = () => {
+        if (!confirm(`“${l.title}” dersi silinsin mi? Geri alınamaz.`)) return;
+        store.set('lessons', myLessons().filter((x) => x.id !== l.id));
+        renderLibrary();
+      };
+      w.append(d);
+    }
+    return w;
+  };
+  const root = $('shelves');
+  root.replaceChildren();
+  const shelf = (title, list, closed) => {
+    if (!list.length) return;
+    const grid = el('div', 'shelf');
+    grid.append(...list.map(book));
+    if (!closed) return root.append(el('h2', '', title), grid);
+    const d = el('details');
+    d.append(el('summary', '', title), grid);
+    root.append(d);
+  };
+  if (problem) root.append(el('p', 'muted', problem));
+  shelf('Devam edenler', mine.filter((l) => !isComplete(l)));
+  shelf('Yeni dersler', fresh);
+  const finished = mine.filter(isComplete);
+  shelf(`✅ Tamamladıklarım (${finished.length})`, finished, true);
+}
+
 async function newLesson(topic, ownText) {
   $('topicDialog').close();
   const root = $('lesson');
   const ctrl = abort = new AbortController();
   lesson = null;
-  root.replaceChildren(el('p', 'muted', 'Ders hazırlanıyor, birkaç saniye sürebilir…'));
+  root.replaceChildren(el('p', 'muted', 'Yeni ders yazılıyor, birkaç saniye sürebilir…'));
   show('lesson', '📖 Okuma dersi');
   try {
-    const recent = store.get('titles', []);
+    // Aynı konu tekrar gelmesin: hazır ve daha önce üretilmiş bütün başlıklar.
+    const known = await readyLessons().catch(() => []);
+    const recent = [...new Set([...store.get('titles', []), ...known.map((l) => l.title)])];
     const ask = ownText ? `<text>\n${ownText}\n</text>`
-      : `Topic: ${topic === 'Sürpriz konu' ? 'choose something surprising, preferably about technology or science' : topic}.${recent.length ? ` Do not repeat these: ${recent.join('; ')}` : ''}`;
+      : `Topic: ${topic === 'Sürpriz konu' ? 'choose something surprising, preferably about technology or science' : topic}. Choose a different subject from all of these: ${recent.join('; ')}`;
     const out = await gemini({
       system: lessonPrompt(!!ownText), schema: LESSON_SCHEMA, models: LESSON_MODELS, signal: ctrl.signal,
       contents: [{ role: 'user', parts: [{ text: ask }] }],
@@ -500,16 +584,37 @@ async function newLesson(topic, ownText) {
     if (ctrl.signal.aborted) return;
     if (ownText) out.article = splitParagraphs(ownText);
     if (!out.article?.length) throw new ApiError('Metin boş geldi.');
-    lesson = { ...out, reads: {}, done: {} };
-    store.set('lesson', lesson);
-    store.set('titles', [out.title, ...recent].slice(0, 15));
-    renderLesson();
+    store.set('titles', [out.title, ...store.get('titles', [])].slice(0, 80));
+    openLesson({ ...out, id: `g-${Date.now()}`, topic: ownText ? 'Kendi metnim' : topic, own: !!ownText, reads: {}, done: {} });
+    drawPicture(lesson);
   } catch (e) {
     if (ctrl.signal.aborted) return;
     const b = el('button', 'primary', 'Tekrar dene');
     b.onclick = () => newLesson(topic, ownText);
     root.replaceChildren(el('p', '', errorText(e)), b);
   }
+}
+
+// Görsel arkadan gelir; gelmezse genel kitap görseli kalır.
+async function drawPicture(l) {
+  try {
+    const { svg } = await gemini({
+      system: PICTURE_PROMPT, schema: PICTURE_SCHEMA,
+      contents: [{ role: 'user', parts: [{ text: `${l.title}\n${l.article.join('\n').slice(0, 1500)}` }] }],
+    });
+    const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+    if (root.nodeName !== 'svg' || svg.length > 40000) return;
+    root.setAttribute('width', 800); root.setAttribute('height', 500); // <img> içinde açılır: betik ve dış bağlantı çalışmaz
+    const clean = new XMLSerializer().serializeToString(root);
+    const test = new Image();
+    test.src = pictureOf({ svg: clean });
+    await test.decode();
+    if (!myLessons().some((x) => x.id === l.id)) return; // bu arada silinmiş
+    if (lesson?.id === l.id) l = lesson; else l = myLessons().find((x) => x.id === l.id);
+    l.svg = clean;
+    saveLesson(l);
+    if (lesson === l && !$('lesson').hidden) $('lesson').querySelector('.figure').src = pictureOf(l);
+  } catch { /* görsel isteğe bağlı */ }
 }
 
 let playing = null; // o an okunan metnin düğmesi
@@ -544,22 +649,21 @@ function resultNode(r) {
   return d;
 }
 
-// Dinle + Oku düğmeleri ve telaffuz sonucu. onResult metindeki işaretleri günceller.
-function readTools(key, text, onResult) {
+// Dinle + Oku düğmeleri ve telaffuz sonucu. onResult metindeki işaretleri ve tikleri günceller.
+function readTools(key, text, { label = 'Oku', listen = 'Dinle', max, onResult } = {}) {
   const l = lesson;
   const box = el('div'), tools = el('div', 'tools'), note = el('span', 'muted'), out = el('div');
-  const mic = el('button', 'pill', '🎙️ Oku');
+  const mic = el('button', 'pill');
   note.setAttribute('role', 'status');
   const showResult = () => {
     const r = l.reads[key];
     if (!r) return;
     out.replaceChildren(resultNode(r));
-    onResult?.(r);
   };
   const target = {
     alive: () => lesson === l && box.isConnected && !$('lesson').hidden,
     state(s, msg) {
-      mic.textContent = s === 'recording' ? '⏹️ Bitir' : l.reads[key] ? '🎙️ Tekrar oku' : '🎙️ Oku';
+      mic.textContent = s === 'recording' ? '⏹️ Bitir' : l.reads[key] ? '🎙️ Tekrar oku' : `🎙️ ${label}`;
       mic.classList.toggle('live', s === 'recording');
       mic.disabled = s === 'thinking';
       note.textContent = msg ?? (s === 'thinking' ? 'Telaffuzuna bakıyorum…' : '');
@@ -569,20 +673,22 @@ function readTools(key, text, onResult) {
       const ctrl = abort = new AbortController();
       try {
         const r = await gemini({
-          system: readPrompt(settings.explain), schema: READ_SCHEMA, signal: ctrl.signal,
+          system: readPrompt(settings.explain, max), schema: READ_SCHEMA, signal: ctrl.signal,
           contents: [{ role: 'user', parts: [{ text: `<TARGET>${text}</TARGET>` }, part] }],
         });
         if (!target.alive()) return;
         if (!r.heard?.trim()) return target.state('idle', 'Seni net duyamadım, tekrar okur musun?');
         const inText = new Set(markWords(text, r.words.map((w) => w.word)).filter((x) => x.bad).map((x) => x.t.toLowerCase().replace(/’/g, "'")));
         r.words = r.words.filter((w) => inText.has(w.word.toLowerCase().replace(/’/g, "'")));
+        r.at = Date.now();
         l.reads[key] = r;
-        store.set('lesson', l);
+        saveLesson(l);
         addSeconds(seconds);
         const names = new Set(r.words.map((w) => w.word.toLowerCase()));
         store.set('words', [...r.words.map((w) => w.word.toLowerCase()), ...store.get('words', []).filter((w) => !names.has(w))].slice(0, 40));
         target.state('idle');
         showResult();
+        onResult?.();
       } catch (e) {
         if (!ctrl.signal.aborted && target.alive()) target.state('idle', errorText(e));
       }
@@ -593,60 +699,125 @@ function readTools(key, text, onResult) {
     if (!settings.key) return openSettings();
     record(target);
   };
-  tools.append(listenButton(text), mic, note);
+  tools.append(listenButton(text, `🔊 ${listen}`), mic, note);
   box.append(tools, out);
   target.state('idle');
   showResult();
   return box;
 }
 
-function renderLesson() {
+function setDone(l, id, value) {
+  const before = isComplete(l);
+  l.done[id] = value;
+  saveLesson(l);
+  if (lesson === l) paintSteps(!before && isComplete(l));
+}
+
+// Üstteki bölüm şeridini, numaraları/tikleri ve düğmeleri günceller.
+function paintSteps(justFinished) {
+  const l = lesson, root = $('lesson');
+  if (!root.querySelector('#steps')) return;
+  Object.entries(STEPS).forEach(([id, st], i) => {
+    const done = !!l.done[id], box = root.querySelector(`[data-step=${id}]`), chip = root.querySelector(`[data-chip=${id}]`);
+    box.classList.toggle('done', done);
+    chip.classList.toggle('done', done);
+    chip.textContent = `${done ? '✓' : i + 1} ${st.title}`;
+    box.querySelector('.badge').textContent = done ? '✓' : i + 1;
+    box.querySelector('.finish').textContent = done ? '✅ Tamamlandı · geri al' : 'Bu bölümü tamamladım';
+  });
+  const all = isComplete(l);
+  $('cheer').hidden = !all;
+  if (justFinished && all) $('cheer').scrollIntoView({ block: 'center' });
+}
+
+function renderLesson(focus) {
   const l = lesson, root = $('lesson');
   show('lesson', '📖 Okuma dersi');
-  root.replaceChildren();
-  const heading = (n, title, desc) => { const h = el('h2', '', `${n}. ${title} `); h.append(el('small', '', desc)); root.append(h); };
-  const h = el('h2', '', l.title); h.lang = 'en'; root.append(h);
-
-  heading(1, 'Vocabulary', 'Önce kelimeler');
-  l.vocabulary.forEach((v, i) => {
-    const c = el('div', 'card'), top = el('div');
-    top.append(el('strong', '', v.word), ` ${v.ipa} `, el('span', 'muted', v.pos), listenButton(v.word, '🔊', 'say'));
-    const ex = el('p', '', `“${v.example}”`); ex.lang = 'en';
-    c.append(top, el('div', '', v.definition), el('div', 'muted', v.tr), ex, readTools(`v${i}`, v.example));
-    root.append(c);
+  const strip = el('nav'); strip.id = 'steps'; strip.setAttribute('aria-label', 'Bölümler');
+  root.replaceChildren(strip);
+  const boxes = {};
+  Object.entries(STEPS).forEach(([id, st]) => {
+    const box = el('section', 'step'), head = el('header'), h = el('h2', '', st.title);
+    box.dataset.step = id;
+    h.append(el('small', '', st.desc));
+    head.append(el('span', 'badge'), h);
+    const body = el('div'), foot = el('footer'), fin = el('button', 'pill finish');
+    fin.onclick = () => setDone(l, id, !l.done[id]);
+    foot.append(fin);
+    box.append(head, body, foot);
+    root.append(box);
+    boxes[id] = body;
+    const chip = el('button');
+    chip.dataset.chip = id;
+    chip.onclick = () => box.scrollIntoView();
+    strip.append(chip);
   });
 
-  heading(2, 'Article', 'Dinle, sonra sesli oku');
+  // Makale: tek parça metin, yanında görsel.
+  const title = el('h3', 'headline', l.title); title.lang = 'en';
+  boxes.article.append(picture(l, 'figure'), title);
   const vocab = l.vocabulary.map((v) => v.word);
-  l.article.forEach((text, i) => {
-    const c = el('div', 'card'), p = el('p', 'para');
-    p.lang = 'en';
-    const paint = (r) => {
+  const paras = l.article.map((text, i) => {
+    const p = el('p', 'para'); p.lang = 'en';
+    return { text, p, paint() {
+      const r = [l.reads.all, l.reads[`p${i}`]].filter(Boolean).sort((a, b) => b.at - a.at)[0]; // son okuma geçerli
       const known = markWords(text, vocab);
       p.replaceChildren(...markWords(text, r?.words.map((w) => w.word) ?? []).map((x, j) =>
         x.bad ? el('mark', '', x.t) : known[j].bad ? el('b', '', x.t) : document.createTextNode(x.t)));
-    };
-    paint();
-    c.append(p, readTools(`p${i}`, text, paint));
-    root.append(c);
+    } };
   });
+  const onRead = () => {
+    paras.forEach((x) => x.paint());
+    if (!l.done.article && (l.reads.all || paras.every((_, i) => l.reads[`p${i}`]))) setDone(l, 'article', true);
+  };
+  const small = [];
+  paras.forEach((x, i) => {
+    x.paint();
+    const t = el('div', 'ptools'); t.hidden = true;
+    t.append(readTools(`p${i}`, x.text, { label: 'Bu paragrafı oku', onResult: onRead }));
+    small.push(t);
+    boxes.article.append(x.p, t);
+  });
+  const reader = el('div', 'reader'), split = el('label', 'check'), box = el('input');
+  box.type = 'checkbox';
+  box.onchange = () => { if (rec) stopRecording(true); hush(); small.forEach((t) => { t.hidden = !box.checked; }); };
+  split.append(box, 'Paragraf paragraf çalış');
+  reader.append(readTools('all', l.article.join(' '), { label: 'Metni oku', listen: 'Metni dinle', max: 10, onResult: onRead }), split);
+  boxes.article.append(reader);
 
-  Object.entries(SECTIONS).forEach(([id, sec], i) => {
-    heading(i + 3, sec.title, sec.desc);
-    const c = el('div', 'card'), ol = el('ol');
+  const grid = el('div', 'vocab');
+  l.vocabulary.forEach((v, i) => {
+    const c = el('div', 'card'), top = el('div');
+    top.append(el('strong', '', v.word), ` ${v.ipa} `, el('span', 'muted', v.pos), listenButton(v.word, '🔊', 'say'));
+    const ex = el('p', '', v.example); ex.lang = 'en';
+    c.append(top, el('div', '', v.definition), el('div', 'muted', v.tr), ex, readTools(`v${i}`, v.example, {
+      onResult: () => { if (!l.done.vocabulary && l.vocabulary.every((_, j) => l.reads[`v${j}`])) setDone(l, 'vocabulary', true); },
+    }));
+    grid.append(c);
+  });
+  boxes.vocabulary.append(grid);
+
+  for (const [id, sec] of Object.entries(SECTIONS)) {
+    const ol = el('ol');
     ol.lang = 'en';
     l[id].forEach((q) => ol.append(el('li', '', q)));
-    const b = el('button', 'primary', l.done?.[id] ? '✅ Tekrar konuş' : '🎙️ Konuşarak cevapla');
+    const b = el('button', 'primary', '🎙️ Konuşarak cevapla');
     b.onclick = () => {
       stopAll();
-      const { title, article } = l;
-      start('reading', `${sec.title}: ${title}`, { section: id, lesson: { title, article, [id]: l[id] } });
+      const { title: name, article } = l;
+      start('reading', `${sec.title}: ${name}`, { section: id, lessonId: l.id, lesson: { title: name, article, [id]: l[id] } });
     };
-    c.append(ol, b);
-    root.append(c);
-  });
-  root.append(el('p', 'muted', 'Telaffuz değerlendirmesi yapay zekâ tahminidir; bazen yanılabilir.'));
+    boxes[id].append(ol, b);
+  }
+
+  const cheer = el('div', 'card'); cheer.id = 'cheer';
+  const next = el('button', 'primary', 'Yeni bir ders seç');
+  next.onclick = goBack;
+  cheer.append(el('h2', '', '🎉 Dersi tamamladın!'), el('p', 'muted', 'Bu metin artık “Tamamladıklarım” bölümünde.'), next);
+  root.append(cheer, el('p', 'muted', 'Telaffuz değerlendirmesi yapay zekâ tahminidir; bazen yanılabilir.'));
+  paintSteps();
   root.scrollTop = 0;
+  if (focus) (isComplete(l) ? cheer : root.querySelector(`[data-step=${focus}]`)).scrollIntoView();
 }
 
 /* ---------- Ana sayfa ve ayarlar ---------- */
@@ -661,9 +832,9 @@ function renderHome() {
   const cur = store.get('current', null);
   $('resume').hidden = !cur;
   if (cur) $('resume').textContent = `▶ Kaldığın yerden devam et: ${cur.topic}`;
-  const last = store.get('lesson', null);
+  const last = myLessons().find((l) => !isComplete(l));
   $('resumeLesson').hidden = !last;
-  if (last) $('resumeLesson').textContent = `📖 Son okuma dersi: ${last.title}`;
+  if (last) $('resumeLesson').textContent = `📖 Yarım kalan dersin (${doneCount(last)}/5): ${last.title}`;
   const words = store.get('words', []);
   $('wordbook').hidden = !words.length;
   $('wordbookList').replaceChildren(...words.slice(0, 20).map((w) => listenButton(w, w)));
@@ -678,7 +849,7 @@ for (const [id, m] of Object.entries(MODES)) {
   const b = el('button', 'card'), t = el('span');
   t.append(el('strong', '', m.title), el('small', '', m.desc));
   b.append(el('span', 'emoji', m.icon), t);
-  b.onclick = () => {
+  const choose = () => {
     if (!settings.key) return openSettings();
     const begin = (topic) => (id === 'reading' ? newLesson(topic) : start(id, topic));
     $('topicTitle').textContent = m.title;
@@ -691,6 +862,8 @@ for (const [id, m] of Object.entries(MODES)) {
     $('ownInput').value = '';
     $('topicDialog').showModal();
   };
+  b.onclick = id === 'reading' ? renderLibrary : choose;
+  if (id === 'reading') $('makeLesson').onclick = choose;
   $('modes').append(b);
 }
 
@@ -743,13 +916,12 @@ document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => b.c
 $('openSettings').onclick = $('setupBtn').onclick = openSettings;
 $('ownText').onsubmit = (e) => { e.preventDefault(); const v = $('ownInput').value.trim(); if (v) newLesson(null, v); };
 $('back').onclick = goBack;
-$('resumeLesson').onclick = () => { lesson = store.get('lesson', null); if (lesson) renderLesson(); };
+$('resumeLesson').onclick = () => { const l = myLessons().find((x) => !isComplete(x)); if (l) openLesson(l); };
 $('resume').onclick = () => {
   if (!settings.key) return openSettings();
   session = store.get('current', null);
   if (!session) return;
-  const l = store.get('lesson', null);
-  lesson = session.section && l?.title === session.lesson.title ? l : null;
+  lesson = (session.lessonId && myLessons().find((l) => l.id === session.lessonId)) || null;
   openChat();
 };
 $('mic').onclick = () => (state === 'recording' ? stopRecording() : startRecording());
