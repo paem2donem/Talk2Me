@@ -55,8 +55,22 @@ button:disabled { opacity: .45; cursor: default; }
 .side { width: 84px; border: 0; background: none; font-size: 1.3rem; }
 .side span { display: block; font-size: .78rem; color: var(--muted); }
 #mic { width: 80px; height: 80px; border-radius: 50%; border: 0; font-size: 2rem; background: var(--accent); color: #fff; box-shadow: 0 0 0 calc(var(--level, 0) * 22px) color-mix(in srgb, var(--accent) 28%, transparent); }
+textarea { font: inherit; color: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); resize: vertical; }
+#ownText { flex-direction: column; margin-top: 14px; }
 form { display: flex; gap: 8px; margin-top: 6px; }
 input:not([type=checkbox]):not([type=range]), select { min-height: 44px; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+#lesson h2 small { font-weight: 400; color: var(--muted); }
+#lesson ol { margin: 0 0 12px; padding-left: 22px; }
+#lesson li { margin: 6px 0; }
+.para { font-size: 1.1rem; line-height: 1.75; margin: 0 0 8px; }
+.para b { font-weight: 650; }
+.para mark { background: none; color: var(--bad); text-decoration: underline wavy; text-underline-offset: 4px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pill.live { background: var(--accent); border-color: var(--accent); color: #fff; }
+.result { margin-top: 8px; font-size: .94rem; }
+.say { border: 0; background: none; padding: 0 6px; }
 
 dialog { width: min(480px, calc(100vw - 24px)); max-height: 90dvh; overflow-y: auto; border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--surface); color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / .5); }
