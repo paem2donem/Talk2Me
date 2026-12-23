@@ -1,0 +1,9 @@
+# Talk2Me
+Sesli İngilizce pratik PWA'sı. Derleme ve bağımlılık yok.
+
+- Çalıştır: `baslat.bat` (http://localhost:5177). Test: `node --test`
+- `public/logic.js`: senaryolar, promptlar, model listesi, saf fonksiyonlar
+- `public/app.js`: Gemini isteği, mikrofon, seslendirme, ekranlar
+- Akış: kayıt → WAV → Gemini (yazıya döküm + yanıt + düzeltme tek istekte) → tarayıcı sesi
+- API anahtarı ve geçmiş yalnızca tarayıcının localStorage alanında. Anahtarı koda yazma.
+- Yayın: https://paem2donem.github.io/Talk2Me/ (`gh-pages` dalı = `public/` klasörü). Güncelleme: commit, `git push`, sonra `git subtree push --prefix public origin gh-pages`
