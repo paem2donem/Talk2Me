@@ -1137,4 +1137,4 @@ $('typeForm').onsubmit = (e) => {
 applyText();
 renderHome();
 syncNow();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); // desteklenmezse uygulama çevrimiçi çalışır
