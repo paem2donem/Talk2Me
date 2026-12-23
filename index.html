@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' data:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; img-src 'self' data:; media-src 'self' blob:">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14213d">
 <title>Talk2Me</title>
@@ -28,6 +28,7 @@
     <button id="setupBtn" class="primary">Anahtarı ekle</button>
   </div>
   <div id="stats"></div>
+  <p id="syncInfo" class="muted" role="status"></p>
   <button id="resume" class="card resume" hidden></button>
   <button id="resumeLesson" class="card resume" hidden></button>
   <h2>Bugün ne konuşalım?</h2>
@@ -66,7 +67,15 @@
 </main>
 
 <main id="library" hidden>
-  <button id="makeLesson" class="primary">✨ Yeni ders üret</button>
+  <div class="filters">
+    <label>Kategori <select id="fCat"></select></label>
+    <label>Zorluk <select id="fLevel"></select></label>
+  </div>
+  <div class="tools">
+    <button id="makeLesson" class="primary">✨ Yeni ders üret</button>
+    <button id="ownLesson" class="pill">Kendi konum veya metnim</button>
+  </div>
+  <p id="makeInfo" class="muted"></p>
   <div id="shelves"></div>
 </main>
 
@@ -93,6 +102,13 @@
   <label class="check"><input id="handsfree" type="checkbox"> Eller serbest: bot susunca mikrofon açılsın, ben susunca göndersin</label>
   <label>Yanıt <select id="speed"><option value="fast">Hızlı</option><option value="smart">Daha akıllı, daha yavaş</option></select></label>
   <label>Düzeltme açıklamaları <select id="explain"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
+  <details id="syncBox"><summary>☁️ Telefon–bilgisayar eşitleme</summary>
+    <p class="muted">Derslerin, tiklerin, defterlerin ve konuşma sürelerin kendi GitHub hesabındaki <b>gizli</b> bir depoda tutulur. Gemini anahtarın, ayarların ve yapıştırdığın metinler gönderilmez.</p>
+    <label>Gizli depo <input id="syncRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kullanici/talk2me-data"></label>
+    <label>Eşitleme anahtarı <input id="syncToken" type="password" autocomplete="off" spellcheck="false"></label>
+    <p class="muted"><a href="https://github.com/settings/personal-access-tokens/new?name=Talk2Me&amp;contents=write" target="_blank" rel="noopener noreferrer">GitHub’da anahtar oluştur ↗</a><br>
+    “Only select repositories” ile yalnızca bu depoyu seç, “Contents” iznini “Read and write” yap. Her cihaz için ayrı anahtar oluşturabilirsin.</p>
+  </details>
   <button id="saveSettings" class="primary">Kaydet</button>
   <button class="link" data-close>Vazgeç</button>
 </dialog>
