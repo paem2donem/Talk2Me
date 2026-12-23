@@ -1,9 +1,10 @@
 import {
   FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, STEPS, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
   LESSON_SCHEMA, READ_SCHEMA, lessonPrompt, readPrompt, markWords, splitParagraphs,
-  PICTURE_SCHEMA, PICTURE_PROMPT, doneCount, isComplete, upsertLesson,
+  PICTURE_SCHEMA, PICTURE_PROMPT, doneCount, isComplete, upsertLesson, CATEGORIES, LEVELS,
   partialString, readyLength, sseParser, splitSentences, encodeWav, dayKey, streak,
 } from './logic.js';
+import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncOnce, SyncError } from './sync.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -14,11 +15,25 @@ const el = (tag, cls, text) => {
 };
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('t2m.' + k)) ?? d; } catch { return d; } },
-  set(k, v) { localStorage.setItem('t2m.' + k, JSON.stringify(v)); },
+  set(k, v) { localStorage.setItem('t2m.' + k, JSON.stringify(v)); if (k in EMPTY && k !== 'v') queueSync(); },
   del(k) { localStorage.removeItem('t2m.' + k); },
 };
 
-const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', speed: 'fast', showText: true, ...store.get('settings', {}) };
+const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', speed: 'fast', showText: true, cat: '', level: 7, syncRepo: '', syncToken: '', ...store.get('settings', {}) };
+let syncTimer = 0, syncing = false, again = false, applying = false; // eşitleme durumu
+
+// Eski kayıt biçimlerini eşitlenebilir hâle getirir.
+let device = store.get('device', '');
+if (!device) store.set('device', device = crypto.randomUUID().slice(0, 8));
+{
+  const days = store.get('days', {});
+  if (Object.values(days).some((v) => typeof v === 'number')) store.set('days', { [device]: days });
+  for (const [k, key] of Object.entries(LIST_KEYS)) {
+    const list = store.get(k, []);
+    if (list.some((x) => typeof x === 'string')) store.set(k, list.map((x) => (typeof x === 'string' ? { [key]: x, at: 0 } : x)));
+  }
+}
+
 let session = null;      // { mode, topic, messages: [{role, text, card, corrections, better}], seconds }
 let lesson = null;       // açık okuma dersi
 let state = 'idle';      // idle | recording | thinking | speaking
@@ -233,9 +248,9 @@ async function toWav(blob) {
 /* ---------- Sohbet ---------- */
 
 function addSeconds(seconds) {
-  const d = store.get('days', {});
+  const all = store.get('days', {}), d = (all[device] ??= {});
   d[dayKey()] = (d[dayKey()] ?? 0) + seconds;
-  store.set('days', d);
+  store.set('days', all);
 }
 
 const OPENING = { role: 'user', parts: [{ text: '(The session starts now. Open the conversation in "reply". Leave transcript and corrections empty.)' }] };
@@ -455,7 +470,7 @@ async function finish() {
     if (session !== s) return;
     const old = store.get('mistakes', []);
     const seen = new Set(r.mistakes.map((m) => m.right.toLowerCase()));
-    store.set('mistakes', [...r.mistakes, ...old.filter((m) => !seen.has(m.right.toLowerCase()))].slice(0, 50));
+    store.set('mistakes', [...r.mistakes.map((m) => ({ ...m, at: Date.now() })), ...old.filter((m) => !seen.has(m.right.toLowerCase()))].slice(0, 50));
     store.del('current');
     session = null;
     renderReport(r, s);
@@ -517,20 +532,39 @@ async function readyLessons() {
 }
 
 function openLesson(l) {
+  l.level ??= ready?.find((r) => r.id === l.id)?.level;
   lesson = l;
   saveLesson(l);
   renderLesson();
 }
 
+for (const c of ['', ...CATEGORIES]) $('fCat').add(new Option(c || 'Hepsi', c));
+$('fLevel').add(new Option('Hepsi', ''));
+for (const [n, { cefr }] of Object.entries(LEVELS)) $('fLevel').add(new Option(`${n} · ${cefr}${n === '4' ? ' (en kolay)' : n === '10' ? ' (en zor)' : ''}`, n));
+$('fCat').value = settings.cat;
+$('fLevel').value = settings.level;
+$('fCat').onchange = $('fLevel').onchange = () => {
+  settings.cat = $('fCat').value;
+  settings.level = $('fLevel').value && Number($('fLevel').value);
+  store.set('settings', settings);
+  renderLibrary();
+};
+const makeLevel = () => settings.level || 7;
+$('makeLesson').onclick = () => { if (settings.key) newLesson(settings.cat || 'Sürpriz konu'); else openSettings(); };
+
 async function renderLibrary() {
   show('library', '📖 Okuma dersleri');
-  const mine = myLessons(), have = new Set(mine.map((l) => l.id));
+  $('makeInfo').textContent = `Yeni ders: ${settings.cat || 'sürpriz konu'}, zorluk ${makeLevel()} (${LEVELS[makeLevel()].cefr}).`;
   let fresh = [], problem = '';
-  try { fresh = (await readyLessons()).filter((l) => !have.has(l.id)); } catch { problem = 'Hazır dersler yüklenemedi. İnternetini kontrol et.'; }
+  try { fresh = await readyLessons(); } catch { problem = 'Hazır dersler yüklenemedi. İnternetini kontrol et.'; }
   if ($('library').hidden) return;
+  const fits = (l) => (!settings.cat || l.topic === settings.cat) && (!settings.level || l.level === settings.level);
+  const saved = myLessons(), have = new Set(saved.map((l) => l.id));
+  const mine = saved.map((l) => ({ ...l, level: l.level ?? fresh.find((r) => r.id === l.id)?.level })).filter(fits);
+  fresh = fresh.filter((l) => !have.has(l.id) && fits(l));
   const book = (l) => {
     const w = el('div', 'book'), b = el('button'), info = el('span', 'info'), n = doneCount(l);
-    info.append(el('strong', '', l.title), el('small', 'muted', `${l.topic}${isComplete(l) ? ' · ✅ Tamamlandı' : n ? ` · ${n}/5 bölüm` : ''}`));
+    info.append(el('strong', '', l.title), el('small', 'muted', `${l.topic}${l.level ? ` · Zorluk ${l.level}` : ''}${isComplete(l) ? ' · ✅ Tamamlandı' : n ? ` · ${n}/5 bölüm` : ''}`));
     b.append(picture(l), info);
     b.onclick = () => openLesson(structuredClone(l));
     w.append(b);
@@ -539,6 +573,7 @@ async function renderLibrary() {
       d.setAttribute('aria-label', `Sil: ${l.title}`);
       d.onclick = () => {
         if (!confirm(`“${l.title}” dersi silinsin mi? Geri alınamaz.`)) return;
+        store.set('deleted', { ...store.get('deleted', {}), [l.id]: Date.now() });
         store.set('lessons', myLessons().filter((x) => x.id !== l.id));
         renderLibrary();
       };
@@ -560,11 +595,12 @@ async function renderLibrary() {
   if (problem) root.append(el('p', 'muted', problem));
   shelf('Devam edenler', mine.filter((l) => !isComplete(l)));
   shelf('Yeni dersler', fresh);
+  if (!fresh.length && !problem) root.append(el('p', 'muted', 'Bu seçimde okunmamış hazır ders yok. Yukarıdan yeni bir ders üretebilir ya da “Hepsi”ni seçebilirsin.'));
   const finished = mine.filter(isComplete);
   shelf(`✅ Tamamladıklarım (${finished.length})`, finished, true);
 }
 
-async function newLesson(topic, ownText) {
+async function newLesson(topic, ownText, level = makeLevel()) {
   $('topicDialog').close();
   const root = $('lesson');
   const ctrl = abort = new AbortController();
@@ -574,23 +610,24 @@ async function newLesson(topic, ownText) {
   try {
     // Aynı konu tekrar gelmesin: hazır ve daha önce üretilmiş bütün başlıklar.
     const known = await readyLessons().catch(() => []);
-    const recent = [...new Set([...store.get('titles', []), ...known.map((l) => l.title)])];
+    const recent = [...new Set([...store.get('titles', []).map((x) => x.t), ...known.map((l) => l.title)])];
     const ask = ownText ? `<text>\n${ownText}\n</text>`
       : `Topic: ${topic === 'Sürpriz konu' ? 'choose something surprising, preferably about technology or science' : topic}. Choose a different subject from all of these: ${recent.join('; ')}`;
     const out = await gemini({
-      system: lessonPrompt(!!ownText), schema: LESSON_SCHEMA, models: LESSON_MODELS, signal: ctrl.signal,
+      system: lessonPrompt(!!ownText, level), schema: LESSON_SCHEMA, models: LESSON_MODELS, signal: ctrl.signal,
       contents: [{ role: 'user', parts: [{ text: ask }] }],
     });
     if (ctrl.signal.aborted) return;
     if (ownText) out.article = splitParagraphs(ownText);
     if (!out.article?.length) throw new ApiError('Metin boş geldi.');
-    store.set('titles', [out.title, ...store.get('titles', [])].slice(0, 80));
-    openLesson({ ...out, id: `g-${Date.now()}`, topic: ownText ? 'Kendi metnim' : topic, own: !!ownText, reads: {}, done: {} });
+    store.set('titles', [{ t: out.title, at: Date.now() }, ...store.get('titles', []).filter((x) => x.t !== out.title)].slice(0, 80));
+    const { category, ...rest } = out;
+    openLesson({ ...rest, id: `g-${Date.now()}`, topic: CATEGORIES.includes(topic) ? topic : category, level: ownText ? undefined : level, own: !!ownText, reads: {}, done: {} });
     drawPicture(lesson);
   } catch (e) {
     if (ctrl.signal.aborted) return;
     const b = el('button', 'primary', 'Tekrar dene');
-    b.onclick = () => newLesson(topic, ownText);
+    b.onclick = () => newLesson(topic, ownText, level);
     root.replaceChildren(el('p', '', errorText(e)), b);
   }
 }
@@ -633,11 +670,11 @@ function listenButton(text, label = '🔊 Dinle', cls = 'pill') {
   return b;
 }
 
-const LEVELS = { clear: '🟢 Net ve anlaşılır', mostly_clear: '🟡 Genelde anlaşılır', needs_practice: '🟠 Biraz daha çalış' };
+const CLARITY = { clear: '🟢 Net ve anlaşılır', mostly_clear: '🟡 Genelde anlaşılır', needs_practice: '🟠 Biraz daha çalış' };
 
 function resultNode(r) {
   const d = el('div', 'result');
-  d.append(el('div', '', LEVELS[r.level] ?? ''), el('p', 'muted', r.comment));
+  d.append(el('div', '', CLARITY[r.level] ?? ''), el('p', 'muted', r.comment));
   for (const w of r.words) {
     const row = el('div', 'pair');
     row.append(el('span', 'right', w.word), ` ${w.ipa} `, listenButton(w.word, '🔊', 'say'));
@@ -685,7 +722,7 @@ function readTools(key, text, { label = 'Oku', listen = 'Dinle', max, onResult }
         saveLesson(l);
         addSeconds(seconds);
         const names = new Set(r.words.map((w) => w.word.toLowerCase()));
-        store.set('words', [...r.words.map((w) => w.word.toLowerCase()), ...store.get('words', []).filter((w) => !names.has(w))].slice(0, 40));
+        store.set('words', [...[...names].map((w) => ({ w, at: Date.now() })), ...store.get('words', []).filter((x) => !names.has(x.w))].slice(0, 40));
         target.state('idle');
         showResult();
         onResult?.();
@@ -709,6 +746,7 @@ function readTools(key, text, { label = 'Oku', listen = 'Dinle', max, onResult }
 function setDone(l, id, value) {
   const before = isComplete(l);
   l.done[id] = value;
+  (l.doneAt ??= {})[id] = Date.now();
   saveLesson(l);
   if (lesson === l) paintSteps(!before && isComplete(l));
 }
@@ -755,7 +793,9 @@ function renderLesson(focus) {
 
   // Makale: tek parça metin, yanında görsel.
   const title = el('h3', 'headline', l.title); title.lang = 'en';
-  boxes.article.append(picture(l, 'figure'), title);
+  boxes.article.append(picture(l, 'figure'));
+  if (l.level) boxes.article.append(el('span', 'level', `Zorluk ${l.level} · ${LEVELS[l.level].cefr} · ${l.topic}`));
+  boxes.article.append(title);
   const vocab = l.vocabulary.map((v) => v.word);
   const paras = l.article.map((text, i) => {
     const p = el('p', 'para'); p.lang = 'en';
@@ -820,12 +860,76 @@ function renderLesson(focus) {
   if (focus) (isComplete(l) ? cheer : root.querySelector(`[data-step=${focus}]`)).scrollIntoView();
 }
 
+/* ---------- Eşitleme ---------- */
+
+function syncOn() { return !!(settings.syncRepo && settings.syncToken); } // açılıştaki veri dönüşümü de çağırır
+function queueSync(ms = 15000) {
+  if (applying || !syncOn()) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncNow, ms);
+}
+
+// Yapıştırılan metinler gönderilmez; hazır derslerin yalnızca ilerlemesi gönderilir.
+function packState() {
+  const lessons = {};
+  for (const l of myLessons()) {
+    if (l.own) continue;
+    const { id, at, reads, done, doneAt } = l;
+    lessons[id] = id.startsWith('r-') ? { id, at, reads, done, doneAt: doneAt ?? {} } : l;
+  }
+  const out = { v: 1, days: store.get('days', {}), deleted: store.get('deleted', {}), lessons };
+  for (const k of Object.keys(LIST_KEYS)) out[k] = store.get(k, []);
+  return JSON.parse(JSON.stringify(out));
+}
+
+function applyState(state) {
+  if (canonical(mergeState(packState(), EMPTY)) === canonical(state)) return;
+  const list = myLessons().filter((l) => l.own);
+  for (const l of Object.values(state.lessons)) {
+    if (!l.id.startsWith('r-')) { list.push(l); continue; }
+    const base = ready.find((r) => r.id === l.id); // daha yeni sürümün dersi olabilir: burada atla, bulutta kalır
+    if (base) list.push({ ...structuredClone(base), ...l });
+  }
+  applying = true;
+  try {
+    for (const k of ['days', 'deleted', ...Object.keys(LIST_KEYS)]) store.set(k, state[k]);
+    store.set('lessons', list.sort((a, b) => b.at - a.at));
+  } finally { applying = false; }
+  const open = lesson && list.find((l) => l.id === lesson.id);
+  if (open) { Object.assign(lesson, open); if (!$('lesson').hidden) paintSteps(); }
+  if (!$('home').hidden) renderHome();
+  if (!$('library').hidden) renderLibrary();
+}
+
+async function syncNow() {
+  if (!syncOn()) return;
+  if (syncing) { again = true; return; }
+  clearTimeout(syncTimer);
+  syncTimer = 0;
+  syncing = true;
+  const info = (t) => { $('syncInfo').textContent = t; };
+  info('☁️ Eşitleniyor…');
+  try {
+    await readyLessons();
+    await syncOnce({ repo: settings.syncRepo, token: settings.syncToken, read: packState, write: applyState });
+    info(`☁️ Eşitlendi · ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
+  } catch (e) {
+    info(`⚠️ ${e instanceof SyncError ? e.message : 'Eşitlenemedi. İnternet gelince yeniden denenecek.'}`);
+  } finally {
+    syncing = false;
+    if (again) { again = false; queueSync(1000); }
+  }
+}
+// Uygulamaya dönünce öbür cihazın değişikliklerini al, çıkarken bekleyenleri gönder.
+document.addEventListener('visibilitychange', () => { if (!document.hidden || syncTimer) syncNow(); });
+window.addEventListener('online', () => syncNow());
+
 /* ---------- Ana sayfa ve ayarlar ---------- */
 
 function renderHome() {
   show('home');
   $('setup').hidden = !!settings.key;
-  const days = store.get('days', {});
+  const days = sumDays(store.get('days', {}));
   const total = Object.values(days).reduce((a, b) => a + b, 0);
   const stat = (n, t) => { const d = el('div'); d.append(el('b', '', n), ` ${t}`); return d; };
   $('stats').replaceChildren(stat(`🔥 ${streak(Object.keys(days))}`, 'gün seri'), stat(Math.round((days[dayKey()] ?? 0) / 60), 'dk bugün'), stat(Math.round(total / 60), 'dk toplam'));
@@ -837,7 +941,7 @@ function renderHome() {
   if (last) $('resumeLesson').textContent = `📖 Yarım kalan dersin (${doneCount(last)}/5): ${last.title}`;
   const words = store.get('words', []);
   $('wordbook').hidden = !words.length;
-  $('wordbookList').replaceChildren(...words.slice(0, 20).map((w) => listenButton(w, w)));
+  $('wordbookList').replaceChildren(...words.slice(0, 20).map(({ w }) => listenButton(w, w)));
   const list = store.get('mistakes', []);
   $('notebook').hidden = !list.length;
   const card = el('div', 'card');
@@ -852,7 +956,7 @@ for (const [id, m] of Object.entries(MODES)) {
   const choose = () => {
     if (!settings.key) return openSettings();
     const begin = (topic) => (id === 'reading' ? newLesson(topic) : start(id, topic));
-    $('topicTitle').textContent = m.title;
+    $('topicTitle').textContent = id === 'reading' ? 'Kendi konun veya metnin' : m.title;
     $('topics').replaceChildren(...m.topics.map((topic) => {
       const p = el('button', 'pill', topic); p.onclick = () => begin(topic); return p;
     }));
@@ -863,7 +967,7 @@ for (const [id, m] of Object.entries(MODES)) {
     $('topicDialog').showModal();
   };
   b.onclick = id === 'reading' ? renderLibrary : choose;
-  if (id === 'reading') $('makeLesson').onclick = choose;
+  if (id === 'reading') $('ownLesson').onclick = choose;
   $('modes').append(b);
 }
 
@@ -883,6 +987,9 @@ function openSettings() {
   $('handsfree').checked = settings.handsfree;
   $('explain').value = settings.explain;
   $('speed').value = settings.speed;
+  const owner = location.hostname.match(/^([\w-]+)\.github\.io$/)?.[1];
+  $('syncRepo').value = settings.syncRepo || (owner ? `${owner}/talk2me-data` : '');
+  $('syncToken').value = settings.syncToken;
   fillVoices(); showRate();
   $('settings').showModal();
 }
@@ -890,10 +997,13 @@ $('saveSettings').onclick = () => {
   Object.assign(settings, {
     key: $('key').value.trim(), voice: $('voice').value, rate: Number($('rate').value),
     handsfree: $('handsfree').checked, explain: $('explain').value, speed: $('speed').value,
+    syncRepo: $('syncRepo').value.trim(), syncToken: $('syncToken').value.trim(),
   });
   store.set('settings', settings);
   $('settings').close();
   $('setup').hidden = !!settings.key;
+  if (!syncOn()) $('syncInfo').textContent = '';
+  syncNow();
 };
 $('settings').onclose = hush;
 $('rate').oninput = showRate;
@@ -940,4 +1050,5 @@ $('typeForm').onsubmit = (e) => {
 
 applyText();
 renderHome();
+syncNow();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

@@ -66,6 +66,11 @@ input:not([type=checkbox]):not([type=range]), select { min-height: 44px; width: 
 .result { margin-top: 8px; font-size: .94rem; }
 .say { border: 0; background: none; padding: 0 6px; }
 
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+#syncBox { margin-top: 16px; }
+#syncBox summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+#syncInfo { margin: 6px 0 0; }
+.level { display: inline-block; font-size: .85rem; font-weight: 600; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 10px; }
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .book { position: relative; }
 .book > button:first-child { display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; text-align: left; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }

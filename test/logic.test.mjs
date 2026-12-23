@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, splitParagraphs, STEPS, isComplete, upsertLesson } from '../public/logic.js';
+import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, splitParagraphs, STEPS, isComplete, upsertLesson, CATEGORIES, LEVELS, lessonPrompt } from '../public/logic.js';
 test('partialString', () => {
   assert.deepEqual(partialString('{"reply":"He said \\"hi\\"', 'reply'), { text: 'He said "hi"', done: false });
   assert.deepEqual(partialString('{"reply":"a\\', 'reply'), { text: 'a', done: false });
@@ -62,8 +62,13 @@ test('hazır dersler eksiksiz', () => {
     assert.ok(existsSync(new URL(`img/${l.id}.svg`, pub)) && sw.includes(`'${l.id}'`), l.id);
     assert.ok(l.id.startsWith('r-') && l.title && l.topic && l.article.length >= 4, l.id);
     assert.ok(l.vocabulary.length === 6 && l.vocabulary.every((v) => v.length === 6 && v.every(Boolean)), l.id);
+    assert.ok(CATEGORIES.includes(l.topic) && LEVELS[l.level], l.id);
     assert.ok(l.questions.length === 3 && l.discussion.length === 4 && l.further.length === 4, l.id);
   }
+});
+test('her seviyenin promptu farklı', () => {
+  assert.deepEqual(Object.keys(LEVELS).map(Number), [4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(new Set(Object.keys(LEVELS).map((n) => lessonPrompt(false, n))).size, 7);
 });
 test('upsertLesson ve tamamlanma', () => {
   const own = (id) => ({ id, own: true });
