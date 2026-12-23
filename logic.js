@@ -1,6 +1,11 @@
 // Tarayıcıya bağlı olmayan saf mantık: senaryolar, promptlar, ayrıştırma.
 
-export const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+// Sıra önemlidir: ilk model dolu veya yoğunsa sıradakine geçilir. 3.8 "minimal" düşünmeyi desteklemez.
+const LITE = { id: 'gemini-3.5-flash-lite', thinking: 'minimal' };
+const MID = { id: 'gemini-3.6-flash', thinking: 'minimal' };
+const SMART = { id: 'gemini-3.8-flash', thinking: 'low' };
+export const FAST_MODELS = [LITE, MID, SMART];
+export const SMART_MODELS = [SMART, MID, LITE];
 
 export const MODES = {
   tech: {
@@ -70,7 +75,7 @@ const obj = (properties) => ({
 });
 
 export const TURN_SCHEMA = obj({
-  transcript: str, reply: str, card: str,
+  reply: str, transcript: str, card: str, // reply önce: beklemeden seslendirilir
   corrections: arr(obj({
     type: { type: 'STRING', enum: ['grammar', 'vocabulary', 'pronunciation', 'style'] },
     wrong: str, right: str, why: str,
@@ -96,11 +101,20 @@ Do not invent mistakes. If there is little material, say so.`;
 
 export const HINT_PROMPT = `The user is stuck and does not know what to say next. Give exactly 3 different short things THEY could say in reply to the last message, as natural spoken B2 American English sentence starters or answers. "tr" is the Turkish meaning.`;
 
-// Akış hâlindeki yarım JSON içinden tamamlanmış bir metin alanını çeker.
-export function extractString(buffer, key) {
-  const m = buffer.match(new RegExp(`"${key}"\\s*:\\s*("(?:[^"\\\\]|\\\\.)*")`));
-  if (!m) return null;
-  try { return JSON.parse(m[1]); } catch { return null; }
+// Akış hâlindeki yarım JSON içinden bir metin alanının şu ana kadar gelen kısmını çeker.
+export function partialString(buffer, key) {
+  const m = buffer.match(new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)("?)`));
+  if (!m) return { text: '', done: false };
+  const raw = m[2] ? m[1] : m[1].replace(/\\u[0-9a-f]{0,3}$/i, '');
+  try { return { text: JSON.parse(`"${raw}"`), done: !!m[2] }; } catch { return { text: '', done: false }; }
+}
+
+// Metnin, seslendirmeye hazır (cümlesi bitmiş) kısmının uzunluğu.
+export function readyLength({ text, done }) {
+  if (done) return text.length;
+  let end = 0;
+  for (const m of text.matchAll(/[.!?]["')\]]*\s/g)) end = m.index + m[0].length;
+  return end;
 }
 
 // SSE parçalarını toplar; her tam olayın metnini döndürür.

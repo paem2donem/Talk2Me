@@ -1,6 +1,6 @@
 import {
-  MODELS, MODES, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
-  extractString, sseParser, splitSentences, encodeWav, dayKey, streak,
+  FAST_MODELS, SMART_MODELS, MODES, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
+  partialString, readyLength, sseParser, splitSentences, encodeWav, dayKey, streak,
 } from './logic.js';
 
 const $ = (id) => document.getElementById(id);
@@ -16,19 +16,23 @@ const store = {
   del(k) { localStorage.removeItem('t2m.' + k); },
 };
 
-const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', showText: true, ...store.get('settings', {}) };
+const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', speed: 'fast', showText: true, ...store.get('settings', {}) };
 let session = null;      // { mode, topic, messages: [{role, text, card, corrections, better}], seconds }
 let state = 'idle';      // idle | recording | thinking | speaking
 let abort = null;        // süren istek
+let turn = null;         // süren konuşma turu (düzeltmeler ses başladıktan sonra gelir)
 let retry = null;        // başarısız isteği yeniden deneme
 
 /* ---------- Gemini ---------- */
 
 class ApiError extends Error {}
 
-async function gemini({ system, contents, schema, signal, onText }) {
+const busyUntil = {}; // kotası dolan modeli bir dakika atla, her turda yeniden bekletmesin
+
+async function gemini({ system, contents, schema, signal, onText, models = SMART_MODELS }) {
   let last;
-  for (const model of MODELS) {
+  const free = models.filter((m) => !(busyUntil[m.id] > Date.now()));
+  for (const { id: model, thinking: level } of free.length ? free : models) {
     for (const thinking of [true, false]) {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
         method: 'POST', signal,
@@ -38,7 +42,7 @@ async function gemini({ system, contents, schema, signal, onText }) {
           contents,
           generationConfig: {
             responseMimeType: 'application/json', responseSchema: schema,
-            ...(thinking && { thinkingConfig: { thinkingLevel: 'low' } }),
+            ...(thinking && { thinkingConfig: { thinkingLevel: level } }),
           },
         }),
       });
@@ -60,6 +64,7 @@ async function gemini({ system, contents, schema, signal, onText }) {
     }
     // Kota, yoğunluk veya kaldırılmış modelde sıradaki ücretsiz modele geç.
     if (![404, 429, 500, 503].includes(last.status)) break;
+    busyUntil[model] = Date.now() + 60000;
   }
   if (last.status === 429) throw new ApiError('Ücretsiz kullanım sınırı doldu. Biraz bekle; günlük sınırsa yarın yenilenir.');
   if (/api key/i.test(last.msg) || [401, 403].includes(last.status)) throw new ApiError('API anahtarı kabul edilmedi. Ayarlar’dan kontrol et.');
@@ -80,38 +85,43 @@ function voices() {
   return (synth?.getVoices() ?? []).filter((v) => /^en[-_]US/i.test(v.lang)).sort((a, b) => score(b) - score(a));
 }
 
-function speak(text, opts = {}) {
+// Parça parça gelen metni sırayla okur. done: sonuna kadar okunduysa true, kesildiyse false.
+function speaker(opts = {}) {
   const id = ++speakId;
   synth?.cancel();
-  const parts = splitSentences(text);
-  if (!synth || !parts.length) return Promise.resolve(true);
   const list = voices();
   const voice = list.find((v) => v.voiceURI === (opts.voice ?? settings.voice)) ?? list[0];
-  return (async () => {
-    for (const part of parts) {
-      if (id !== speakId) return false;
-      await new Promise((done) => {
-        const u = new SpeechSynthesisUtterance(part);
-        u.lang = 'en-US'; u.rate = opts.rate ?? settings.rate;
-        if (voice) u.voice = voice;
-        const timer = setTimeout(done, 5000 + part.length * 150); // onend hiç gelmezse kilitlenme
-        u.onend = u.onerror = () => { clearTimeout(timer); done(); };
-        speak.current = u; // Chrome'un nesneyi erken silmesini önler
-        synth.speak(u);
-      });
-    }
-    return id === speakId;
-  })();
+  let queue = Promise.resolve(), finish;
+  const done = new Promise((r) => { finish = r; });
+  const say = (part) => id !== speakId ? null : new Promise((next) => {
+    const u = new SpeechSynthesisUtterance(part);
+    u.lang = 'en-US'; u.rate = opts.rate ?? settings.rate;
+    if (voice) u.voice = voice;
+    const timer = setTimeout(next, 5000 + part.length * 150); // onend hiç gelmezse kilitlenme
+    u.onend = u.onerror = () => { clearTimeout(timer); next(); };
+    speaker.current = u; // Chrome'un nesneyi erken silmesini önler
+    synth.speak(u);
+  });
+  return {
+    done,
+    push(text) { if (synth) for (const part of splitSentences(text)) queue = queue.then(() => say(part)); },
+    end() { queue.then(() => finish(id === speakId)); },
+  };
+}
+function speak(text, opts) {
+  const sp = speaker(opts);
+  sp.push(text); sp.end();
+  return sp.done;
 }
 const hush = () => { speakId++; synth?.cancel(); };
 
-async function sayReply(text) {
+async function afterSpeech(done) {
   setState('speaking');
-  const finished = await speak(text);
-  if (!finished || state !== 'speaking') return;
+  if (!await done || state !== 'speaking') return;
   setState('idle');
   if (settings.handsfree && session && !document.hidden) startRecording();
 }
+const sayReply = (text) => afterSpeech(speak(text));
 
 /* ---------- Mikrofon ---------- */
 
@@ -152,7 +162,7 @@ async function startRecording() {
     $('status').textContent = `Dinliyorum ${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')} · ${settings.handsfree ? 'susunca gönderilir' : 'bitince dokun'}`;
     if (sec >= MAX_SECONDS) stopRecording();
     else if (settings.handsfree) {
-      if (me.spoke && now - lastLoud > 2500) stopRecording();
+      if (me.spoke && now - lastLoud > 1800) stopRecording();
       else if (!me.spoke && sec > 20) stopRecording(true);
     }
   }, 80);
@@ -204,7 +214,7 @@ async function toWav(blob) {
 /* ---------- Sohbet ---------- */
 
 const OPENING = { role: 'user', parts: [{ text: '(The session starts now. Open the conversation in "reply". Leave transcript and corrections empty.)' }] };
-const history = () => [OPENING, ...session.messages.slice(-40).map((m) => ({ role: m.role, parts: [{ text: m.text }] }))];
+const history = (s) => [OPENING, ...s.messages.slice(-40).map((m) => ({ role: m.role, parts: [{ text: m.text }] }))];
 
 function setState(s, note) {
   state = s;
@@ -223,45 +233,73 @@ async function sendTurn(part, seconds = 0) {
   setState('thinking');
   retry = null;
   $('hints').replaceChildren();
+  await turn; // bot konuşurken araya girildiyse önceki turun kaydı tamamlansın
+  if (session !== s) return;
+  turn = runTurn(s, part, seconds);
+}
+
+async function runTurn(s, part, seconds) {
   const ctrl = abort = new AbortController();
-  let spoken = null;
-  let userMsg = null;
-  try {
-    const recurring = store.get('mistakes', []).slice(0, 8).map((m) => `"${m.wrong}" → "${m.right}"`);
-    const out = await gemini({
-      system: systemPrompt({ ...s, explain: settings.explain, recurring }),
-      contents: part ? [...history(), { role: 'user', parts: [part] }] : history(),
-      schema: TURN_SCHEMA, signal: ctrl.signal,
-      onText(buf) { // yanıt metni tamamlanınca düzeltmeleri beklemeden konuş
-        if (spoken !== null || session !== s) return;
-        const reply = extractString(buf, 'reply');
-        if (!reply) return;
-        const heard = part && (part.text ?? extractString(buf, 'transcript'));
-        if (heard) { userMsg = { role: 'user', text: heard }; addMessage(userMsg); }
-        spoken = { role: 'model', text: reply };
-        addMessage(spoken);
-        sayReply(reply);
-      },
-    });
-    if (session !== s) return;
-    if (!spoken) throw new ApiError('Boş yanıt geldi.');
-    spoken.card = out.card || '';
-    if (userMsg) {
-      userMsg.corrections = (out.corrections ?? []).filter((c) => c.wrong && c.right && c.wrong !== c.right);
-      userMsg.better = out.better || '';
-      s.messages.push(userMsg);
+  const user = part && { role: 'user', text: part.text ?? '…' };
+  const bot = { role: 'model', text: '' };
+  let userNode, botNode, sp = null, said = 0, reply = { text: '', done: false }, heard = part?.text ?? '';
+  if (user) userNode = addMessage(user);
+  const commit = () => {
+    if (user && heard) {
+      user.text = heard;
+      s.messages.push(user);
       s.seconds += seconds;
       const d = store.get('days', {});
       d[dayKey()] = (d[dayKey()] ?? 0) + seconds;
       store.set('days', d);
-      s.messages.push(spoken);
-    } else if (!part) s.messages.push(spoken);
-    store.set('current', s);
-    renderLog();
+    }
+    if (heard || !part) { s.messages.push(bot); store.set('current', s); }
+    if (user && !heard) userNode.remove(); else if (user) userNode = redraw(userNode, user);
+    botNode = redraw(botNode, bot);
+  };
+  try {
+    const recurring = store.get('mistakes', []).slice(0, 8).map((m) => `"${m.wrong}" → "${m.right}"`);
+    const out = await gemini({
+      system: systemPrompt({ ...s, explain: settings.explain, recurring }),
+      contents: part ? [...history(s), { role: 'user', parts: [part] }] : history(s),
+      schema: TURN_SCHEMA, signal: ctrl.signal,
+      models: settings.speed === 'fast' ? FAST_MODELS : SMART_MODELS,
+      onText(buf) { // ilk cümle hazır olunca konuş, dökümü ve düzeltmeleri bekleme
+        if (session !== s) return;
+        if (!reply.done) {
+          reply = partialString(buf, 'reply');
+          if (reply.text) {
+            bot.text = reply.text;
+            botNode = botNode ? redraw(botNode, bot) : addMessage(bot);
+          }
+          const ready = readyLength(reply);
+          if (ready > said) {
+            if (!sp) { sp = speaker(); afterSpeech(sp.done); }
+            sp.push(reply.text.slice(said, ready));
+            said = ready;
+          }
+          if (reply.done) sp?.end();
+        }
+        if (user && !heard) {
+          const t = partialString(buf, 'transcript');
+          if (t.done && t.text) { user.text = heard = t.text; userNode = redraw(userNode, user); }
+        }
+      },
+    });
+    if (session !== s) return;
+    if (!reply.text) throw new ApiError('Boş yanıt geldi.');
+    bot.card = out.card || '';
+    if (user) {
+      user.corrections = (out.corrections ?? []).filter((c) => c.wrong && c.right && c.wrong !== c.right);
+      user.better = out.better || '';
+    }
+    commit();
   } catch (e) {
     if (ctrl.signal.aborted || session !== s) return;
-    hush();
-    renderLog();
+    if (reply.done && reply.text && (heard || !part)) return commit(); // yalnızca düzeltmeler eksik kaldı
+    if (sp) hush();
+    userNode?.remove(); botNode?.remove();
+    if (state === 'recording') return; // kullanıcı çoktan yeni söze başladı
     retry = () => sendTurn(part, seconds);
     setState('idle', errorText(e));
     const b = el('button', 'pill', 'Tekrar dene');
@@ -280,7 +318,7 @@ function pair(c) {
   return d;
 }
 
-function addMessage(m) {
+function messageNode(m) {
   const w = el('div', `msg ${m.role}`);
   const b = el('div', 'bubble', m.text);
   b.lang = 'en';
@@ -296,8 +334,21 @@ function addMessage(m) {
     if (m.better) { const p = el('div', 'pair'); p.append('✨ ', el('span', 'right', m.better)); d.append(p); }
     w.append(d);
   } else if (m.corrections) w.append(el('div', 'fix muted', '✅ Hata yok'));
+  return w;
+}
+const scrollLog = () => { $('log').scrollTop = $('log').scrollHeight; };
+function addMessage(m) {
+  const w = messageNode(m);
   $('log').append(w);
-  $('log').scrollTop = $('log').scrollHeight;
+  scrollLog();
+  return w;
+}
+function redraw(old, m) {
+  const w = messageNode(m);
+  if (old.querySelector('.peek')) w.querySelector('.bubble').classList.add('peek');
+  old.replaceWith(w);
+  scrollLog();
+  return w;
 }
 function renderLog() { $('log').replaceChildren(); session?.messages.forEach(addMessage); }
 
@@ -336,10 +387,12 @@ async function hint() {
   hush();
   const s = session;
   setState('thinking', 'Fikir arıyorum…');
+  await turn;
+  if (session !== s) return;
   const ctrl = abort = new AbortController();
   try {
     const out = await gemini({
-      system: HINT_PROMPT, schema: HINT_SCHEMA, signal: ctrl.signal,
+      system: HINT_PROMPT, models: FAST_MODELS, schema: HINT_SCHEMA, signal: ctrl.signal,
       contents: [{ role: 'user', parts: [{ text: transcriptText(s) }] }],
     });
     if (session !== s) return;
@@ -360,8 +413,10 @@ const transcriptText = (s) => s.messages.map((m) => `${m.role === 'user' ? 'USER
 async function finish() {
   hush();
   const s = session;
-  if (!s.messages.some((m) => m.role === 'user')) { store.del('current'); return leave(); }
   setState('thinking', 'Özet hazırlanıyor…');
+  await turn;
+  if (session !== s) return;
+  if (!s.messages.some((m) => m.role === 'user')) { store.del('current'); return leave(); }
   const ctrl = abort = new AbortController();
   try {
     const r = await gemini({
@@ -449,13 +504,14 @@ function openSettings() {
   $('rate').value = settings.rate;
   $('handsfree').checked = settings.handsfree;
   $('explain').value = settings.explain;
+  $('speed').value = settings.speed;
   fillVoices(); showRate();
   $('settings').showModal();
 }
 $('saveSettings').onclick = () => {
   Object.assign(settings, {
     key: $('key').value.trim(), voice: $('voice').value, rate: Number($('rate').value),
-    handsfree: $('handsfree').checked, explain: $('explain').value,
+    handsfree: $('handsfree').checked, explain: $('explain').value, speed: $('speed').value,
   });
   store.set('settings', settings);
   $('settings').close();
