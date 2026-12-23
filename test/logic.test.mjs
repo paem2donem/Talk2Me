@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES } from '../public/logic.js';
+import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, splitParagraphs } from '../public/logic.js';
 test('partialString', () => {
   assert.deepEqual(partialString('{"reply":"He said \\"hi\\"', 'reply'), { text: 'He said "hi"', done: false });
   assert.deepEqual(partialString('{"reply":"a\\', 'reply'), { text: 'a', done: false });
@@ -32,4 +32,23 @@ test('streak', () => {
   assert.equal(streak(['2026-12-23', '2026-12-21'], t), 1);
   assert.equal(streak([], t), 0);
 });
-test('promptlar', () => { for (const mode in MODES) assert.match(systemPrompt({ mode, topic: 'X', explain: 'tr' }), /Turkish/); });
+test('promptlar', () => { for (const mode in MODES) if (mode !== 'reading') assert.match(systemPrompt({ mode, topic: 'X', explain: 'tr' }), /Turkish/); });
+test('okuma dersi promptları soruları içerir', () => {
+  const lesson = { title: 'T', article: ['Para.'], questions: ['Q1?'], discussion: ['Q2?'], further: ['Q3?'] };
+  for (const section in SECTIONS) {
+    const p = systemPrompt({ mode: 'reading', lesson, section, explain: 'tr' });
+    assert.ok(p.includes(lesson[section][0]) && p.includes('Para.') && !p.includes('undefined'));
+  }
+});
+test('markWords', () => {
+  const m = markWords("The world’s well-known thing, the end.", ['the', "World's", 'well-known']);
+  assert.deepEqual(m.filter((x) => x.bad).map((x) => x.t), ['The', 'world’s', 'well-known', 'the']);
+  assert.equal(m.map((x) => x.t).join(''), 'The world’s well-known thing, the end.');
+});
+test('splitParagraphs', () => {
+  assert.deepEqual(splitParagraphs('A one.\n\nB  two.\r\n'), ['A one.', 'B two.']);
+  const long = Array.from({ length: 60 }, (_, i) => `Sentence number ${i}.`).join(' ');
+  const out = splitParagraphs(long);
+  assert.ok(out.length > 1 && out.every((p) => p.length <= 701));
+  assert.equal(out.join(' '), long);
+});

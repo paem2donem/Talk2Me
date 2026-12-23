@@ -29,8 +29,14 @@
   </div>
   <div id="stats"></div>
   <button id="resume" class="card resume" hidden></button>
+  <button id="resumeLesson" class="card resume" hidden></button>
   <h2>Bugün ne konuşalım?</h2>
   <div id="modes"></div>
+  <section id="wordbook" hidden>
+    <h2>Telaffuz defterim</h2>
+    <p class="muted">Dinlemek için dokun.</p>
+    <div id="wordbookList" class="pills"></div>
+  </section>
   <section id="notebook" hidden>
     <h2>Hata defterim</h2>
     <div id="notebookList"></div>
@@ -58,10 +64,13 @@
   </footer>
 </main>
 
+<main id="lesson" hidden></main>
+
 <main id="report" hidden></main>
 
 <dialog id="topicDialog"><h2 id="topicTitle"></h2><div id="topics"></div>
   <form id="customTopic"><input id="customInput" placeholder="Ya da kendi konunu yaz…" aria-label="Kendi konun"><button class="pill">Başla</button></form>
+  <form id="ownText" hidden><textarea id="ownInput" rows="5" maxlength="6000" lang="en" placeholder="Ya da okumak istediğin İngilizce metni yapıştır…" aria-label="Kendi metnin"></textarea><button class="pill">Bu metinle başla</button></form>
   <button class="link" data-close>Vazgeç</button></dialog>
 
 <dialog id="settings">

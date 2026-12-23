@@ -1,5 +1,6 @@
 import {
-  FAST_MODELS, SMART_MODELS, MODES, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
+  FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
+  LESSON_SCHEMA, READ_SCHEMA, lessonPrompt, readPrompt, markWords, splitParagraphs,
   partialString, readyLength, sseParser, splitSentences, encodeWav, dayKey, streak,
 } from './logic.js';
 
@@ -18,6 +19,7 @@ const store = {
 
 const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', speed: 'fast', showText: true, ...store.get('settings', {}) };
 let session = null;      // { mode, topic, messages: [{role, text, card, corrections, better}], seconds }
+let lesson = null;       // açık okuma dersi
 let state = 'idle';      // idle | recording | thinking | speaking
 let abort = null;        // süren istek
 let turn = null;         // süren konuşma turu (düzeltmeler ses başladıktan sonra gelir)
@@ -113,7 +115,7 @@ function speak(text, opts) {
   sp.push(text); sp.end();
   return sp.done;
 }
-const hush = () => { speakId++; synth?.cancel(); };
+const hush = () => { speakId++; synth?.cancel(); playing?.stopped?.(); };
 
 async function afterSpeech(done) {
   setState('speaking');
@@ -128,17 +130,32 @@ const sayReply = (text) => afterSpeech(speak(text));
 const MAX_SECONDS = 300;
 let rec = null;
 
-async function startRecording() {
+// Kaydın nereye gideceği: durum gösterimi, ses seviyesi ve bitince yapılacak iş.
+const chatTarget = {
+  auto: () => settings.handsfree,
+  alive: () => !!session,
+  state: (s, note) => setState(s, note),
+  tick(time) { $('status').textContent = `Dinliyorum ${time} · ${settings.handsfree ? 'susunca gönderilir' : 'bitince dokun'}`; },
+  level: (v) => $('mic').style.setProperty('--level', v),
+  onAudio: (part, seconds) => sendTurn(part, seconds),
+};
+
+function startRecording() {
   if (rec || state === 'thinking') return;
-  hush();
   $('hints').replaceChildren();
-  const me = rec = { chunks: [], start: 0, spoke: false, discard: false };
-  setState('recording', 'Mikrofon açılıyor…');
+  record(chatTarget);
+}
+
+async function record(target) {
+  if (rec) return;
+  hush();
+  const me = rec = { target, chunks: [], start: 0, spoke: false, discard: false };
+  target.state('recording', 'Mikrofon açılıyor…');
   try {
     me.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   } catch (e) {
-    rec = null;
-    setState('idle', e.name === 'NotAllowedError' ? 'Mikrofon izni verilmedi. Tarayıcı ayarından izin ver ya da aşağıya yaz.' : 'Mikrofon bulunamadı. Aşağıya yazabilirsin.');
+    if (rec === me) rec = null;
+    if (!me.discard) target.state('idle', e.name === 'NotAllowedError' ? 'Mikrofon izni verilmedi. Tarayıcı ayarından izin ver.' : 'Mikrofon bulunamadı.');
     return;
   }
   if (me.discard) { closeMic(me); return; }
@@ -158,10 +175,10 @@ async function startRecording() {
     noise = rms < noise ? rms * 0.5 + noise * 0.5 : noise * 0.995 + rms * 0.005;
     const now = Date.now(), sec = (now - me.start) / 1000;
     if (rms > Math.max(0.012, noise * 2.5)) { lastLoud = now; me.spoke = true; }
-    $('mic').style.setProperty('--level', Math.min(1, rms * 8));
-    $('status').textContent = `Dinliyorum ${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')} · ${settings.handsfree ? 'susunca gönderilir' : 'bitince dokun'}`;
+    target.level?.(Math.min(1, rms * 8));
+    target.tick(`${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`);
     if (sec >= MAX_SECONDS) stopRecording();
-    else if (settings.handsfree) {
+    else if (target.auto?.()) {
       if (me.spoke && now - lastLoud > 1800) stopRecording();
       else if (!me.spoke && sec > 20) stopRecording(true);
     }
@@ -172,7 +189,7 @@ function closeMic(r) {
   clearInterval(r.timer);
   r.stream?.getTracks().forEach((t) => t.stop());
   r.ctx?.close();
-  $('mic').style.setProperty('--level', 0);
+  r.target.level?.(0);
 }
 
 function stopRecording(discard = false) {
@@ -183,19 +200,20 @@ function stopRecording(discard = false) {
   rec = null;
   clearInterval(r.timer);
   if (r.recorder?.state === 'recording') r.recorder.stop();
-  setState('idle');
+  r.target.state('idle');
 }
 
 async function finishRecording(r) {
   closeMic(r);
-  if (r.discard || !session) return;
-  if (r.seconds < 0.6) return setState('idle', 'Çok kısa oldu, tekrar dener misin?');
-  setState('thinking');
+  const t = r.target;
+  if (r.discard || !t.alive()) return;
+  if (r.seconds < 0.6) return t.state('idle', 'Çok kısa oldu, tekrar dener misin?');
+  t.state('thinking');
   try {
     const wav = await toWav(new Blob(r.chunks, { type: r.recorder.mimeType }));
-    sendTurn({ inlineData: { mimeType: 'audio/wav', data: wav } }, r.seconds);
+    if (t.alive()) t.onAudio({ inlineData: { mimeType: 'audio/wav', data: wav } }, r.seconds);
   } catch (e) {
-    setState('idle', `Ses kaydı işlenemedi: ${e.message}`);
+    if (t.alive()) t.state('idle', `Ses kaydı işlenemedi: ${e.message}`);
   }
 }
 
@@ -212,6 +230,12 @@ async function toWav(blob) {
 }
 
 /* ---------- Sohbet ---------- */
+
+function addSeconds(seconds) {
+  const d = store.get('days', {});
+  d[dayKey()] = (d[dayKey()] ?? 0) + seconds;
+  store.set('days', d);
+}
 
 const OPENING = { role: 'user', parts: [{ text: '(The session starts now. Open the conversation in "reply". Leave transcript and corrections empty.)' }] };
 const history = (s) => [OPENING, ...s.messages.slice(-40).map((m) => ({ role: m.role, parts: [{ text: m.text }] }))];
@@ -249,9 +273,7 @@ async function runTurn(s, part, seconds) {
       user.text = heard;
       s.messages.push(user);
       s.seconds += seconds;
-      const d = store.get('days', {});
-      d[dayKey()] = (d[dayKey()] ?? 0) + seconds;
-      store.set('days', d);
+      addSeconds(seconds);
     }
     if (heard || !part) { s.messages.push(bot); store.set('current', s); }
     if (user && !heard) userNode.remove(); else if (user) userNode = redraw(userNode, user);
@@ -353,25 +375,29 @@ function redraw(old, m) {
 function renderLog() { $('log').replaceChildren(); session?.messages.forEach(addMessage); }
 
 function show(view, title = 'Talk2Me') {
-  for (const v of ['home', 'chat', 'report']) $(v).hidden = v !== view;
+  for (const v of ['home', 'chat', 'lesson', 'report']) $(v).hidden = v !== view;
   $('back').hidden = view === 'home';
   $('toggleText').hidden = view !== 'chat';
   $('title').textContent = title;
 }
 
-function leave() {
+function stopAll() {
   abort?.abort();
   stopRecording(true);
   hush();
   session = null;
-  renderHome();
+}
+function leave() { stopAll(); lesson = null; renderHome(); }
+// Dersin sohbetinden veya özetinden derse, diğer yerlerden ana sayfaya döner.
+function goBack() {
+  if (lesson && $('lesson').hidden) { stopAll(); renderLesson(); } else leave();
 }
 
-function start(mode, topic) {
+function start(mode, topic, extra = {}) {
   $('topicDialog').close();
   if (!settings.key) return openSettings();
   synth?.speak(new SpeechSynthesisUtterance('')); // iOS: sesi dokunuşla aç
-  session = { mode, topic, messages: [], seconds: 0 };
+  session = { mode, topic, messages: [], seconds: 0, ...extra };
   store.del('current');
   openChat();
   sendTurn(null);
@@ -446,10 +472,180 @@ function renderReport(r, s) {
   section('Üzerinde çalış', r.focus.map((t) => el('div', '', `🎯 ${t}`)));
   section('Düzeltmeler', r.mistakes.map(pair));
   section('İşine yarayacak kalıplar', r.phrases.map((p) => { const d = el('div', 'pair'); d.append(el('b', '', p.en), el('p', 'muted', p.tr)); return d; }));
-  const b = el('button', 'primary', 'Yeni sohbet');
-  b.onclick = leave;
+  if (s.section && lesson) { (lesson.done ??= {})[s.section] = true; store.set('lesson', lesson); }
+  const b = el('button', 'primary', lesson ? 'Derse dön' : 'Yeni sohbet');
+  b.onclick = goBack;
   root.append(b);
   show('report', 'Özet');
+  root.scrollTop = 0;
+}
+
+/* ---------- Okuma dersi ---------- */
+
+async function newLesson(topic, ownText) {
+  $('topicDialog').close();
+  const root = $('lesson');
+  const ctrl = abort = new AbortController();
+  lesson = null;
+  root.replaceChildren(el('p', 'muted', 'Ders hazırlanıyor, birkaç saniye sürebilir…'));
+  show('lesson', '📖 Okuma dersi');
+  try {
+    const recent = store.get('titles', []);
+    const ask = ownText ? `<text>\n${ownText}\n</text>`
+      : `Topic: ${topic === 'Sürpriz konu' ? 'choose something surprising, preferably about technology or science' : topic}.${recent.length ? ` Do not repeat these: ${recent.join('; ')}` : ''}`;
+    const out = await gemini({
+      system: lessonPrompt(!!ownText), schema: LESSON_SCHEMA, models: LESSON_MODELS, signal: ctrl.signal,
+      contents: [{ role: 'user', parts: [{ text: ask }] }],
+    });
+    if (ctrl.signal.aborted) return;
+    if (ownText) out.article = splitParagraphs(ownText);
+    if (!out.article?.length) throw new ApiError('Metin boş geldi.');
+    lesson = { ...out, reads: {}, done: {} };
+    store.set('lesson', lesson);
+    store.set('titles', [out.title, ...recent].slice(0, 15));
+    renderLesson();
+  } catch (e) {
+    if (ctrl.signal.aborted) return;
+    const b = el('button', 'primary', 'Tekrar dene');
+    b.onclick = () => newLesson(topic, ownText);
+    root.replaceChildren(el('p', '', errorText(e)), b);
+  }
+}
+
+let playing = null; // o an okunan metnin düğmesi
+function listenButton(text, label = '🔊 Dinle', cls = 'pill') {
+  const b = el('button', cls, label);
+  if (label === '🔊') b.setAttribute('aria-label', `Dinle: ${text}`);
+  b.onclick = async () => {
+    if (rec) return;
+    if (playing === b) return hush();
+    playing = b;
+    b.textContent = '⏹️';
+    await Promise.race([speak(text), new Promise((r) => { b.stopped = r; })]);
+    b.textContent = label;
+    if (playing === b) playing = null;
+  };
+  return b;
+}
+
+const LEVELS = { clear: '🟢 Net ve anlaşılır', mostly_clear: '🟡 Genelde anlaşılır', needs_practice: '🟠 Biraz daha çalış' };
+
+function resultNode(r) {
+  const d = el('div', 'result');
+  d.append(el('div', '', LEVELS[r.level] ?? ''), el('p', 'muted', r.comment));
+  for (const w of r.words) {
+    const row = el('div', 'pair');
+    row.append(el('span', 'right', w.word), ` ${w.ipa} `, listenButton(w.word, '🔊', 'say'));
+    if (w.said) row.append(el('span', 'muted', `senden duyulan: ${w.said}`));
+    row.append(el('p', 'muted', w.tip));
+    d.append(row);
+  }
+  if (r.skipped.length) d.append(el('p', 'muted', `Atlanan veya değişen: ${r.skipped.join(', ')}`));
+  return d;
+}
+
+// Dinle + Oku düğmeleri ve telaffuz sonucu. onResult metindeki işaretleri günceller.
+function readTools(key, text, onResult) {
+  const l = lesson;
+  const box = el('div'), tools = el('div', 'tools'), note = el('span', 'muted'), out = el('div');
+  const mic = el('button', 'pill', '🎙️ Oku');
+  note.setAttribute('role', 'status');
+  const showResult = () => {
+    const r = l.reads[key];
+    if (!r) return;
+    out.replaceChildren(resultNode(r));
+    onResult?.(r);
+  };
+  const target = {
+    alive: () => lesson === l && box.isConnected && !$('lesson').hidden,
+    state(s, msg) {
+      mic.textContent = s === 'recording' ? '⏹️ Bitir' : l.reads[key] ? '🎙️ Tekrar oku' : '🎙️ Oku';
+      mic.classList.toggle('live', s === 'recording');
+      mic.disabled = s === 'thinking';
+      note.textContent = msg ?? (s === 'thinking' ? 'Telaffuzuna bakıyorum…' : '');
+    },
+    tick(time) { note.textContent = `Dinliyorum ${time}`; },
+    async onAudio(part, seconds) {
+      const ctrl = abort = new AbortController();
+      try {
+        const r = await gemini({
+          system: readPrompt(settings.explain), schema: READ_SCHEMA, signal: ctrl.signal,
+          contents: [{ role: 'user', parts: [{ text: `<TARGET>${text}</TARGET>` }, part] }],
+        });
+        if (!target.alive()) return;
+        if (!r.heard?.trim()) return target.state('idle', 'Seni net duyamadım, tekrar okur musun?');
+        const inText = new Set(markWords(text, r.words.map((w) => w.word)).filter((x) => x.bad).map((x) => x.t.toLowerCase().replace(/’/g, "'")));
+        r.words = r.words.filter((w) => inText.has(w.word.toLowerCase().replace(/’/g, "'")));
+        l.reads[key] = r;
+        store.set('lesson', l);
+        addSeconds(seconds);
+        const names = new Set(r.words.map((w) => w.word.toLowerCase()));
+        store.set('words', [...r.words.map((w) => w.word.toLowerCase()), ...store.get('words', []).filter((w) => !names.has(w))].slice(0, 40));
+        target.state('idle');
+        showResult();
+      } catch (e) {
+        if (!ctrl.signal.aborted && target.alive()) target.state('idle', errorText(e));
+      }
+    },
+  };
+  mic.onclick = () => {
+    if (rec) { if (rec.target === target) stopRecording(); return; }
+    if (!settings.key) return openSettings();
+    record(target);
+  };
+  tools.append(listenButton(text), mic, note);
+  box.append(tools, out);
+  target.state('idle');
+  showResult();
+  return box;
+}
+
+function renderLesson() {
+  const l = lesson, root = $('lesson');
+  show('lesson', '📖 Okuma dersi');
+  root.replaceChildren();
+  const heading = (n, title, desc) => { const h = el('h2', '', `${n}. ${title} `); h.append(el('small', '', desc)); root.append(h); };
+  const h = el('h2', '', l.title); h.lang = 'en'; root.append(h);
+
+  heading(1, 'Vocabulary', 'Önce kelimeler');
+  l.vocabulary.forEach((v, i) => {
+    const c = el('div', 'card'), top = el('div');
+    top.append(el('strong', '', v.word), ` ${v.ipa} `, el('span', 'muted', v.pos), listenButton(v.word, '🔊', 'say'));
+    const ex = el('p', '', `“${v.example}”`); ex.lang = 'en';
+    c.append(top, el('div', '', v.definition), el('div', 'muted', v.tr), ex, readTools(`v${i}`, v.example));
+    root.append(c);
+  });
+
+  heading(2, 'Article', 'Dinle, sonra sesli oku');
+  const vocab = l.vocabulary.map((v) => v.word);
+  l.article.forEach((text, i) => {
+    const c = el('div', 'card'), p = el('p', 'para');
+    p.lang = 'en';
+    const paint = (r) => {
+      const known = markWords(text, vocab);
+      p.replaceChildren(...markWords(text, r?.words.map((w) => w.word) ?? []).map((x, j) =>
+        x.bad ? el('mark', '', x.t) : known[j].bad ? el('b', '', x.t) : document.createTextNode(x.t)));
+    };
+    paint();
+    c.append(p, readTools(`p${i}`, text, paint));
+    root.append(c);
+  });
+
+  Object.entries(SECTIONS).forEach(([id, sec], i) => {
+    heading(i + 3, sec.title, sec.desc);
+    const c = el('div', 'card'), ol = el('ol');
+    ol.lang = 'en';
+    l[id].forEach((q) => ol.append(el('li', '', q)));
+    const b = el('button', 'primary', l.done?.[id] ? '✅ Tekrar konuş' : '🎙️ Konuşarak cevapla');
+    b.onclick = () => {
+      stopAll();
+      const { title, article } = l;
+      start('reading', `${sec.title}: ${title}`, { section: id, lesson: { title, article, [id]: l[id] } });
+    };
+    c.append(ol, b);
+    root.append(c);
+  });
+  root.append(el('p', 'muted', 'Telaffuz değerlendirmesi yapay zekâ tahminidir; bazen yanılabilir.'));
   root.scrollTop = 0;
 }
 
@@ -465,6 +661,12 @@ function renderHome() {
   const cur = store.get('current', null);
   $('resume').hidden = !cur;
   if (cur) $('resume').textContent = `▶ Kaldığın yerden devam et: ${cur.topic}`;
+  const last = store.get('lesson', null);
+  $('resumeLesson').hidden = !last;
+  if (last) $('resumeLesson').textContent = `📖 Son okuma dersi: ${last.title}`;
+  const words = store.get('words', []);
+  $('wordbook').hidden = !words.length;
+  $('wordbookList').replaceChildren(...words.slice(0, 20).map((w) => listenButton(w, w)));
   const list = store.get('mistakes', []);
   $('notebook').hidden = !list.length;
   const card = el('div', 'card');
@@ -478,12 +680,15 @@ for (const [id, m] of Object.entries(MODES)) {
   b.append(el('span', 'emoji', m.icon), t);
   b.onclick = () => {
     if (!settings.key) return openSettings();
+    const begin = (topic) => (id === 'reading' ? newLesson(topic) : start(id, topic));
     $('topicTitle').textContent = m.title;
     $('topics').replaceChildren(...m.topics.map((topic) => {
-      const p = el('button', 'pill', topic); p.onclick = () => start(id, topic); return p;
+      const p = el('button', 'pill', topic); p.onclick = () => begin(topic); return p;
     }));
     $('customInput').value = '';
-    $('customTopic').onsubmit = (e) => { e.preventDefault(); const v = $('customInput').value.trim(); if (v) start(id, v); };
+    $('customTopic').onsubmit = (e) => { e.preventDefault(); const v = $('customInput').value.trim(); if (v) begin(v); };
+    $('ownText').hidden = id !== 'reading';
+    $('ownInput').value = '';
     $('topicDialog').showModal();
   };
   $('modes').append(b);
@@ -497,7 +702,7 @@ function fillVoices() {
 const showRate = () => { $('rateVal').textContent = `${Number($('rate').value).toFixed(2)}×`; };
 
 function openSettings() {
-  if (state === 'recording') stopRecording(true);
+  stopRecording(true);
   hush();
   if (state === 'speaking') setState('idle');
   $('key').value = settings.key;
@@ -536,11 +741,16 @@ $('toggleText').onclick = () => {
 
 document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });
 $('openSettings').onclick = $('setupBtn').onclick = openSettings;
-$('back').onclick = leave;
+$('ownText').onsubmit = (e) => { e.preventDefault(); const v = $('ownInput').value.trim(); if (v) newLesson(null, v); };
+$('back').onclick = goBack;
+$('resumeLesson').onclick = () => { lesson = store.get('lesson', null); if (lesson) renderLesson(); };
 $('resume').onclick = () => {
   if (!settings.key) return openSettings();
   session = store.get('current', null);
-  if (session) openChat();
+  if (!session) return;
+  const l = store.get('lesson', null);
+  lesson = session.section && l?.title === session.lesson.title ? l : null;
+  openChat();
 };
 $('mic').onclick = () => (state === 'recording' ? stopRecording() : startRecording());
 $('cancel').onclick = () => stopRecording(true);
