@@ -41,6 +41,7 @@
     <h2>Hata defterim</h2>
     <div id="notebookList"></div>
   </section>
+  <p class="muted">Bağımsız, kişisel bir pratik aracıdır. IELTS dâhil hiçbir sınav veya marka ile bağlantısı yoktur.</p>
 </main>
 
 <main id="chat" hidden>
@@ -64,13 +65,19 @@
   </footer>
 </main>
 
+<main id="library" hidden>
+  <button id="makeLesson" class="primary">✨ Yeni ders üret</button>
+  <div id="shelves"></div>
+</main>
+
 <main id="lesson" hidden></main>
 
 <main id="report" hidden></main>
 
 <dialog id="topicDialog"><h2 id="topicTitle"></h2><div id="topics"></div>
   <form id="customTopic"><input id="customInput" placeholder="Ya da kendi konunu yaz…" aria-label="Kendi konun"><button class="pill">Başla</button></form>
-  <form id="ownText" hidden><textarea id="ownInput" rows="5" maxlength="6000" lang="en" placeholder="Ya da okumak istediğin İngilizce metni yapıştır…" aria-label="Kendi metnin"></textarea><button class="pill">Bu metinle başla</button></form>
+  <form id="ownText" hidden><textarea id="ownInput" rows="5" maxlength="6000" lang="en" placeholder="Ya da okumak istediğin İngilizce metni yapıştır…" aria-label="Kendi metnin"></textarea><button class="pill">Bu metinle başla</button>
+  <p class="muted">Yapıştırdığın metin yayınlanmaz, yalnızca bu cihazda kalır ve ders hazırlamak için Google’a gönderilir.</p></form>
   <button class="link" data-close>Vazgeç</button></dialog>
 
 <dialog id="settings">
