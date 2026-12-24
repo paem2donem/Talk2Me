@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.github.com; img-src 'self' data:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data:; media-src 'self' blob:">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Sesli İngilizce sohbet ve okuma pratiği">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -44,7 +44,6 @@
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3.5h6M10.5 3.5v6l-5 8.6a1.6 1.6 0 0 0 1.4 2.4h10.2a1.6 1.6 0 0 0 1.4-2.4l-5-8.6v-6M8 15h8"/></symbol>
   <symbol id="i-column" viewBox="0 0 24 24"><path d="M4 20.5h16M5.5 17.5h13M12 3.5L4 8h16zM7 8v9.5M12 8v9.5M17 8v9.5"/></symbol>
   <symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12 12.5a1.5 1.5 0 0 1 1.5-1.5c1.5 0 2.5 1.2 2.5 2.7 0 2-1.7 3.5-3.9 3.5-2.8 0-4.9-2.2-4.9-5C7.2 8.8 9.7 6.3 13 6.3c3.9 0 6.7 3 6.7 6.9 0 2.9-1.5 5.3-3.7 6.8"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5.5 18.5C4 11 9 5 19.5 4.5 20 14 14.5 20 7.5 18.8M4.5 20.5c2-4.5 5-7.5 9.5-10"/></symbol>
 </svg>
 
@@ -62,27 +61,26 @@
 </header>
 
 <main id="who" hidden>
-  <section id="pick" hidden>
-    <h1>Kim çalışıyor?</h1>
-    <div id="people"></div>
-    <p class="muted">Herkesin anahtarı, seviyesi, okuduğu metinler ve sohbetleri ayrıdır.</p>
+  <form id="enter" class="panel" hidden>
+    <h1 id="enterTitle"></h1>
+    <p id="enterIntro" class="muted"></p>
+    <label>Kullanıcı adı <input id="userName" name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Şifre <input id="userPass" name="password" type="password" autocomplete="current-password"></label>
+    <label class="check"><input id="showPass" type="checkbox"> Şifreyi göster</label>
+    <div id="newOnly" hidden>
+      <fieldset class="levels"><legend>İngilizce seviyen</legend><div id="levelPick"></div></fieldset>
+      <label id="codeRow">Davet kodu <input id="code" autocomplete="off" spellcheck="false"></label>
+      <p class="muted">Sohbet cevaplarını Google üretir ve konuşmaları ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma. Google’ın kuralı gereği 18 yaşından büyük olmalısın.</p>
+    </div>
+    <p id="enterError" class="warn" role="alert"></p>
+    <button id="enterGo" class="primary"></button>
+    <button id="enterSwap" class="link" type="button"></button>
+  </form>
+  <section id="old" hidden>
+    <h1>Bu cihazda eski kayıtlar var</h1>
+    <p class="muted">Sana ait olanı seç; derslerin, defterlerin ve konuşma sürelerin hesabına eklenir.</p>
+    <div id="oldList"></div>
   </section>
-  <form id="pinForm" class="panel" hidden>
-    <h1 id="pinTitle"></h1>
-    <label>Şifren <input id="pin" type="password" autocomplete="off" required></label>
-    <p id="pinError" class="warn" role="alert"></p>
-    <div class="actions"><button id="pinBack" type="button" class="pill">Geri</button><button class="primary">Aç</button></div>
-  </form>
-  <form id="personForm" class="panel" hidden>
-    <h1 id="personTitle"></h1>
-    <p id="personIntro" class="muted"></p>
-    <label>Ad <input id="personName" maxlength="20" autocomplete="off"></label>
-    <fieldset class="levels"><legend>İngilizce seviyesi</legend><div id="personLevel"></div></fieldset>
-    <label>Şifre <input id="personPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="İsteğe bağlı, 4–8 rakam"></label>
-    <p class="muted">Cihazı paylaşıyorsanız başkası bu profili açamaz. Basit bir kilittir, kayıtları şifrelemez.</p>
-    <p id="personError" class="warn" role="alert"></p>
-    <div class="actions"><button id="personBack" type="button" class="pill">Geri</button><button class="primary">Başla</button></div>
-  </form>
 </main>
 
 <main id="home" hidden>
@@ -95,8 +93,8 @@
   </div>
   <div id="setup" class="panel" hidden>
     <div>
-      <h2>Başlamak için ücretsiz bir anahtar gerekli</h2>
-      <p class="muted">Google AI Studio’dan kredi kartı eklemeden bir anahtar oluşturup Ayarlar’a yapıştır.</p>
+      <h2 id="setupTitle"></h2>
+      <p id="setupText" class="muted"></p>
     </div>
     <button id="setupBtn" class="primary">Anahtarı ekle</button>
   </div>
@@ -172,22 +170,24 @@
   <button class="link" data-close>Vazgeç</button></dialog>
 
 <dialog id="settings">
-  <h2>Ayarlar</h2>
+  <h2 tabindex="-1" autofocus>Ayarlar</h2>
   <section>
-    <label>Ad <input id="myName" maxlength="20" autocomplete="off"></label>
+    <div class="account"><span id="myFace"></span><p><strong id="myName"></strong><small id="myRole"></small></p><button id="logout" class="pill" type="button">Çıkış yap</button></div>
     <label>İngilizce seviyem <select id="myLevel"></select></label>
-    <label>Profil şifresi <input id="myPin" type="password" inputmode="numeric" autocomplete="new-password"></label>
     <p id="settingsError" class="warn" role="alert"></p>
-    <div class="tools">
-      <button id="whoLink" class="link" type="button">Profil değiştir veya ekle</button>
-      <button id="dropPin" class="link" type="button">Şifreyi kaldır</button>
-      <button id="dropMe" class="link" type="button">Bu profili sil</button>
-    </div>
+    <details><summary>Şifremi değiştir</summary>
+      <label>Şimdiki şifre <input id="passOld" type="password" autocomplete="current-password"></label>
+      <label>Yeni şifre <input id="passNew" type="password" autocomplete="new-password"></label>
+      <button id="passGo" class="pill" type="button">Şifreyi değiştir</button>
+      <p id="passInfo" class="muted" role="status"></p>
+    </details>
   </section>
-  <section>
-    <label>Gemini API anahtarı
-      <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
-    <p class="muted"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ücretsiz anahtar al</a>. Anahtar yalnızca bu cihazda ve bu profilde saklanır. Herkes kendi Google hesabıyla kendi anahtarını alırsa ücretsiz kotanız bölünmez. Ücretsiz katmanda Google, konuşma içeriğini ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma.</p>
+  <section id="ownerBox" hidden>
+    <label>Ortak Gemini anahtarı <input id="key" class="masked" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <p class="muted"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ücretsiz anahtar al</a>. Davet ettiğin herkes bu anahtarı kullanır, kimse ayrıca girmez. Günlük ücretsiz kota da ortaktır.</p>
+    <button id="invite" class="pill" type="button">Davet bağlantısı oluştur</button>
+    <div id="inviteBox" role="status"></div>
+    <div id="members"></div>
   </section>
   <section>
     <label>Sohbet sesi <select id="liveVoice">
@@ -205,13 +205,7 @@
     <label>Düzeltme açıklamaları <select id="explain"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
     <label class="check"><input id="handsfree" type="checkbox"> Eller serbest: bot susunca mikrofon açılsın, ben susunca göndersin</label>
   </section>
-  <details id="syncBox"><summary>Telefon ve bilgisayar eşitlemesi</summary>
-    <p class="muted">Derslerin, tiklerin, defterlerin ve konuşma sürelerin kendi GitHub hesabındaki <b>gizli</b> bir depoda tutulur. Gemini anahtarın, ayarların ve yapıştırdığın metinler gönderilmez.</p>
-    <label>Gizli depo <input id="syncRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kullanici/talk2me-data"></label>
-    <label>Eşitleme anahtarı <input id="syncToken" type="password" autocomplete="off" spellcheck="false"></label>
-    <p class="muted"><a href="https://github.com/settings/personal-access-tokens/new?name=Talk2Me&amp;contents=write" target="_blank" rel="noopener noreferrer">GitHub’da anahtar oluştur</a>. “Only select repositories” ile yalnızca bu depoyu seç, “Contents” iznini “Read and write” yap. Her cihaz için ayrı anahtar oluşturabilirsin.</p>
-    <p class="muted">Bu profilin dosyası: <b id="syncFile"></b>. Öbür cihazda da profil adı aynı olmalı.</p>
-  </details>
+  <p class="muted">Derslerin, defterlerin ve tercihlerin hesabında tutulur, telefonunda ve bilgisayarında aynı görünür. Yapıştırdığın metinler yalnızca bu cihazda kalır. Google, konuşmaları ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma. <span id="syncTime"></span></p>
   <div class="actions">
     <button class="pill" data-close>Vazgeç</button>
     <button id="saveSettings" class="primary">Kaydet</button>

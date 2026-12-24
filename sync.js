@@ -1,9 +1,7 @@
-// Cihazlar arası eşitleme: kullanıcının GİZLİ GitHub deposundaki, profiline ait dosya üzerinden.
-// Birleştirme kayıpsızdır; iki cihaz aynı anda değiştirse de sonuç aynıdır.
+// Cihazlar arası eşitleme: iki durumun kayıpsız birleştirilmesi. İki cihaz aynı anda değiştirse de sonuç aynıdır.
+// Kayıtların durduğu yer cloud.js içindedir.
 
-// Aynı depoyu iki kişi kullansa bile kayıtlar karışmasın diye her profilin dosyası ayrıdır.
-export const syncFile = (name) => `talk2me-${name.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[^\p{L}\p{N}]+/gu, '')}.json`;
-export const EMPTY = { v: 1, days: {}, mistakes: [], words: [], titles: [], deleted: {}, lessons: {} };
+export const EMPTY = { v: 1, days: {}, mistakes: [], words: [], titles: [], deleted: {}, lessons: {}, prefs: { at: 0 } };
 export const LIST_KEYS = { mistakes: 'right', words: 'w', titles: 't' };
 const CAPS = { mistakes: 50, words: 40, titles: 80 };
 
@@ -46,6 +44,7 @@ export function mergeState(a, b) {
     .sort((x, y) => y.at - x.at || (x.id < y.id ? -1 : 1));
   let made = 0;
   for (const l of all) if (l.id.startsWith('r-') || ++made <= 60) out.lessons[l.id] = l;
+  out.prefs = b.prefs.at > a.prefs.at || (b.prefs.at === a.prefs.at && canonical(b.prefs) > canonical(a.prefs)) ? b.prefs : a.prefs;
   return out;
 }
 
@@ -57,50 +56,14 @@ export const sumDays = (days) => {
 
 export class SyncError extends Error {}
 
-const encode = (text) => {
-  const bytes = new TextEncoder().encode(text);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-};
-const decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
-
-const checked = new Set(); // gizli olduğu doğrulanan depolar
-
+// load(): buluttaki { state, tag } ya da null. save(state, tag): araya öbür cihaz girdiyse false.
 // read(): bu cihazın durumu. write(state): birleşmiş durumu bu cihaza yazar.
-export async function syncOnce({ repo, token, file, read, write }) {
-  const path = `/contents/${encodeURIComponent(file)}`;
-  if (!/^[\w-]+\/(?!\.\.?$)[\w.-]+$/.test(repo)) throw new SyncError('Depo adı “kullanıcı/depo” biçiminde olmalı.');
-  const api = async (at, opt = {}) => {
-    const res = await fetch(`https://api.github.com/repos/${repo}${at}`, {
-      cache: 'no-store', ...opt,
-      headers: { Accept: 'application/vnd.github+json', ...opt.headers, Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
-    });
-    if (res.status === 401) throw new SyncError('Eşitleme anahtarı geçersiz veya süresi dolmuş.');
-    return res;
-  };
-  if (!checked.has(repo + token)) {
-    const res = await api('');
-    if (!res.ok) throw new SyncError('Depo bulunamadı ya da anahtarın bu depoya izni yok.');
-    if (!(await res.json()).private) throw new SyncError('Bu depo herkese açık. Verilerin için gizli bir depo kullan.');
-    checked.add(repo + token);
-  }
+export async function syncOnce({ load, save, read, write }) {
   for (let i = 0; i < 4; i++) {
-    const res = await api(path);
-    let remote = null, sha;
-    if (res.ok) {
-      const f = await res.json();
-      sha = f.sha;
-      const text = f.content ? decode(f.content) : await (await api(path, { headers: { Accept: 'application/vnd.github.raw+json' } })).text();
-      remote = JSON.parse(text);
-      if (remote.v !== 1) throw new SyncError('Bu cihazdaki uygulama eski. Kapatıp yeniden aç.');
-    } else if (res.status !== 404) throw new SyncError(`GitHub yanıt vermedi (${res.status}).`);
-    const merged = mergeState(read(), remote ?? EMPTY);
-    if (!remote || canonical(merged) !== canonical(remote)) {
-      const put = await api(path, { method: 'PUT', body: JSON.stringify({ message: 'Talk2Me sync', content: encode(canonical(merged)), sha }) });
-      if (put.status === 409 || put.status === 422) continue; // öbür cihaz araya girdi: yeniden oku
-      if (!put.ok) throw new SyncError('Yazma izni yok. Anahtarda “Contents: Read and write” seçili olmalı.');
-    }
+    const remote = await load();
+    if (remote && remote.state.v !== 1) throw new SyncError('Bu cihazdaki uygulama eski. Kapatıp yeniden aç.');
+    const merged = mergeState(read(), remote?.state ?? EMPTY);
+    if ((!remote || canonical(merged) !== canonical(remote.state)) && !(await save(merged, remote?.tag))) continue;
     write(mergeState(read(), merged)); // beklerken bu cihazda değişenler de korunur
     return;
   }
