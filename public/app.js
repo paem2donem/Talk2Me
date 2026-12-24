@@ -5,12 +5,13 @@ import {
   doneCount, isComplete, upsertLesson, slim, isReady, dailyPick, CATS, CATEGORIES, LEVELS, levelOf,
   partialString, readyLength, sseParser, splitSentences, encodeWav, wavFile, joinPcm, base64, dayKey, streak,
 } from './logic.js';
-import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncFile, syncOnce, SyncError } from './sync.js';
+import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncOnce, SyncError } from './sync.js';
+import * as cloud from './cloud.js';
 import { $, el, icon, face } from './dom.js';
 import { liveSupported, wakeAudio, restAudio, micContext, tapMic, player, openLive, LiveError } from './live.js';
-import { me, prefix, avatar, switchPerson, updatePerson, removePerson, nameProblem, pinProblem } from './profile.js';
+import { me, prefix, avatar, signOut, newPassword } from './account.js';
 
-const ns = prefix(me); // bu profilin kayıt adlarının başı
+const ns = prefix(me); // bu hesabın kayıt adlarının başı
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(ns + k)) ?? d; } catch { return d; } },
   set(k, v) { localStorage.setItem(ns + k, JSON.stringify(v)); if (k in EMPTY && k !== 'v') queueSync(); },
@@ -18,11 +19,11 @@ const store = {
 };
 
 // reply: 'live' canlı ses, 'fast' ve 'smart' normal istek (canlı aksarsa da kullanılır).
-const settings = { key: '', voice: '', liveVoice: 'Kore', rate: 1, handsfree: false, explain: 'tr', reply: store.get('settings', {}).speed === 'smart' ? 'smart' : 'live', showText: true, cat: '', me: '', level: '', syncRepo: '', syncToken: '', ...store.get('settings', {}) };
+const settings = { key: '', voice: '', liveVoice: 'Kore', rate: 1, handsfree: false, explain: 'tr', reply: store.get('settings', {}).speed === 'smart' ? 'smart' : 'live', showText: true, cat: '', me: '', level: '', at: 0, ...store.get('settings', {}) };
 // me: kişinin seviyesi (sohbet ve düzeltmeler). level: kitaplıktaki seçim, '' hepsi.
 if (settings.level) settings.level = levelOf(settings.level);
 settings.me = levelOf(settings.me) || settings.level || 'B2';
-let syncTimer = 0, syncing = false, again = false, applying = false; // eşitleme durumu
+let syncTimer = 0, syncing = false, again = false, applying = false, syncedAt = null, keyAt = 0, barred = false; // eşitleme durumu; keyAt: ortak anahtara son bakış, barred: üyelikten çıkarıldı
 
 // Eski kayıt biçimlerini eşitlenebilir hâle getirir.
 let device = store.get('device', '');
@@ -49,7 +50,8 @@ class ApiError extends Error {}
 
 const busyUntil = {}; // kotası dolan modeli bir dakika atla, her turda yeniden bekletmesin
 
-async function gemini({ system, contents, schema, signal, onText, models = SMART_MODELS }) {
+async function gemini(ask) {
+  const { system, contents, schema, signal, onText, models = SMART_MODELS } = ask;
   let last;
   const free = models.filter((m) => !(busyUntil[m.id] > Date.now()));
   for (const { id: model, thinking: level } of free.length ? free : models) {
@@ -87,13 +89,16 @@ async function gemini({ system, contents, schema, signal, onText, models = SMART
     busyUntil[model] = Date.now() + 60000;
   }
   if (last.status === 429) throw new ApiError('Ücretsiz kullanım sınırı doldu. Biraz bekle; günlük sınırsa yarın yenilenir.');
-  if (/api key/i.test(last.msg) || [401, 403].includes(last.status)) throw new ApiError('API anahtarı kabul edilmedi. Ayarlar’dan kontrol et.');
+  if (/api key/i.test(last.msg) || [401, 403].includes(last.status)) {
+    if (await refreshKey().catch(() => false)) return gemini(ask); // yönetici anahtarı yenilemiş
+    throw new ApiError(me.owner ? 'Gemini anahtarı kabul edilmedi. Ayarlar’dan yenisini gir.' : 'Ortak anahtar artık geçmiyor. Seni davet eden kişiye haber ver.');
+  }
   if (last.status >= 500) throw new ApiError('Google şu an yoğun. Birazdan tekrar dene.');
   throw new ApiError(`İstek başarısız (${last.status}). ${last.msg}`);
 }
 
-const errorText = (e) => e instanceof ApiError ? e.message
-  : e instanceof TypeError ? 'Bağlantı kurulamadı. İnternetini kontrol et.' : `Bir sorun oluştu: ${e.message}`;
+const errorText = (e) => e instanceof ApiError || e instanceof cloud.CloudError ? e.message
+  : e instanceof TypeError || e.name === 'TimeoutError' ? 'Bağlantı kurulamadı. İnternetini kontrol et.' : `Bir sorun oluştu: ${e.message}`;
 
 /* ---------- Ses çıkışı ---------- */
 
@@ -632,7 +637,7 @@ function goBack() {
 
 function start(mode, topic, extra = {}) {
   $('topicDialog').close();
-  if (!settings.key) return openSettings();
+  if (needKey()) return;
   synth?.speak(new SpeechSynthesisUtterance('')); // iOS: sesi dokunuşla aç
   session = { mode, topic, messages: [], seconds: 0, ...extra };
   if (mode === 'ielts') {
@@ -846,7 +851,7 @@ function choices(box, name, items, value, pick) {
 choices($('fCat'), 'cat', [['', 'Hepsi'], ...CATEGORIES.map((c) => [c, c])], settings.cat, (v) => { settings.cat = v; });
 choices($('fLevel'), 'level', [['', 'Hepsi'], ...Object.entries(LEVELS).map(([id, { name }]) => [id, name])], settings.level, (v) => { settings.level = v; });
 const makeLevel = () => settings.level || settings.me;
-$('makeLesson').onclick = () => { if (settings.key) newLesson(settings.cat); else openSettings(); };
+$('makeLesson').onclick = () => { if (!needKey()) newLesson(settings.cat); };
 
 async function renderLibrary() {
   show('library', 'Okuma');
@@ -994,7 +999,7 @@ function readTools(key, text, { label = 'Oku', listen = 'Dinle', max, onResult }
   };
   mic.onclick = () => {
     if (rec) { if (rec.target === target) stopRecording(); return; }
-    if (!settings.key) return openSettings();
+    if (needKey()) return;
     record(target);
   };
   tools.append(listenButton(text, listen), mic, note);
@@ -1129,12 +1134,13 @@ function renderLesson(focus) {
 
 /* ---------- Eşitleme ---------- */
 
-function syncOn() { return !!(settings.syncRepo && settings.syncToken); } // açılıştaki veri dönüşümü de çağırır
 function queueSync(ms = 15000) {
-  if (applying || !syncOn()) return;
+  if (applying) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(syncNow, ms);
 }
+// Hesapla her cihaza giden tercihler. at: son kaydedilme zamanı.
+const prefs = () => Object.fromEntries(['at', 'me', 'liveVoice', 'rate', 'explain', 'handsfree', 'reply'].map((k) => [k, settings[k]]));
 
 // Yapıştırılan metinler gönderilmez; hazır derslerin yalnızca ilerlemesi gönderilir.
 function packState() {
@@ -1144,13 +1150,19 @@ function packState() {
     const { id, at, reads, done, doneAt } = l;
     lessons[id] = isReady(id) ? { id, at, reads, done, doneAt: doneAt ?? {} } : l;
   }
-  const out = { v: 1, days: store.get('days', {}), deleted: store.get('deleted', {}), lessons };
+  const out = { v: 1, days: store.get('days', {}), deleted: store.get('deleted', {}), lessons, prefs: prefs() };
   for (const k of Object.keys(LIST_KEYS)) out[k] = store.get(k, []);
   return JSON.parse(JSON.stringify(out));
 }
 
 function applyState(state) {
   if (canonical(mergeState(packState(), EMPTY)) === canonical(state)) return;
+  if (state.prefs.at > settings.at) {
+    const old = settings.me;
+    Object.assign(settings, state.prefs);
+    if (settings.me !== old) pickLevel(settings.me);
+    store.set('settings', settings);
+  }
   const list = myLessons().filter((l) => l.own);
   for (const l of Object.values(state.lessons)) {
     if (!isReady(l.id)) { list.push(l); continue; }
@@ -1172,20 +1184,44 @@ function applyState(state) {
   if (!$('library').hidden) renderLibrary();
 }
 
+// Ortak anahtarı alır; değiştiyse true. Yönetici henüz eklemediyse eskisi kalır.
+async function refreshKey() {
+  const key = await cloud.sharedKey();
+  if (!key || key === settings.key) return false;
+  setKey(key);
+  return true;
+}
+function setKey(key) {
+  settings.key = key;
+  delete settings.oldKey;
+  store.set('settings', settings);
+  if (live) live.usable = false;
+  liveAfter = liveFails = 0;
+  if (!$('home').hidden) renderHome();
+}
+
 async function syncNow() {
-  if (!syncOn()) return;
   if (syncing) { again = true; return; }
   clearTimeout(syncTimer);
   syncTimer = 0;
   syncing = true;
-  const info = (t, bad = false) => { $('syncInfo').textContent = t; $('syncInfo').classList.toggle('warn', bad); };
-  info('Eşitleniyor…');
+  const info = $('syncInfo');
   try {
+    if (Date.now() - keyAt > 3600000) { await refreshKey(); keyAt = Date.now(); }
     await readyLessons();
-    await syncOnce({ repo: settings.syncRepo, token: settings.syncToken, file: syncFile(me.name), read: packState, write: applyState });
-    info(`Eşitlendi · ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
+    await syncOnce({ load: () => cloud.loadRecords(me.slug), save: (state, tag) => cloud.saveRecords(me.slug, state, tag), read: packState, write: applyState });
+    syncedAt = new Date();
+    info.replaceChildren();
   } catch (e) {
-    info(e instanceof SyncError ? e.message : 'Eşitlenemedi. İnternet gelince yeniden denenecek.', true);
+    const known = e instanceof SyncError || e instanceof cloud.CloudError;
+    info.replaceChildren(known ? e.message : 'Kayıtların eşitlenemedi. İnternet gelince yeniden denenecek.');
+    info.classList.toggle('warn', known);
+    if (e.code === 'SESSION') {
+      const b = el('button', 'link', 'Giriş yap');
+      b.onclick = signOut;
+      info.append(' ', b);
+    }
+    if (barred = e.code === 'PERMISSION_DENIED') setKey('');
   } finally {
     syncing = false;
     if (again) { again = false; queueSync(1000); }
@@ -1206,7 +1242,10 @@ window.addEventListener('online', () => syncNow());
 function renderHome() {
   show('home');
   $('today').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('setup').hidden = !!settings.key;
+  $('setup').hidden = !!settings.key || barred;
+  $('setupTitle').textContent = me.owner ? 'Son adım: Gemini anahtarını ekle' : 'Sohbet henüz açılmadı';
+  $('setupText').textContent = me.owner ? 'Bir kez ekle, davet ettiğin herkes kullansın. Google AI Studio’dan kredi kartı eklemeden ücretsiz alınır.' : 'Seni davet eden kişi Gemini anahtarını ekleyince açılır. Okuma metinleri şimdiden hazır.';
+  $('setupBtn').hidden = !me.owner;
   const days = sumDays(store.get('days', {}));
   const total = Object.values(days).reduce((a, b) => a + b, 0);
   const stat = (n, t) => { const d = el('div'); d.append(el('dt', '', t), el('dd', '', n)); return d; };
@@ -1241,11 +1280,18 @@ async function renderPicks() {
   $('pickList').replaceChildren(...list.map((l, i) => lessonCard(l, i ? 'row' : 'big')));
 }
 
+// Sohbet için ortak anahtar şart; yoksa yöneticiyi ayarlara, üyeyi açıklamaya götürür.
+function needKey() {
+  if (settings.key) return false;
+  if (me.owner) openSettings(); else { stopAll(); lesson = null; renderHome(); }
+  return true;
+}
+
 const openLibrary = () => { stopAll(); lesson = null; renderLibrary(); };
 
 for (const [id, m] of Object.entries(MODES)) {
   const choose = () => {
-    if (!settings.key) return openSettings();
+    if (needKey()) return;
     const begin = (topic) => (id === 'reading' ? newLesson(topic) : start(id, topic));
     $('topicTitle').textContent = id === 'reading' ? 'Kendi konun veya metnin' : m.title;
     $('topics').replaceChildren(...m.topics.map((topic) => {
@@ -1277,13 +1323,16 @@ function openSettings() {
   stopRecording(true);
   hush();
   if (state === 'speaking') setState('idle');
-  $('myName').value = me.name;
+  $('myFace').replaceChildren(avatar(me.name));
+  $('myName').textContent = me.name;
+  $('myRole').textContent = me.owner ? 'Yönetici' : '';
   $('myLevel').value = settings.me;
-  $('myPin').value = $('settingsError').textContent = '';
-  $('myPin').placeholder = me.lock ? 'Değiştirmek için yenisini yaz' : 'İsteğe bağlı, 4–8 rakam';
-  $('dropPin').hidden = !me.lock;
-  $('syncFile').textContent = syncFile(me.name);
-  $('key').value = settings.key;
+  $('settingsError').textContent = $('passInfo').textContent = $('passOld').value = $('passNew').value = '';
+  $('ownerBox').hidden = !me.owner;
+  $('key').value = settings.key || settings.oldKey || '';
+  $('inviteBox').replaceChildren();
+  $('syncTime').textContent = syncedAt ? `Son eşitleme ${syncedAt.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}.` : '';
+  if (me.owner) paintMembers();
   $('rate').value = settings.rate;
   $('handsfree').checked = settings.handsfree;
   $('explain').value = settings.explain;
@@ -1291,32 +1340,31 @@ function openSettings() {
   $('reply').value = settings.reply;
   const lag = store.get('lag', []);
   $('replyInfo').textContent = [lag.length && `Son canlı cevaplar ortalama ${(lag.reduce((a, b) => a + b, 0) / lag.length / 1000).toFixed(1).replace('.', ',')} saniyede başladı.`,
-    liveProblem && `Son canlı bağlantı sorunu: ${liveProblem}.`].filter(Boolean).join(' ');
-  const owner = location.hostname.match(/^([\w-]+)\.github\.io$/)?.[1];
-  $('syncRepo').value = settings.syncRepo || (owner ? `${owner}/talk2me-data` : '');
-  $('syncToken').value = settings.syncToken;
+    liveProblem && `Son canlı bağlantı sorunu: ${liveProblem.replace(/\.$/, '')}.`].filter(Boolean).join(' ');
   fillVoices(); showRate();
   $('settings').showModal();
 }
 $('saveSettings').onclick = async () => {
-  const name = $('myName').value, pin = $('myPin').value.trim(), problem = nameProblem(name, me.id) || pinProblem(pin);
-  $('settingsError').textContent = problem;
-  if (problem) return $('settingsError').scrollIntoView({ block: 'center' });
-  if (name !== me.name || pin) await updatePerson(me, { name, pin: pin || undefined });
+  const problem = (t) => { $('settingsError').textContent = t; $('settingsError').scrollIntoView({ block: 'center' }); };
+  const key = $('key').value.trim(), old = canonical(prefs());
+  if (me.owner && key && key !== settings.key) {
+    if (!/^[\w.-]{30,}$/.test(key)) return problem('Bu bir Gemini anahtarına benzemiyor. AI Studio’daki anahtarın tamamını yapıştır.');
+    $('saveSettings').disabled = true;
+    try { await cloud.shareKey(key); } catch (e) { return problem(errorText(e)); } finally { $('saveSettings').disabled = false; }
+    setKey(key);
+  }
   if (settings.me !== $('myLevel').value) pickLevel(settings.me = $('myLevel').value);
   Object.assign(settings, {
-    key: $('key').value.trim(), voice: $('voice').value, liveVoice: $('liveVoice').value, rate: Number($('rate').value),
+    voice: $('voice').value, liveVoice: $('liveVoice').value, rate: Number($('rate').value),
     handsfree: $('handsfree').checked, explain: $('explain').value, reply: $('reply').value,
-    syncRepo: $('syncRepo').value.trim(), syncToken: $('syncToken').value.trim(),
   });
+  if (canonical(prefs()) !== old) settings.at = Date.now();
   store.set('settings', settings);
   $('settings').close();
   if (live) live.usable = false; // sonraki turda yeni ayarlarla bağlan
   liveAfter = liveFails = 0;
   if (!settings.handsfree) releaseMic();
-  paintMe();
   if (!$('home').hidden) renderHome(); else if (!$('library').hidden) renderLibrary();
-  if (!syncOn()) $('syncInfo').textContent = '';
   syncNow();
 };
 $('settings').onclose = () => { hush(); if (state === 'speaking') setState('idle'); };
@@ -1325,19 +1373,66 @@ function pickLevel(id) {
   settings.level = id;
   document.querySelector(`[name=level][value="${id}"]`).checked = true;
 }
-function paintMe() {
-  $('me').replaceChildren(avatar(me));
-  $('me').setAttribute('aria-label', `Profil: ${me.name}. Değiştir`);
+$('me').replaceChildren(avatar(me.name));
+$('me').setAttribute('aria-label', `Hesap: ${me.name}`);
+
+$('logout').onclick = async () => {
+  $('logout').disabled = true;
+  $('logout').textContent = 'Bir saniye…';
+  await Promise.race([syncNow(), new Promise((r) => { setTimeout(r, 4000); })]); // son değişiklikler gitsin
+  signOut();
+};
+$('passGo').onclick = async () => {
+  const say = (t, bad = true) => { $('passInfo').textContent = t; $('passInfo').classList.toggle('warn', bad); };
+  if ($('passNew').value.length < 6) return say('Yeni şifre en az 6 karakter olsun.');
+  $('passGo').disabled = true;
+  try {
+    await newPassword($('passOld').value, $('passNew').value);
+    $('passOld').value = $('passNew').value = '';
+    say('Şifren değişti. Öbür cihazlarında yeni şifreyle giriş yap.', false);
+  } catch (e) { say(e.code === 'INVALID_LOGIN_CREDENTIALS' ? 'Şimdiki şifre yanlış.' : errorText(e)); } finally { $('passGo').disabled = false; }
+};
+
+/* Yönetici: davet ve üyeler */
+$('invite').onclick = async () => {
+  $('invite').disabled = true;
+  try {
+    const url = `${location.origin}${location.pathname}#davet=${await cloud.invite()}`;
+    const share = navigator.share && matchMedia('(pointer: coarse)').matches;
+    const row = el('div'), link = el('input'), b = el('button', 'pill', share ? 'Paylaş' : 'Kopyala');
+    link.value = url;
+    link.readOnly = true;
+    link.setAttribute('aria-label', 'Davet bağlantısı');
+    b.type = 'button';
+    b.onclick = async () => {
+      try {
+        if (share) await navigator.share({ title: 'Talk2Me', text: 'Talk2Me ile İngilizce pratik yapmaya davetlisin.', url });
+        else { await navigator.clipboard.writeText(url); b.textContent = 'Kopyalandı'; }
+      } catch { link.select(); }
+    };
+    row.append(link, b);
+    $('inviteBox').replaceChildren(row, el('p', 'muted', 'Tek kişiliktir, 7 gün geçerlidir. Açan kişi kullanıcı adı ve şifre seçip hemen başlar.'));
+  } catch (e) { $('inviteBox').replaceChildren(el('p', 'warn', errorText(e))); } finally { $('invite').disabled = false; }
+};
+async function paintMembers() {
+  let list;
+  try { list = await cloud.members(); } catch (e) { return $('members').replaceChildren(el('p', 'muted', errorText(e))); }
+  $('members').replaceChildren(...(list.length > 1 ? list : []).map((m) => {
+    const row = el('div'), b = el('button', 'link', 'Çıkar');
+    row.append(el('span', '', m.slug === me.slug ? `${m.name} (sen)` : m.name));
+    if (m.slug === me.slug) return row;
+    b.type = 'button';
+    b.onclick = async () => {
+      if (!confirm(`“${m.name}” çıkarılsın mı? Sohbet edemez ve kayıtlarına ulaşamaz. Anahtar cihazında kalmış olabilir; tamamen kapatmak için ortak anahtarı da yenile.`)) return;
+      b.disabled = true;
+      await cloud.removeMember(m.slug).catch((e) => alert(errorText(e)));
+      paintMembers();
+    };
+    row.append(b);
+    return row;
+  }));
+  if (list.length > 1) $('members').append(el('p', 'muted', 'Şifresini unutan olursa: Firebase konsolunda Authentication > Users’tan hesabını sil, yeni davet gönder. Aynı kullanıcı adını açınca kayıtları geri gelir.'));
 }
-$('dropPin').onclick = async () => {
-  await updatePerson(me, { pin: '' });
-  $('dropPin').hidden = true;
-  $('myPin').placeholder = 'Şifre kaldırıldı';
-};
-$('dropMe').onclick = () => {
-  if (confirm(`“${me.name}” profili bu cihazdan silinsin mi? Anahtarı, okudukları, defterleri ve sohbetleri de silinir. Geri alınamaz.`)) removePerson(me);
-};
-$('me').onclick = $('whoLink').onclick = switchPerson;
 $('rate').oninput = showRate;
 $('testVoice').onclick = () => speak("Hey! So, what have you been up to lately?", { voice: $('voice').value, rate: Number($('rate').value) });
 if (synth) synth.onvoiceschanged = () => { if ($('settings').open) fillVoices(); };
@@ -1362,7 +1457,7 @@ $('brand').onclick = leave;
 $('navRead').onclick = $('allLessons').onclick = openLibrary;
 $('resumeLesson').onclick = () => { const l = myLessons().find((x) => !isComplete(x)); if (l) openLesson(l); };
 $('resume').onclick = async () => {
-  if (!settings.key) return openSettings();
+  if (needKey()) return;
   const s = store.get('current', null), id = s?.lessonId;
   if (!s) return;
   stopAll();
@@ -1404,7 +1499,6 @@ $('typeForm').onsubmit = (e) => {
 };
 
 applyText();
-paintMe();
 renderHome();
 syncNow();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); // desteklenmezse uygulama çevrimiçi çalışır

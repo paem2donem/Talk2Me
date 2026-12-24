@@ -88,6 +88,9 @@ export class LiveError extends Error {
   constructor(code, reason) { super([code || '', reason].filter(Boolean).join(' · ')); this.code = code; }
 }
 
+// Günlük kota doldu ya da bu modelde sorun var; öbür modelin kotası ayrıdır.
+const modelDown = (e) => /quota|exhausted|billing/i.test(e.message) || ([1008, 1011].includes(e.code) && !/api key/i.test(e.message));
+
 export const setupMessage = ({ model, bare }, { system, voice }) => ({ setup: {
   model: `models/${model}`,
   generationConfig: {
@@ -160,7 +163,9 @@ export function openLive(opts) {
     open.onmessage = (e) => { if (!closed) receive(parse(e.data)); };
     open.onclose = (e) => {
       const err = new LiveError(e.code, e.reason);
-      if (e.code === 1007 && plan < PLANS.length - 1) { plan++; err.again = true; } // ayar reddedildi: sonrakiyle hemen dene
+      // Ayar reddedildiyse sıradaki ayarla, modelin kotası dolduysa öbür modelle hemen devam.
+      const next = e.code === 1007 ? plan + 1 : modelDown(err) ? PLANS.findIndex((p) => p.model !== PLANS[0].model) : 0;
+      if (next > plan && next < PLANS.length) { plan = next; err.again = true; }
       shut(err);
     };
     for (const m of queue) open.send(JSON.stringify(m));

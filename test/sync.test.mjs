@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, canonical, mergeState, sumDays, syncFile, syncOnce } from '../public/sync.js';
+import { EMPTY, canonical, mergeState, sumDays, syncOnce } from '../public/sync.js';
 const st = (x) => ({ ...structuredClone(EMPTY), ...x });
 const L = (id, at, x = {}) => ({ id, at, reads: {}, done: {}, doneAt: {}, ...x });
 
@@ -24,48 +24,49 @@ test('geri alınan tik korunur', () => {
   assert.equal(m.lessons.x.done.article, false);
 });
 
-function github({ isPrivate = true, conflicts = 0 } = {}) {
-  const files = {}; let n = 0, puts = 0;
-  globalThis.fetch = async (url, o) => {
-    const json = (status, x) => new Response(JSON.stringify(x), { status });
-    if (o.headers.Authorization !== 'Bearer ok') return json(401, {});
-    if (!url.includes('/contents/')) return json(200, { private: isPrivate });
-    const name = url.split('/contents/')[1], file = files[name];
-    if (o.method === 'PUT') {
-      const b = JSON.parse(o.body);
-      if (conflicts-- > 0 || b.sha !== (file ? file.sha : undefined)) return json(409, {});
-      files[name] = { sha: `s${++n}`, content: b.content }; puts++;
-      return json(200, {});
-    }
-    return file ? json(200, file) : json(404, {});
-  };
-  return { puts: () => puts, files };
+test('tercihlerde son kaydedilen geçerli', () => {
+  const a = st({ prefs: { at: 5, me: 'C1' } }), b = st({ prefs: { at: 9, me: 'B1' } });
+  assert.equal(mergeState(a, b).prefs.me, 'B1');
+  assert.equal(mergeState(b, a).prefs.me, 'B1');
+  assert.equal(mergeState(st({}), a).prefs.me, 'C1');
+});
+
+// Bulut yerine bellekteki tek kayıt. conflicts: ilk kaç yazmada araya öbür cihaz girsin.
+function cloud(conflicts = 0) {
+  let doc = null, n = 0;
+  const c = { puts: 0, load: async () => structuredClone(doc), save: async (state, tag) => {
+    if (conflicts-- > 0 || tag !== doc?.tag) return false;
+    doc = { state: structuredClone(state), tag: `t${++n}` }; c.puts++;
+    return true;
+  } };
+  return c;
 }
-const dev = (s, repo = 'u/d', token = 'ok', name = 'Deniz') => { const d = { s, sync: () => syncOnce({ repo, token, file: syncFile(name), read: () => d.s, write: (x) => { d.s = x; } }) }; return d; };
+const dev = (c, s) => { const d = { s, sync: () => syncOnce({ load: c.load, save: c.save, read: () => d.s, write: (x) => { d.s = x; } }) }; return d; };
 
 test('iki cihaz aynı sonuca ulaşır, boş yere yazmaz', async () => {
-  const g = github({ conflicts: 1 });
-  const pc = dev(st({ mistakes: [{ wrong: 'I go', right: 'I went – düzeltme ğüş', why: 'x', at: 1 }], lessons: { 'r-a': L('r-a', 1, { done: { article: true }, doneAt: { article: 1 } }) } }));
-  const tel = dev(st({ lessons: { 'g-2': L('g-2', 2, { title: 'T' }) } }));
+  const c = cloud(1);
+  const pc = dev(c, st({ mistakes: [{ wrong: 'I go', right: 'I went – düzeltme ğüş', why: 'x', at: 1 }], lessons: { 'r-a': L('r-a', 1, { done: { article: true }, doneAt: { article: 1 } }) } }));
+  const tel = dev(c, st({ lessons: { 'g-2': L('g-2', 2, { title: 'T' }) } }));
   await pc.sync(); await tel.sync(); await pc.sync();
   assert.equal(canonical(pc.s), canonical(tel.s));
   assert.deepEqual(Object.keys(pc.s.lessons).sort(), ['g-2', 'r-a']);
   assert.equal(tel.s.mistakes[0].right, 'I went – düzeltme ğüş');
-  const before = g.puts();
+  const before = c.puts;
   await pc.sync(); await tel.sync();
-  assert.equal(g.puts(), before);
+  assert.equal(c.puts, before);
 });
-test('aynı depoyu kullanan iki kişinin kayıtları karışmaz', async () => {
-  const g = github(), one = (id) => st({ lessons: { [id]: L(id, 1, { done: { article: true }, doneAt: { article: 1 } }) } });
-  const a = dev(one('r-a'), 'u/d', 'ok', 'Işıl Çağ'), b = dev(one('r-b'), 'u/d', 'ok', 'Deniz');
-  await a.sync(); await b.sync(); await a.sync();
-  assert.deepEqual(Object.keys(g.files).sort(), ['talk2me-deniz.json', 'talk2me-isilcag.json']);
-  assert.deepEqual([Object.keys(a.s.lessons), Object.keys(b.s.lessons)], [['r-a'], ['r-b']]);
+test('beklerken değişen kayıt ezilmez', async () => {
+  const c = cloud(), pc = dev(c, st({ words: [{ w: 'a', at: 1 }] }));
+  const save = c.save;
+  c.save = async (...x) => { pc.s = st({ words: [{ w: 'b', at: 2 }, ...pc.s.words] }); return save(...x); };
+  await pc.sync();
+  assert.deepEqual(pc.s.words.map((x) => x.w), ['b', 'a']);
 });
-test('herkese açık depo ve kötü anahtar reddedilir', async () => {
-  const g = github({ isPrivate: false });
-  await assert.rejects(dev(st({}), 'u/acik').sync(), /herkese açık/);
-  await assert.rejects(dev(st({}), 'u/d', 'kotu').sync(), /geçersiz/);
-  await assert.rejects(dev(st({}), '../x').sync(), /biçiminde/);
-  assert.equal(g.puts(), 0);
+test('sürekli çakışma ve yeni sürümün kaydı hata verir, yerel kayıt durur', async () => {
+  const pc = dev(cloud(9), st({ words: [{ w: 'a', at: 1 }] }));
+  await assert.rejects(pc.sync(), /çakıştı/);
+  const c = cloud();
+  await c.save({ ...EMPTY, v: 2 });
+  await assert.rejects(dev(c, st({})).sync(), /eski/);
+  assert.equal(pc.s.words.length, 1);
 });

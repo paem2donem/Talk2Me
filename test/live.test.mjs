@@ -100,6 +100,28 @@ test('ayar ya da model reddedilirse sıradaki denenir, hepsi olmazsa bildirilir'
   c.close();
 });
 
+test('kota sohbetin ortasında dolarsa öbür model hemen denenir', async () => {
+  const tried = [], closes = [];
+  let answer = 'ok';
+  const socks = fakeSockets((s) => { tried.push(s.model.slice(7)); return answer; });
+  const open = async () => { const n = socks.length; openLive({ ...opts, on: { ...listen().on, close: (e) => closes.push([e.code, !!e.again]) } }); await until(() => socks[n]?.sent.length); await new Promise((r) => { setTimeout(r, 20); }); };
+  await open();
+  socks[0].onclose({ code: 1006, reason: '' }); // internet koptu: modelle ilgisi yok
+  await open();
+  socks[1].onclose({ code: 1011, reason: 'You exceeded your current quota, please check your plan and billing details.' });
+  await open();
+  socks[2].onclose({ code: 1011, reason: 'You exceeded your current quota' }); // ikisi de doldu
+  answer = 1011;
+  await open();
+  assert.deepEqual(tried, ['gemini-live-1', 'gemini-live-1', 'gemini-4-live', 'gemini-4-live']);
+  assert.deepEqual(closes, [[1006, false], [1011, true], [1011, false], [1011, false]]);
+  answer = 'ok';
+  await open();
+  assert.equal(tried.at(-1), 'gemini-live-1', 'sonra yeniden baştan');
+  socks.at(-1).onclose({ code: 1008, reason: 'API key expired' });
+  assert.deepEqual(closes.at(-1), [1008, false]);
+});
+
 test('kurulum iletisi', () => {
   const s = setupMessage({ model: 'm' }, opts).setup;
   assert.equal(s.model, 'models/m');
