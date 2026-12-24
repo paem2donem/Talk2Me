@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, canonical, mergeState, sumDays, syncOnce } from '../public/sync.js';
+import { EMPTY, canonical, mergeState, sumDays, syncFile, syncOnce } from '../public/sync.js';
 const st = (x) => ({ ...structuredClone(EMPTY), ...x });
 const L = (id, at, x = {}) => ({ id, at, reads: {}, done: {}, doneAt: {}, ...x });
 
@@ -25,22 +25,23 @@ test('geri alınan tik korunur', () => {
 });
 
 function github({ isPrivate = true, conflicts = 0 } = {}) {
-  let file = null, n = 0, puts = 0;
+  const files = {}; let n = 0, puts = 0;
   globalThis.fetch = async (url, o) => {
     const json = (status, x) => new Response(JSON.stringify(x), { status });
     if (o.headers.Authorization !== 'Bearer ok') return json(401, {});
     if (!url.includes('/contents/')) return json(200, { private: isPrivate });
+    const name = url.split('/contents/')[1], file = files[name];
     if (o.method === 'PUT') {
       const b = JSON.parse(o.body);
       if (conflicts-- > 0 || b.sha !== (file ? file.sha : undefined)) return json(409, {});
-      file = { sha: `s${++n}`, content: b.content }; puts++;
+      files[name] = { sha: `s${++n}`, content: b.content }; puts++;
       return json(200, {});
     }
     return file ? json(200, file) : json(404, {});
   };
-  return { puts: () => puts };
+  return { puts: () => puts, files };
 }
-const dev = (s, repo = 'u/d', token = 'ok') => { const d = { s, sync: () => syncOnce({ repo, token, read: () => d.s, write: (x) => { d.s = x; } }) }; return d; };
+const dev = (s, repo = 'u/d', token = 'ok', name = 'Deniz') => { const d = { s, sync: () => syncOnce({ repo, token, file: syncFile(name), read: () => d.s, write: (x) => { d.s = x; } }) }; return d; };
 
 test('iki cihaz aynı sonuca ulaşır, boş yere yazmaz', async () => {
   const g = github({ conflicts: 1 });
@@ -53,6 +54,13 @@ test('iki cihaz aynı sonuca ulaşır, boş yere yazmaz', async () => {
   const before = g.puts();
   await pc.sync(); await tel.sync();
   assert.equal(g.puts(), before);
+});
+test('aynı depoyu kullanan iki kişinin kayıtları karışmaz', async () => {
+  const g = github(), one = (id) => st({ lessons: { [id]: L(id, 1, { done: { article: true }, doneAt: { article: 1 } }) } });
+  const a = dev(one('r-a'), 'u/d', 'ok', 'Işıl Çağ'), b = dev(one('r-b'), 'u/d', 'ok', 'Deniz');
+  await a.sync(); await b.sync(); await a.sync();
+  assert.deepEqual(Object.keys(g.files).sort(), ['talk2me-deniz.json', 'talk2me-isilcag.json']);
+  assert.deepEqual([Object.keys(a.s.lessons), Object.keys(b.s.lessons)], [['r-a'], ['r-b']]);
 });
 test('herkese açık depo ve kötü anahtar reddedilir', async () => {
   const g = github({ isPrivate: false });

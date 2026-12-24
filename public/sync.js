@@ -1,7 +1,8 @@
-// Cihazlar arası eşitleme: kullanıcının GİZLİ GitHub deposundaki tek bir dosya üzerinden.
+// Cihazlar arası eşitleme: kullanıcının GİZLİ GitHub deposundaki, profiline ait dosya üzerinden.
 // Birleştirme kayıpsızdır; iki cihaz aynı anda değiştirse de sonuç aynıdır.
 
-const FILE = 'talk2me.json';
+// Aynı depoyu iki kişi kullansa bile kayıtlar karışmasın diye her profilin dosyası ayrıdır.
+export const syncFile = (name) => `talk2me-${name.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[^\p{L}\p{N}]+/gu, '')}.json`;
 export const EMPTY = { v: 1, days: {}, mistakes: [], words: [], titles: [], deleted: {}, lessons: {} };
 export const LIST_KEYS = { mistakes: 'right', words: 'w', titles: 't' };
 const CAPS = { mistakes: 50, words: 40, titles: 80 };
@@ -67,10 +68,11 @@ const decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replac
 const checked = new Set(); // gizli olduğu doğrulanan depolar
 
 // read(): bu cihazın durumu. write(state): birleşmiş durumu bu cihaza yazar.
-export async function syncOnce({ repo, token, read, write }) {
+export async function syncOnce({ repo, token, file, read, write }) {
+  const path = `/contents/${encodeURIComponent(file)}`;
   if (!/^[\w-]+\/(?!\.\.?$)[\w.-]+$/.test(repo)) throw new SyncError('Depo adı “kullanıcı/depo” biçiminde olmalı.');
-  const api = async (path, opt = {}) => {
-    const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+  const api = async (at, opt = {}) => {
+    const res = await fetch(`https://api.github.com/repos/${repo}${at}`, {
       cache: 'no-store', ...opt,
       headers: { Accept: 'application/vnd.github+json', ...opt.headers, Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
     });
@@ -84,18 +86,18 @@ export async function syncOnce({ repo, token, read, write }) {
     checked.add(repo + token);
   }
   for (let i = 0; i < 4; i++) {
-    const res = await api(`/contents/${FILE}`);
+    const res = await api(path);
     let remote = null, sha;
     if (res.ok) {
       const f = await res.json();
       sha = f.sha;
-      const text = f.content ? decode(f.content) : await (await api(`/contents/${FILE}`, { headers: { Accept: 'application/vnd.github.raw+json' } })).text();
+      const text = f.content ? decode(f.content) : await (await api(path, { headers: { Accept: 'application/vnd.github.raw+json' } })).text();
       remote = JSON.parse(text);
       if (remote.v !== 1) throw new SyncError('Bu cihazdaki uygulama eski. Kapatıp yeniden aç.');
     } else if (res.status !== 404) throw new SyncError(`GitHub yanıt vermedi (${res.status}).`);
     const merged = mergeState(read(), remote ?? EMPTY);
     if (!remote || canonical(merged) !== canonical(remote)) {
-      const put = await api(`/contents/${FILE}`, { method: 'PUT', body: JSON.stringify({ message: 'Talk2Me sync', content: encode(canonical(merged)), sha }) });
+      const put = await api(path, { method: 'PUT', body: JSON.stringify({ message: 'Talk2Me sync', content: encode(canonical(merged)), sha }) });
       if (put.status === 409 || put.status === 422) continue; // öbür cihaz araya girdi: yeniden oku
       if (!put.ok) throw new SyncError('Yazma izni yok. Anahtarda “Contents: Read and write” seçili olmalı.');
     }

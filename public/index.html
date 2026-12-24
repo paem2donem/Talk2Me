@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-view="home">
+<body data-view="who">
 <svg hidden aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
@@ -44,6 +44,7 @@
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3.5h6M10.5 3.5v6l-5 8.6a1.6 1.6 0 0 0 1.4 2.4h10.2a1.6 1.6 0 0 0 1.4-2.4l-5-8.6v-6M8 15h8"/></symbol>
   <symbol id="i-column" viewBox="0 0 24 24"><path d="M4 20.5h16M5.5 17.5h13M12 3.5L4 8h16zM7 8v9.5M12 8v9.5M17 8v9.5"/></symbol>
   <symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12 12.5a1.5 1.5 0 0 1 1.5-1.5c1.5 0 2.5 1.2 2.5 2.7 0 2-1.7 3.5-3.9 3.5-2.8 0-4.9-2.2-4.9-5C7.2 8.8 9.7 6.3 13 6.3c3.9 0 6.7 3 6.7 6.9 0 2.9-1.5 5.3-3.7 6.8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5.5 18.5C4 11 9 5 19.5 4.5 20 14 14.5 20 7.5 18.8M4.5 20.5c2-4.5 5-7.5 9.5-10"/></symbol>
 </svg>
 
@@ -57,9 +58,34 @@
   <button id="toggleText" class="pill" aria-pressed="true" hidden></button>
   <button id="navRead"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Okuma</span></button>
   <button id="openSettings" class="icon" aria-label="Ayarlar"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
+  <button id="me" class="icon"></button>
 </header>
 
-<main id="home">
+<main id="who" hidden>
+  <section id="pick" hidden>
+    <h1>Kim çalışıyor?</h1>
+    <div id="people"></div>
+    <p class="muted">Herkesin anahtarı, seviyesi, okuduğu metinler ve sohbetleri ayrıdır.</p>
+  </section>
+  <form id="pinForm" class="panel" hidden>
+    <h1 id="pinTitle"></h1>
+    <label>Şifren <input id="pin" type="password" autocomplete="off" required></label>
+    <p id="pinError" class="warn" role="alert"></p>
+    <div class="actions"><button id="pinBack" type="button" class="pill">Geri</button><button class="primary">Aç</button></div>
+  </form>
+  <form id="personForm" class="panel" hidden>
+    <h1 id="personTitle"></h1>
+    <p id="personIntro" class="muted"></p>
+    <label>Ad <input id="personName" maxlength="20" autocomplete="off"></label>
+    <fieldset class="levels"><legend>İngilizce seviyesi</legend><div id="personLevel"></div></fieldset>
+    <label>Şifre <input id="personPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="İsteğe bağlı, 4–8 rakam"></label>
+    <p class="muted">Cihazı paylaşıyorsanız başkası bu profili açamaz. Basit bir kilittir, kayıtları şifrelemez.</p>
+    <p id="personError" class="warn" role="alert"></p>
+    <div class="actions"><button id="personBack" type="button" class="pill">Geri</button><button class="primary">Başla</button></div>
+  </form>
+</main>
+
+<main id="home" hidden>
   <div class="hero">
     <div>
       <p id="today" class="eyebrow"></p>
@@ -121,7 +147,7 @@
 
 <main id="library" hidden>
   <fieldset class="choices"><legend>Kategori</legend><div id="fCat"></div></fieldset>
-  <fieldset class="choices seg"><legend>Zorluk</legend><div id="fLevel"></div></fieldset>
+  <fieldset class="choices seg"><legend>Seviye</legend><div id="fLevel"></div></fieldset>
   <div id="shelves"></div>
   <section class="panel maker">
     <div>
@@ -148,9 +174,20 @@
 <dialog id="settings">
   <h2>Ayarlar</h2>
   <section>
+    <label>Ad <input id="myName" maxlength="20" autocomplete="off"></label>
+    <label>İngilizce seviyem <select id="myLevel"></select></label>
+    <label>Profil şifresi <input id="myPin" type="password" inputmode="numeric" autocomplete="new-password"></label>
+    <p id="settingsError" class="warn" role="alert"></p>
+    <div class="tools">
+      <button id="whoLink" class="link" type="button">Profil değiştir veya ekle</button>
+      <button id="dropPin" class="link" type="button">Şifreyi kaldır</button>
+      <button id="dropMe" class="link" type="button">Bu profili sil</button>
+    </div>
+  </section>
+  <section>
     <label>Gemini API anahtarı
       <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
-    <p class="muted"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ücretsiz anahtar al</a>. Anahtar yalnızca bu cihazda saklanır. Ücretsiz katmanda Google, konuşma içeriğini ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma.</p>
+    <p class="muted"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ücretsiz anahtar al</a>. Anahtar yalnızca bu cihazda ve bu profilde saklanır. Herkes kendi Google hesabıyla kendi anahtarını alırsa ücretsiz kotanız bölünmez. Ücretsiz katmanda Google, konuşma içeriğini ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma.</p>
   </section>
   <section>
     <label>Ses <select id="voice"></select></label>
@@ -168,6 +205,7 @@
     <label>Gizli depo <input id="syncRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kullanici/talk2me-data"></label>
     <label>Eşitleme anahtarı <input id="syncToken" type="password" autocomplete="off" spellcheck="false"></label>
     <p class="muted"><a href="https://github.com/settings/personal-access-tokens/new?name=Talk2Me&amp;contents=write" target="_blank" rel="noopener noreferrer">GitHub’da anahtar oluştur</a>. “Only select repositories” ile yalnızca bu depoyu seç, “Contents” iznini “Read and write” yap. Her cihaz için ayrı anahtar oluşturabilirsin.</p>
+    <p class="muted">Bu profilin dosyası: <b id="syncFile"></b>. Öbür cihazda da profil adı aynı olmalı.</p>
   </details>
   <div class="actions">
     <button class="pill" data-close>Vazgeç</button>

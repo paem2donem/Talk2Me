@@ -1,9 +1,9 @@
 // content/*.txt → public/lessons/*.json   Çalıştır: node tools/build-lessons.mjs
 // Biçim: "@ kategori | sıra | görsel açıklaması", sonra her ders için
-//   "# zorluk [kimlik] | başlık", paragraflar, "= kelime | tür | ipa | tanım | tr | örnek" ×6,
+//   "# sıra [kimlik] | başlık" (sıra 4–10, kolaydan zora; levelOf ile seviyeye çevrilir ve kimliğin parçasıdır), paragraflar, "= kelime | tür | ipa | tanım | tr | örnek" ×6,
 //   "?" anlama ×3, "!" tartışma ×4, "*" ileri tartışma ×4.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
-import { CATS, LEVELS, knownWords } from '../public/logic.js';
+import { CATS, LEVELS, levelOf, knownWords } from '../public/logic.js';
 
 const root = new URL('../', import.meta.url);
 const POS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pv: 'phrasal verb', phr: 'phrase', prep: 'preposition', conj: 'conjunction' };
@@ -22,8 +22,8 @@ export function build() {
       if (!line) continue;
       if (line[0] === '@') { let alt; [cat, order, alt] = rest.split(' | '); pics[pic] = alt; continue; }
       if (line[0] === '#') {
-        const [, level, id, title] = rest.match(/^(\d+)(?: (r-[\w-]+))? \| (.+)$/) ?? [];
-        l = { id: id ?? `r-${pic}-${level}`, cat, level: Number(level), title, pic, order: Number(order), article: [], vocabulary: [], questions: [], discussion: [], further: [] };
+        const [, n, id, title] = rest.match(/^(\d+)(?: (r-[\w-]+))? \| (.+)$/) ?? [];
+        l = { id: id ?? `r-${pic}-${n}`, cat, n: Number(n), level: levelOf(n), title, pic, order: Number(order), article: [], vocabulary: [], questions: [], discussion: [], further: [] };
         lessons.push(l);
       } else if (line[0] === '=') {
         const v = rest.split(' | ');
@@ -35,7 +35,7 @@ export function build() {
     }
   }
   for (const l of lessons) {
-    const text = l.article.join(' '), at = `${l.pic} ${l.level}`, bad = (m) => errors.push(`${at}: ${m}`);
+    const text = l.article.join(' '), at = `${l.pic} ${l.n}`, bad = (m) => errors.push(`${at}: ${m}`);
     const [min, max] = LEVELS[l.level]?.guide.match(/(\d+)-(\d+) words/).slice(1).map(Number) ?? [0, 0];
     l.words = words(text);
     if (!CATS[l.cat]) bad(`kategori ${l.cat}`);
@@ -55,8 +55,11 @@ export function build() {
   const ids = new Set(lessons.map((l) => l.id));
   if (ids.size !== lessons.length) errors.push('kimlik tekrarı');
   const cats = Object.keys(CATS);
-  lessons.sort((a, b) => a.level - b.level || a.order - b.order || cats.indexOf(a.cat) - cats.indexOf(b.cat));
-  const files = { 'index.json': `{"pics":${JSON.stringify(pics)},\n"lessons":[\n${lessons.map(({ id, cat, level, title, pic, words }) => JSON.stringify({ id, cat, level, title, pic, words })).join(',\n')}\n]}\n` };
+  lessons.sort((a, b) => a.n - b.n || a.order - b.order || cats.indexOf(a.cat) - cats.indexOf(b.cat));
+  // Aynı seviyede aynı görseli kullanan ikinci ders listede yakın çekimle gösterilir.
+  const used = new Set();
+  for (const l of lessons) { const k = `${l.level} ${l.pic}`; if (used.has(k)) l.close = true; used.add(k); }
+  const files = { 'index.json': `{"pics":${JSON.stringify(pics)},\n"lessons":[\n${lessons.map(({ id, cat, level, title, pic, words, close }) => JSON.stringify({ id, cat, level, title, pic, words, close })).join(',\n')}\n]}\n` };
   for (const c of cats) {
     files[`${c}.json`] = `{\n${lessons.filter((l) => l.cat === c).map(({ id, article, vocabulary, questions, discussion, further }) =>
       `${JSON.stringify(id)}:${JSON.stringify({ article, vocabulary, questions, discussion, further })}`).join(',\n')}\n}\n`;
@@ -68,7 +71,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\',
   const { errors, notes, lessons, files } = build();
   mkdirSync(new URL('public/lessons/', root), { recursive: true });
   for (const [name, text] of Object.entries(files)) writeFileSync(new URL(`public/lessons/${name}`, root), text);
-  const table = Object.keys(CATS).map((c) => `${c.padEnd(9)}${Object.keys(LEVELS).map((n) => String(lessons.filter((l) => l.cat === c && l.level === Number(n)).length).padStart(4)).join('')}`);
+  const table = Object.keys(CATS).map((c) => `${c.padEnd(9)}${Object.keys(LEVELS).map((n) => String(lessons.filter((l) => l.cat === c && l.level === n).length).padStart(4)).join('')}`);
   console.log(`${' '.repeat(9)}${Object.keys(LEVELS).map((n) => n.padStart(4)).join('')}\n${table.join('\n')}\nToplam ${lessons.length} ders`);
   if (notes.length) console.log(`Bak:\n  ${notes.join('\n  ')}`);
   if (errors.length) { console.error(`HATA:\n  ${errors.join('\n  ')}`); process.exitCode = 1; }

@@ -1,38 +1,24 @@
 import {
-  FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, STEPS, systemPrompt, reportPrompt, HINT_PROMPT, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
+  FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, STEPS, systemPrompt, reportPrompt, hintPrompt, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
   LESSON_SCHEMA, READ_SCHEMA, lessonPrompt, readPrompt, markWords, knownWords, splitParagraphs,
-  doneCount, isComplete, upsertLesson, slim, isReady, dailyPick, CATS, CATEGORIES, LEVELS,
+  doneCount, isComplete, upsertLesson, slim, isReady, dailyPick, CATS, CATEGORIES, LEVELS, levelOf,
   partialString, readyLength, sseParser, splitSentences, encodeWav, dayKey, streak,
 } from './logic.js';
-import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncOnce, SyncError } from './sync.js';
+import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncFile, syncOnce, SyncError } from './sync.js';
+import { $, el, icon, face } from './dom.js';
+import { me, prefix, avatar, switchPerson, updatePerson, removePerson, nameProblem, pinProblem } from './profile.js';
 
-const $ = (id) => document.getElementById(id);
-const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-};
-const icon = (name) => {
-  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
-  s.setAttribute('class', 'i');
-  s.setAttribute('aria-hidden', 'true');
-  u.setAttribute('href', `#i-${name}`);
-  s.append(u);
-  return s;
-};
-// Düğme veya satır içeriği: simge ve isteğe bağlı yazı.
-const face = (node, name, text) => {
-  node.replaceChildren(icon(name), ...(text ? [el('span', '', text)] : []));
-  return node;
-};
+const ns = prefix(me); // bu profilin kayıt adlarının başı
 const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem('t2m.' + k)) ?? d; } catch { return d; } },
-  set(k, v) { localStorage.setItem('t2m.' + k, JSON.stringify(v)); if (k in EMPTY && k !== 'v') queueSync(); },
-  del(k) { localStorage.removeItem('t2m.' + k); },
+  get(k, d) { try { return JSON.parse(localStorage.getItem(ns + k)) ?? d; } catch { return d; } },
+  set(k, v) { localStorage.setItem(ns + k, JSON.stringify(v)); if (k in EMPTY && k !== 'v') queueSync(); },
+  del(k) { localStorage.removeItem(ns + k); },
 };
 
-const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', speed: 'fast', showText: true, cat: '', level: 7, syncRepo: '', syncToken: '', ...store.get('settings', {}) };
+const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', speed: 'fast', showText: true, cat: '', me: '', level: '', syncRepo: '', syncToken: '', ...store.get('settings', {}) };
+// me: kişinin seviyesi (sohbet ve düzeltmeler). level: kitaplıktaki seçim, '' hepsi.
+if (settings.level) settings.level = levelOf(settings.level);
+settings.me = levelOf(settings.me) || settings.level || 'B2';
 let syncTimer = 0, syncing = false, again = false, applying = false; // eşitleme durumu
 
 // Eski kayıt biçimlerini eşitlenebilir hâle getirir.
@@ -311,7 +297,7 @@ async function runTurn(s, part, seconds) {
   try {
     const recurring = store.get('mistakes', []).slice(0, 8).map((m) => `"${m.wrong}" → "${m.right}"`);
     const out = await gemini({
-      system: systemPrompt({ ...s, explain: settings.explain, recurring }),
+      system: systemPrompt({ ...s, explain: settings.explain, level: settings.me, recurring }),
       contents: part ? [...history(s), { role: 'user', parts: [part] }] : history(s),
       schema: TURN_SCHEMA, signal: ctrl.signal,
       models: settings.speed === 'fast' ? FAST_MODELS : SMART_MODELS,
@@ -453,7 +439,7 @@ async function hint() {
   const ctrl = abort = new AbortController();
   try {
     const out = await gemini({
-      system: HINT_PROMPT, models: FAST_MODELS, schema: HINT_SCHEMA, signal: ctrl.signal,
+      system: hintPrompt(settings.me), models: FAST_MODELS, schema: HINT_SCHEMA, signal: ctrl.signal,
       contents: [{ role: 'user', parts: [{ text: transcriptText(s) }] }],
     });
     if (session !== s) return;
@@ -481,7 +467,7 @@ async function finish() {
   const ctrl = abort = new AbortController();
   try {
     const r = await gemini({
-      system: reportPrompt({ mode: s.mode, explain: settings.explain }), schema: REPORT_SCHEMA, signal: ctrl.signal,
+      system: reportPrompt({ mode: s.mode, explain: settings.explain, level: settings.me }), schema: REPORT_SCHEMA, signal: ctrl.signal,
       contents: [{ role: 'user', parts: [{ text: transcriptText(s) }] }],
     });
     if (session !== s) return;
@@ -576,7 +562,7 @@ function picture(l, large) {
   return i;
 }
 
-const levelText = (l) => (l.level ? `Zorluk ${l.level} · ${LEVELS[l.level].cefr}` : '');
+const levelText = (l) => LEVELS[levelOf(l.level)]?.name ?? '';
 
 async function openLesson(l) {
   stopAll();
@@ -600,6 +586,7 @@ async function openLesson(l) {
 function lessonCard(l, cls = '') {
   const w = el('article', `tile ${cls}`), b = el('button'), ph = el('span', 'ph'), info = el('span', 'info'), n = doneCount(l);
   ph.append(picture(l, cls === 'big'));
+  ph.classList.toggle('close', !!l.close);
   if (n) { const p = el('span', 'progress'); p.style.setProperty('--n', n); ph.append(p); }
   const name = el('strong', '', l.title), state = isComplete(l) ? 'Tamamlandı' : n ? `${n}/5 bölüm` : l.words ? `${l.words} kelime` : '';
   name.lang = 'en';
@@ -634,17 +621,17 @@ function choices(box, name, items, value, pick) {
   }));
 }
 choices($('fCat'), 'cat', [['', 'Hepsi'], ...CATEGORIES.map((c) => [c, c])], settings.cat, (v) => { settings.cat = v; });
-choices($('fLevel'), 'level', [['', 'Hepsi'], ...Object.entries(LEVELS).map(([n, { cefr }]) => [n, n, cefr])], settings.level, (v) => { settings.level = v && Number(v); });
-const makeLevel = () => settings.level || 7;
+choices($('fLevel'), 'level', [['', 'Hepsi'], ...Object.entries(LEVELS).map(([id, { name }]) => [id, name])], settings.level, (v) => { settings.level = v; });
+const makeLevel = () => settings.level || settings.me;
 $('makeLesson').onclick = () => { if (settings.key) newLesson(settings.cat); else openSettings(); };
 
 async function renderLibrary() {
   show('library', 'Okuma');
-  $('makeInfo').textContent = `Yapay zekâya yeni ders yazdır: ${settings.cat || 'sürpriz konu'}, zorluk ${makeLevel()} (${LEVELS[makeLevel()].cefr}).`;
+  $('makeInfo').textContent = `Yapay zekâya yeni ders yazdır: ${settings.cat || 'sürpriz konu'}, ${LEVELS[makeLevel()].name} seviyesi.`;
   let all = [], problem = '';
   try { all = await readyLessons(); } catch { problem = 'Hazır dersler yüklenemedi. İnternetini kontrol et.'; }
   if ($('library').hidden) return;
-  const fits = (l) => (!settings.cat || l.topic === settings.cat) && (!settings.level || l.level === settings.level);
+  const fits = (l) => (!settings.cat || l.topic === settings.cat) && (!settings.level || levelOf(l.level) === settings.level);
   const saved = myLessons(), have = new Set(saved.map((l) => l.id));
   const mine = saved.map(withMeta).filter(fits), fresh = all.filter((l) => !have.has(l.id) && fits(l));
   const root = $('shelves');
@@ -666,7 +653,7 @@ async function renderLibrary() {
     more.onclick = () => { shown += PAGE; renderLibrary(); };
     root.append(more);
   }
-  if (!fresh.length && !problem) root.append(el('p', 'muted', 'Bu seçimde okunmamış hazır ders kalmadı. Başka bir kategori veya zorluk seçebilir ya da yeni bir ders yazdırabilirsin.'));
+  if (!fresh.length && !problem) root.append(el('p', 'muted', 'Bu seçimde okunmamış hazır ders kalmadı. Başka bir kategori veya seviye seçebilir ya da yeni bir ders yazdırabilirsin.'));
   const finished = mine.filter(isComplete);
   shelf(`Tamamladıklarım (${finished.length})`, finished, true);
 }
@@ -907,7 +894,7 @@ function renderLesson(focus) {
   }
 
   const cheer = el('section', 'panel'); cheer.id = 'cheer';
-  const have = new Set([l.id, ...myLessons().map((x) => x.id)]), rest = (ready ?? []).filter((r) => r.level === (l.level ?? makeLevel()) && !have.has(r.id));
+  const have = new Set([l.id, ...myLessons().map((x) => x.id)]), rest = (ready ?? []).filter((r) => r.level === (levelOf(l.level) || makeLevel()) && !have.has(r.id));
   const next = rest.find((r) => r.topic === l.topic) ?? rest[0], all = el('button', 'pill', 'Bütün dersler');
   all.onclick = goBack;
   cheer.append(el('h2', '', 'Dersi tamamladın'), el('p', 'muted', 'Bu metin artık “Tamamladıklarım” bölümünde. Sırada bu var:'), ...(next ? [lessonCard(next, 'row')] : []), all);
@@ -972,7 +959,7 @@ async function syncNow() {
   info('Eşitleniyor…');
   try {
     await readyLessons();
-    await syncOnce({ repo: settings.syncRepo, token: settings.syncToken, read: packState, write: applyState });
+    await syncOnce({ repo: settings.syncRepo, token: settings.syncToken, file: syncFile(me.name), read: packState, write: applyState });
     info(`Eşitlendi · ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
   } catch (e) {
     info(e instanceof SyncError ? e.message : 'Eşitlenemedi. İnternet gelince yeniden denenecek.', true);
@@ -1015,7 +1002,7 @@ function renderHome() {
   renderPicks();
 }
 
-// Bugünün okumaları: kullanıcının zorluğunda, başlanmamış, her gün değişen dört ders.
+// Bugünün okumaları: seçili seviyede, başlanmamış, her gün değişen dört ders.
 async function renderPicks() {
   const all = await readyLessons().catch(() => []);
   if ($('home').hidden) return;
@@ -1056,10 +1043,17 @@ function fillVoices() {
 }
 const showRate = () => { $('rateVal').textContent = `${Number($('rate').value).toFixed(2).replace('.', ',')}×`; };
 
+$('myLevel').append(...Object.entries(LEVELS).map(([id, v]) => new Option(`${v.name} · ${v.tag}`, id)));
 function openSettings() {
   stopRecording(true);
   hush();
   if (state === 'speaking') setState('idle');
+  $('myName').value = me.name;
+  $('myLevel').value = settings.me;
+  $('myPin').value = $('settingsError').textContent = '';
+  $('myPin').placeholder = me.lock ? 'Değiştirmek için yenisini yaz' : 'İsteğe bağlı, 4–8 rakam';
+  $('dropPin').hidden = !me.lock;
+  $('syncFile').textContent = syncFile(me.name);
   $('key').value = settings.key;
   $('rate').value = settings.rate;
   $('handsfree').checked = settings.handsfree;
@@ -1071,7 +1065,12 @@ function openSettings() {
   fillVoices(); showRate();
   $('settings').showModal();
 }
-$('saveSettings').onclick = () => {
+$('saveSettings').onclick = async () => {
+  const name = $('myName').value, pin = $('myPin').value.trim(), problem = nameProblem(name, me.id) || pinProblem(pin);
+  $('settingsError').textContent = problem;
+  if (problem) return $('settingsError').scrollIntoView({ block: 'center' });
+  if (name !== me.name || pin) await updatePerson(me, { name, pin: pin || undefined });
+  if (settings.me !== $('myLevel').value) pickLevel(settings.me = $('myLevel').value);
   Object.assign(settings, {
     key: $('key').value.trim(), voice: $('voice').value, rate: Number($('rate').value),
     handsfree: $('handsfree').checked, explain: $('explain').value, speed: $('speed').value,
@@ -1079,11 +1078,30 @@ $('saveSettings').onclick = () => {
   });
   store.set('settings', settings);
   $('settings').close();
-  $('setup').hidden = !!settings.key;
+  paintMe();
+  if (!$('home').hidden) renderHome(); else if (!$('library').hidden) renderLibrary();
   if (!syncOn()) $('syncInfo').textContent = '';
   syncNow();
 };
 $('settings').onclose = hush;
+// Seviye değişince kitaplık da o seviyeyi gösterir.
+function pickLevel(id) {
+  settings.level = id;
+  document.querySelector(`[name=level][value="${id}"]`).checked = true;
+}
+function paintMe() {
+  $('me').replaceChildren(avatar(me));
+  $('me').setAttribute('aria-label', `Profil: ${me.name}. Değiştir`);
+}
+$('dropPin').onclick = async () => {
+  await updatePerson(me, { pin: '' });
+  $('dropPin').hidden = true;
+  $('myPin').placeholder = 'Şifre kaldırıldı';
+};
+$('dropMe').onclick = () => {
+  if (confirm(`“${me.name}” profili bu cihazdan silinsin mi? Anahtarı, okudukları, defterleri ve sohbetleri de silinir. Geri alınamaz.`)) removePerson(me);
+};
+$('me').onclick = $('whoLink').onclick = switchPerson;
 $('rate').oninput = showRate;
 $('testVoice').onclick = () => speak("Hey! So, what have you been up to lately?", { voice: $('voice').value, rate: Number($('rate').value) });
 if (synth) synth.onvoiceschanged = () => { if ($('settings').open) fillVoices(); };
@@ -1135,6 +1153,7 @@ $('typeForm').onsubmit = (e) => {
 };
 
 applyText();
+paintMe();
 renderHome();
 syncNow();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); // desteklenmezse uygulama çevrimiçi çalışır

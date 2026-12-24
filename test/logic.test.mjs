@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, knownWords, splitParagraphs, STEPS, isComplete, upsertLesson, CATS, LEVELS, lessonPrompt, slim, dailyPick } from '../public/logic.js';
+import { partialString, readyLength, sseParser, splitSentences, encodeWav, streak, systemPrompt, MODES, SECTIONS, markWords, knownWords, splitParagraphs, STEPS, isComplete, upsertLesson, CATS, LEVELS, levelOf, lessonPrompt, reportPrompt, hintPrompt, slim, dailyPick } from '../public/logic.js';
 import { build } from '../tools/build-lessons.mjs';
 test('partialString', () => {
   assert.deepEqual(partialString('{"reply":"He said \\"hi\\"', 'reply'), { text: 'He said "hi"', done: false });
@@ -34,7 +34,15 @@ test('streak', () => {
   assert.equal(streak(['2026-12-23', '2026-12-21'], t), 1);
   assert.equal(streak([], t), 0);
 });
-test('promptlar', () => { for (const mode in MODES) if (mode !== 'reading') assert.match(systemPrompt({ mode, topic: 'X', explain: 'tr' }), /Turkish/); });
+test('promptlar her kipte ve seviyede dolu', () => {
+  for (const level in LEVELS) {
+    for (const mode in MODES) if (mode !== 'reading') {
+      const p = systemPrompt({ mode, topic: 'X', explain: 'tr', level });
+      assert.ok(/Turkish/.test(p) && p.includes(`CEFR ${level === 'A2' ? 'A1-A2' : level}`) && !p.includes('undefined'), `${mode} ${level}`);
+    }
+    for (const p of [reportPrompt({ mode: 'ielts', explain: 'en', level }), hintPrompt(level)]) assert.ok(p.includes('CEFR') && !p.includes('undefined'));
+  }
+});
 test('okuma dersi promptları soruları içerir', () => {
   const lesson = { title: 'T', article: ['Para.'], questions: ['Q1?'], discussion: ['Q2?'], further: ['Q3?'] };
   for (const section in SECTIONS) {
@@ -68,7 +76,7 @@ test('hazır dersler eksiksiz', () => {
   const pub = new URL('../public/', import.meta.url), { errors, notes, lessons, files } = build();
   assert.deepEqual([...errors, ...notes], []);
   for (const [name, text] of Object.entries(files)) assert.ok(readFileSync(new URL(`lessons/${name}`, pub), 'utf8') === text, `lessons/${name} eski; önce: node tools/build-lessons.mjs`);
-  for (const c in CATS) for (const n in LEVELS) assert.ok(lessons.filter((l) => l.cat === c && l.level === Number(n)).length >= 5, `${c} ${n}`);
+  for (const c in CATS) for (const n in LEVELS) assert.ok(lessons.filter((l) => l.cat === c && l.level === n).length >= 5, `${c} ${n}`);
   const cached = new Function('self', `${readFileSync(new URL('sw.js', pub), 'utf8')}; return FILES;`)({ addEventListener() {} });
   for (const f of cached) assert.ok(existsSync(new URL(f, pub)), f);
   for (const name in files) assert.ok(cached.includes(`lessons/${name}`), name);
@@ -87,8 +95,9 @@ test('hazır dersin yalnızca ilerlemesi saklanır', () => {
   assert.equal(slim({ ...l, id: 'g-1' }).article[0], 'P');
 });
 test('her seviyenin promptu farklı', () => {
-  assert.deepEqual(Object.keys(LEVELS).map(Number), [4, 5, 6, 7, 8, 9, 10]);
-  assert.equal(new Set(Object.keys(LEVELS).map((n) => lessonPrompt(false, n))).size, 7);
+  assert.deepEqual(Object.values(LEVELS).map((l) => l.name), ['A1–A2', 'B1', 'B2', 'C1', 'C2']);
+  assert.equal(new Set(Object.keys(LEVELS).map((n) => lessonPrompt(false, n))).size, 5);
+  assert.deepEqual([4, 5, 6, 7, 8, 9, 10, '7', 'C1', '', undefined, 'toString'].map(levelOf), ['A2', 'B1', 'B1', 'B2', 'B2', 'C1', 'C2', 'B2', 'C1', '', '', '']);
 });
 test('upsertLesson ve tamamlanma', () => {
   const own = (id) => ({ id, own: true });
