@@ -859,7 +859,8 @@ async function renderLibrary() {
   let all = [], problem = '';
   try { all = await readyLessons(); } catch { problem = 'Hazır dersler yüklenemedi. İnternetini kontrol et.'; }
   if ($('library').hidden) return;
-  const fits = (l) => (!settings.cat || l.topic === settings.cat) && (!settings.level || levelOf(l.level) === settings.level);
+  // Düzeyi bilinmeyen dersler (kendi metinlerin, ilk sürümden kalanlar) her seviyede görünür.
+  const fits = (l) => (!settings.cat || l.topic === settings.cat) && (!settings.level || ['', settings.level].includes(levelOf(l.level)));
   const saved = myLessons(), have = new Set(saved.map((l) => l.id));
   const mine = saved.map(withMeta).filter(fits), fresh = all.filter((l) => !have.has(l.id) && fits(l));
   const root = $('shelves');
