@@ -1,11 +1,13 @@
 import {
   FAST_MODELS, SMART_MODELS, LESSON_MODELS, MODES, SECTIONS, STEPS, systemPrompt, reportPrompt, hintPrompt, TURN_SCHEMA, HINT_SCHEMA, REPORT_SCHEMA,
+  livePrompt, checkPrompt, CHECK_SCHEMA, LIVE_OPENING, CUE_CARDS,
   LESSON_SCHEMA, READ_SCHEMA, lessonPrompt, readPrompt, markWords, knownWords, splitParagraphs,
   doneCount, isComplete, upsertLesson, slim, isReady, dailyPick, CATS, CATEGORIES, LEVELS, levelOf,
-  partialString, readyLength, sseParser, splitSentences, encodeWav, dayKey, streak,
+  partialString, readyLength, sseParser, splitSentences, encodeWav, wavFile, joinPcm, base64, dayKey, streak,
 } from './logic.js';
 import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncFile, syncOnce, SyncError } from './sync.js';
 import { $, el, icon, face } from './dom.js';
+import { liveSupported, wakeAudio, restAudio, micContext, tapMic, player, openLive, LiveError } from './live.js';
 import { me, prefix, avatar, switchPerson, updatePerson, removePerson, nameProblem, pinProblem } from './profile.js';
 
 const ns = prefix(me); // bu profilin kayıt adlarının başı
@@ -15,7 +17,8 @@ const store = {
   del(k) { localStorage.removeItem(ns + k); },
 };
 
-const settings = { key: '', voice: '', rate: 1, handsfree: false, explain: 'tr', speed: 'fast', showText: true, cat: '', me: '', level: '', syncRepo: '', syncToken: '', ...store.get('settings', {}) };
+// reply: 'live' canlı ses, 'fast' ve 'smart' normal istek (canlı aksarsa da kullanılır).
+const settings = { key: '', voice: '', liveVoice: 'Kore', rate: 1, handsfree: false, explain: 'tr', reply: store.get('settings', {}).speed === 'smart' ? 'smart' : 'live', showText: true, cat: '', me: '', level: '', syncRepo: '', syncToken: '', ...store.get('settings', {}) };
 // me: kişinin seviyesi (sohbet ve düzeltmeler). level: kitaplıktaki seçim, '' hepsi.
 if (settings.level) settings.level = levelOf(settings.level);
 settings.me = levelOf(settings.me) || settings.level || 'B2';
@@ -130,7 +133,15 @@ function speak(text, opts) {
   sp.push(text); sp.end();
   return sp.done;
 }
-const hush = () => { speakId++; synth?.cancel(); playing?.stopped?.(); };
+let sound = null; // çalan canlı ses
+function hush() {
+  speakId++;
+  synth?.cancel();
+  playing?.stopped?.();
+  sound?.stop();
+  sound = null;
+  if (now?.out) settle(now); // canlı cevap yarıda kesildi: gelen kadarı kayda geçsin
+}
 
 async function afterSpeech(done) {
   setState('speaking');
@@ -142,17 +153,40 @@ const sayReply = (text) => afterSpeech(speak(text));
 
 /* ---------- Mikrofon ---------- */
 
-const MAX_SECONDS = 300;
+const MAX_SECONDS = 300, MIN_SECONDS = 0.6;
 let rec = null;
 
 // Kaydın nereye gideceği: durum gösterimi, ses seviyesi ve bitince yapılacak iş.
 const chatTarget = {
-  auto: () => settings.handsfree,
+  // Eller serbest: kaç ms susunca gönderilsin, hiç konuşulmazsa kaç saniyede kapansın. IELTS kartında hazırlık ve uzun cevap payı var.
+  auto: () => settings.handsfree && (session?.messages.at(-1)?.card ? { pause: 3500, wait: 75 } : { pause: LEVELS[settings.me].pause, wait: 20 }),
   alive: () => !!session,
   state: (s, note) => setState(s, note),
   tick(time) { $('status').textContent = `Dinliyorum ${time} · ${settings.handsfree ? 'susunca gönderilir' : 'bitince dokun'}`; },
   level: (v) => $('mic').style.setProperty('--level', v),
-  onAudio: (part, seconds) => sendTurn(part, seconds),
+  ctx: () => (liveOn() && micContext()?.state === 'running' ? micContext() : null),
+  // Mikrofon açıldı: canlıysa ses hemen akmaya başlar.
+  async begin(r) {
+    const t = newTurn(session, { role: 'user', text: '' });
+    t.conn.begin();
+    r.pcm = [];
+    r.turn = t;
+    try {
+      r.tap = await tapMic(r.source, (chunk) => { r.pcm.push(chunk); if (!t.failed) t.conn.audio(chunk); });
+    } catch { dropTurn(t); }
+  },
+  end(r) {
+    const t = r.turn;
+    if (!t || t.failed) return;
+    if (r.discard || r.seconds < MIN_SECONDS || !r.tap) return dropTurn(t); // yarım söz bağlantıda kalmasın
+    waitReply(t);
+    addMessage(t.user);
+    r.flushed = r.tap.finish().then(() => { if (!t.failed) t.conn.end(); });
+  },
+  onAudio(part, seconds, r) {
+    if (!r.turn || r.turn.failed) return sendTurn(part, seconds);
+    Object.assign(r.turn, { part, seconds });
+  },
 };
 
 function startRecording() {
@@ -164,46 +198,65 @@ function startRecording() {
 async function record(target) {
   if (rec) return;
   hush();
-  const me = rec = { target, chunks: [], start: 0, spoke: false, discard: false };
+  const r = rec = { target, chunks: [], start: 0, spoke: false, discard: false };
   target.state('recording', 'Mikrofon açılıyor…');
   try {
-    me.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    r.stream = heldMic?.active ? heldMic : await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   } catch (e) {
-    if (rec === me) rec = null;
-    if (!me.discard) target.state('idle', e.name === 'NotAllowedError' ? 'Mikrofon izni verilmedi. Tarayıcı ayarından izin ver.' : 'Mikrofon bulunamadı.');
+    if (rec !== r) return;
+    rec = null;
+    target.state('idle', e.name === 'NotAllowedError' ? 'Mikrofon izni verilmedi. Tarayıcı ayarından izin ver.' : 'Mikrofon bulunamadı.');
     return;
   }
-  if (me.discard) { closeMic(me); return; }
-  me.recorder = new MediaRecorder(me.stream);
-  me.recorder.ondataavailable = (e) => e.data.size && me.chunks.push(e.data);
-  me.recorder.onstop = () => finishRecording(me);
-  me.ctx = new AudioContext();
-  const analyser = me.ctx.createAnalyser();
-  me.ctx.createMediaStreamSource(me.stream).connect(analyser);
+  if (rec !== r) return closeMic(r); // beklerken vazgeçildi
+  const shared = target.ctx?.();
+  r.ctx = shared ?? new AudioContext();
+  r.ownCtx = !shared;
+  r.source = r.ctx.createMediaStreamSource(r.stream);
+  const analyser = r.ctx.createAnalyser();
+  r.source.connect(analyser);
+  if (shared) await target.begin(r);
+  if (rec !== r) return closeMic(r);
+  r.recorder = new MediaRecorder(r.stream);
+  r.recorder.ondataavailable = (e) => e.data.size && r.chunks.push(e.data);
+  r.recorder.onstop = () => finishRecording(r);
   const data = new Float32Array(analyser.fftSize);
-  me.start = Date.now();
-  let lastLoud = me.start, noise = 0.01;
-  me.recorder.start();
-  me.timer = setInterval(() => {
+  r.start = Date.now();
+  let lastLoud = r.start, noise = 0.01;
+  r.recorder.start();
+  r.timer = setInterval(() => {
     analyser.getFloatTimeDomainData(data);
     const rms = Math.sqrt(data.reduce((s, v) => s + v * v, 0) / data.length);
     noise = rms < noise ? rms * 0.5 + noise * 0.5 : noise * 0.995 + rms * 0.005;
-    const now = Date.now(), sec = (now - me.start) / 1000;
-    if (rms > Math.max(0.012, noise * 2.5)) { lastLoud = now; me.spoke = true; }
+    const at = Date.now(), sec = (at - r.start) / 1000;
+    if (rms > Math.max(0.012, noise * 2.5) && sec > 0.3) { lastLoud = at; r.spoke = true; } // ilk an botun sesinin kuyruğu olabilir
     target.level?.(Math.min(1, rms * 8));
     target.tick(`${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`);
+    const auto = target.auto?.();
     if (sec >= MAX_SECONDS) stopRecording();
-    else if (target.auto?.()) {
-      if (me.spoke && now - lastLoud > 1800) stopRecording();
-      else if (!me.spoke && sec > 20) stopRecording(true);
+    else if (auto) {
+      if (r.spoke && at - lastLoud > auto.pause) stopRecording();
+      else if (!r.spoke && sec > auto.wait) stopRecording(true);
     }
   }, 80);
 }
 
+// "Eller serbest"te mikrofon sohbet boyunca açık kalır; her turda yeniden açılmasını bekletmez.
+let heldMic = null;
+function releaseMic() {
+  if (rec?.stream === heldMic) return;
+  heldMic?.getTracks().forEach((t) => t.stop());
+  heldMic = null;
+}
 function closeMic(r) {
   clearInterval(r.timer);
-  r.stream?.getTracks().forEach((t) => t.stop());
-  r.ctx?.close();
+  if (r.turn && !r.discard && settings.handsfree && session && !document.hidden) heldMic = r.stream;
+  else {
+    r.stream?.getTracks().forEach((t) => t.stop());
+    if (heldMic === r.stream) heldMic = null;
+  }
+  r.source?.disconnect();
+  if (r.ownCtx) r.ctx.close();
   r.target.level?.(0);
 }
 
@@ -216,17 +269,19 @@ function stopRecording(discard = false) {
   clearInterval(r.timer);
   if (r.recorder?.state === 'recording') r.recorder.stop();
   r.target.state('idle');
+  r.target.end?.(r);
 }
 
 async function finishRecording(r) {
   closeMic(r);
   const t = r.target;
   if (r.discard || !t.alive()) return;
-  if (r.seconds < 0.6) return t.state('idle', 'Çok kısa oldu, tekrar dener misin?');
-  t.state('thinking');
+  if (r.seconds < MIN_SECONDS) return t.state('idle', 'Çok kısa oldu, tekrar dener misin?');
+  if (!r.turn || r.turn.failed) t.state('thinking'); // canlıda cevap çoktan başlamış olabilir
   try {
-    const wav = await toWav(new Blob(r.chunks, { type: r.recorder.mimeType }));
-    if (t.alive()) t.onAudio({ inlineData: { mimeType: 'audio/wav', data: wav } }, r.seconds);
+    await r.flushed; // sözün son parçası da kayda girsin
+    const wav = r.pcm?.length ? base64(wavFile(joinPcm(r.pcm), 16000)) : await toWav(new Blob(r.chunks, { type: r.recorder.mimeType }));
+    if (t.alive()) t.onAudio({ inlineData: { mimeType: 'audio/wav', data: wav } }, r.seconds, r);
   } catch (e) {
     if (t.alive()) t.state('idle', `Ses kaydı işlenemedi: ${e.message}`);
   }
@@ -238,10 +293,7 @@ async function toWav(blob) {
   const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(audio.duration * 16000)), 16000);
   const src = off.createBufferSource();
   src.buffer = audio; src.connect(off.destination); src.start();
-  const bytes = encodeWav((await off.startRendering()).getChannelData(0), 16000);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
+  return base64(encodeWav((await off.startRendering()).getChannelData(0), 16000));
 }
 
 /* ---------- Sohbet ---------- */
@@ -253,7 +305,7 @@ function addSeconds(seconds) {
 }
 
 const OPENING = { role: 'user', parts: [{ text: '(The session starts now. Open the conversation in "reply". Leave transcript and corrections empty.)' }] };
-const history = (s) => [OPENING, ...s.messages.slice(-40).map((m) => ({ role: m.role, parts: [{ text: m.text }] }))];
+const history = (s) => [OPENING, ...s.messages.filter((m) => m.text).slice(-40).map((m) => ({ role: m.role, parts: [{ text: m.text }] }))];
 
 function setState(s, note) {
   state = s;
@@ -266,14 +318,20 @@ function setState(s, note) {
   for (const id of ['hint', 'replay', 'finish', 'typeInput']) $(id).disabled = s === 'thinking' || s === 'recording';
 }
 
+const recurring = () => store.get('mistakes', []).slice(0, 8).map((m) => `"${m.wrong}" → "${m.right}"`);
+const realFixes = (list) => (list ?? []).filter((c) => c.wrong && c.right && c.wrong !== c.right);
+const keep = (s) => { if (session === s) store.set('current', s); };
+
 // part: null ise sohbeti bot açar.
 async function sendTurn(part, seconds = 0) {
   const s = session;
+  if (liveOn()) wakeAudio();
   setState('thinking');
   retry = null;
   $('hints').replaceChildren();
   await turn; // bot konuşurken araya girildiyse önceki turun kaydı tamamlansın
   if (session !== s) return;
+  if (!part?.inlineData && liveOn()) return sayLive(s, part); // sesli söz canlıda zaten akmıştır
   turn = runTurn(s, part, seconds);
 }
 
@@ -295,12 +353,11 @@ async function runTurn(s, part, seconds) {
     botNode = redraw(botNode, bot);
   };
   try {
-    const recurring = store.get('mistakes', []).slice(0, 8).map((m) => `"${m.wrong}" → "${m.right}"`);
     const out = await gemini({
-      system: systemPrompt({ ...s, explain: settings.explain, level: settings.me, recurring }),
+      system: systemPrompt({ ...s, explain: settings.explain, level: settings.me, recurring: recurring() }),
       contents: part ? [...history(s), { role: 'user', parts: [part] }] : history(s),
       schema: TURN_SCHEMA, signal: ctrl.signal,
-      models: settings.speed === 'fast' ? FAST_MODELS : SMART_MODELS,
+      models: settings.reply === 'smart' ? SMART_MODELS : FAST_MODELS,
       onText(buf) { // ilk cümle hazır olunca konuş, dökümü ve düzeltmeleri bekleme
         if (session !== s) return;
         if (!reply.done) {
@@ -327,7 +384,7 @@ async function runTurn(s, part, seconds) {
     if (!reply.text) throw new ApiError('Boş yanıt geldi.');
     bot.card = out.card || '';
     if (user) {
-      user.corrections = (out.corrections ?? []).filter((c) => c.wrong && c.right && c.wrong !== c.right);
+      user.corrections = realFixes(out.corrections);
       user.better = out.better || '';
     }
     commit();
@@ -347,6 +404,145 @@ async function runTurn(s, part, seconds) {
   }
 }
 
+/* ---------- Canlı sohbet ---------- */
+
+// Tur: { s, conn, before, say, user, bot, out, pcm, part, seconds, sentAt, timer, saved, failed }
+// say: null sohbeti bot açar, { text } yazılı söz, undefined sesli söz.
+let live = null;      // açık bağlantı
+let now = null;       // süren ya da son canlı tur
+let liveAfter = 0;    // sorun çıktıysa bu ana kadar normal yoldan git
+let liveFails = 0;    // üst üste kaç kez; her seferinde daha uzun ara verilir
+let liveProblem = ''; // Ayarlar'da gösterilen son sorun
+let clip = null;      // son cevabın sesi, "Tekrarla" için
+const REPLY_WAIT = 7000;
+function liveOn() { return settings.reply === 'live' && liveSupported && Date.now() >= liveAfter; }
+
+function connectLive(s) {
+  if (live?.usable) return live;
+  live?.close();
+  const mine = (f) => (...a) => { if (now?.conn === c) f(now, ...a); };
+  const c = live = openLive({
+    key: settings.key, voice: settings.liveVoice,
+    system: livePrompt({ ...s, level: settings.me, rate: settings.rate, recurring: recurring() }),
+    on: {
+      heard: mine((t, x) => { if (t.user && !t.say) { t.user.text = (t.user.text + x).trimStart(); paint(t.user); } }),
+      text: mine((t, x) => {
+        t.bot.text = (t.bot.text + x).trimStart();
+        if (s.card && !s.cardShown && /here(?:['’]s| is) (?:your|the) (?:cue )?card|minute to (?:prepare|think|plan)/i.test(t.bot.text)) { t.bot.card = s.card; s.cardShown = true; }
+        if (nodeOf.has(t.bot)) paint(t.bot); else addMessage(t.bot);
+      }),
+      audio: mine(liveAudio),
+      done: mine(liveDone),
+      close(e) { if (live === c) live = null; mine(failLive)(e); },
+    },
+  });
+  return c;
+}
+const dropLive = () => { live?.close(); live = null; };
+
+function newTurn(s, user, say) {
+  settle(now);
+  const before = s.messages.findLast((m) => m.role === 'model')?.text ?? '';
+  return now = { s, conn: connectLive(s), before, say, user, bot: { role: 'model', text: '' }, out: null, pcm: [], seconds: 0 };
+}
+function dropTurn(t) {
+  clearTimeout(t.timer);
+  t.failed = true;
+  if (now === t) now = null;
+  dropLive();
+}
+
+// Yazılı söz ya da açılış.
+function sayLive(s, part) {
+  const t = newTurn(s, part && { role: 'user', text: part.text }, part);
+  t.conn.text(part ? part.text : LIVE_OPENING);
+  if (t.user) addMessage(t.user);
+  waitReply(t);
+}
+function waitReply(t) {
+  setState('thinking');
+  t.sentAt = performance.now();
+  t.timer = setTimeout(() => failLive(t, new LiveError(0, 'cevap gecikti')), REPLY_WAIT);
+}
+
+function liveAudio(t, pcm, rate) {
+  if (t.saved) return; // araya girildi
+  if (!t.out) {
+    clearTimeout(t.timer);
+    store.set('lag', [Math.round(performance.now() - t.sentAt), ...store.get('lag', [])].slice(0, 10));
+    liveFails = 0;
+    t.out = sound = player();
+    t.out.done.then(() => settle(t));
+    afterSpeech(t.out.done);
+  }
+  t.pcm.push(pcm);
+  t.out.push(pcm, rate);
+}
+function liveDone(t) {
+  if (t.out) { t.out.end(); review(t); }
+  else if (t.sentAt && !t.saved) { // sessiz kaldıysa uzun bekletme
+    clearTimeout(t.timer);
+    t.timer = setTimeout(() => failLive(t, new LiveError(0, 'boş cevap')), 2500);
+  }
+}
+
+// Canlı yol tıkandı: aynı söz normal istekle gider, canlı bir süre denenmez.
+function failLive(t, e) {
+  if (t.saved || t.failed) return;
+  if (t.out) return liveDone(t); // cevap başlamıştı: gelen kadarı çalınır
+  dropTurn(t);
+  liveProblem = e.message;
+  liveAfter = e.again ? 0 : Date.now() + 120000 * ++liveFails;
+  nodeOf.get(t.user)?.remove();
+  nodeOf.get(t.bot)?.remove();
+  if (session !== t.s) return;
+  if (!e.again) $('log').append(el('p', 'note', 'Canlı bağlantı kurulamadı, normal hızda sürüyor.'));
+  if (t.part) sendTurn(t.part, t.seconds);
+  else if (t.say !== undefined) sendTurn(t.say); // sesli sözün kaydı hazır olunca onAudio gönderir
+}
+
+// Biten ya da yarıda kesilen turu kayda geçirir.
+function settle(t) {
+  if (!t || t.saved || t.failed || !t.out) return;
+  t.saved = true;
+  if (t.user) {
+    t.s.messages.push(t.user);
+    t.s.seconds += t.seconds;
+    addSeconds(t.seconds);
+  }
+  t.s.messages.push(t.bot);
+  clip = { m: t.bot, pcm: t.pcm };
+  keep(t.s);
+  review(t);
+}
+
+// Düzeltmeler cevap geldikten sonra, arka planda istenir. İleti → süren iş ya da yeniden deneme işlevi.
+const reviews = new Map();
+function review(t) {
+  const { s, user } = t, part = t.part ?? t.say;
+  if (!user || !part || t.reviewed) return;
+  t.reviewed = true;
+  const job = (async () => {
+    try {
+      const out = await gemini({
+        system: checkPrompt({ mode: s.mode, explain: settings.explain, level: settings.me }), schema: CHECK_SCHEMA, models: FAST_MODELS,
+        contents: [{ role: 'user', parts: [{ text: `Partner: ${t.before}\nThe user's answer:` }, part] }],
+      });
+      reviews.delete(user);
+      if (t.part && out.transcript) user.text = out.transcript; // hataları olduğu gibi yazan döküm
+      user.corrections = realFixes(out.corrections);
+      user.better = out.better || '';
+    } catch {
+      reviews.set(user, () => { t.reviewed = false; review(t); });
+    }
+    paint(user);
+    keep(s);
+  })();
+  reviews.set(user, job);
+  paint(user);
+}
+const reviewsDone = () => Promise.race([Promise.allSettled([...reviews.values()].filter((x) => x instanceof Promise)), new Promise((r) => { setTimeout(r, 6000); })]);
+
 function pair(c) {
   const d = el('div', 'pair');
   d.append(el('span', 'wrong', c.wrong), ' → ', el('span', 'right', c.right));
@@ -357,13 +553,18 @@ function pair(c) {
 
 function messageNode(m) {
   const w = el('div', `msg ${m.role}`);
-  const b = el('div', 'bubble', m.text);
+  const b = el('div', 'bubble', m.text || '…');
   b.lang = 'en';
   b.onclick = () => b.classList.toggle('peek');
   w.append(b);
   if (m.card) { const c = el('div', 'card cue', m.card); c.lang = 'en'; w.append(c); }
-  const n = m.corrections?.length ?? 0;
-  if (n || m.better) {
+  const n = m.corrections?.length ?? 0, job = reviews.get(m);
+  if (job instanceof Promise) w.append(el('p', 'fix muted', 'Düzeltmelere bakılıyor…'));
+  else if (job) {
+    const again = el('button', 'link', 'Düzeltme gelmedi, tekrar dene');
+    again.onclick = job;
+    w.append(again);
+  } else if (n || m.better) {
     const d = el('details', 'fix');
     d.open = settings.showText;
     d.append(face(el('summary'), 'pen', n ? `${n} düzeltme` : 'Daha doğal hâli'));
@@ -373,19 +574,27 @@ function messageNode(m) {
   } else if (m.corrections) w.append(face(el('div', 'fix ok'), 'check', 'Hata yok'));
   return w;
 }
+const nodeOf = new WeakMap(); // ileti → ekrandaki hâli
+const atEnd = () => { const l = $('log'); return l.scrollHeight - l.scrollTop - l.clientHeight < 90; };
 const scrollLog = () => { $('log').scrollTop = $('log').scrollHeight; };
 function addMessage(m) {
   const w = messageNode(m);
+  nodeOf.set(m, w);
   $('log').append(w);
   scrollLog();
   return w;
 }
 function redraw(old, m) {
-  const w = messageNode(m);
+  const w = messageNode(m), follow = atEnd(); // yukarı kaydırıp okuyanı aşağı çekme
   if (old.querySelector('.peek')) w.querySelector('.bubble').classList.add('peek');
   old.replaceWith(w);
-  scrollLog();
+  nodeOf.set(m, w);
+  if (follow) scrollLog();
   return w;
+}
+function paint(m) {
+  const w = nodeOf.get(m);
+  if (w?.isConnected) redraw(w, m);
 }
 function renderLog() { $('log').replaceChildren(); session?.messages.forEach(addMessage); }
 
@@ -404,7 +613,14 @@ function stopAll() {
   abort?.abort();
   stopRecording(true);
   hush();
+  if (now) dropTurn(now);
+  endLive();
   session = null;
+}
+function endLive() {
+  dropLive();
+  restAudio();
+  releaseMic();
 }
 function leave() { stopAll(); lesson = null; renderHome(); }
 // Dersin sohbeti veya özeti → ders → kitaplık → ana sayfa.
@@ -419,6 +635,11 @@ function start(mode, topic, extra = {}) {
   if (!settings.key) return openSettings();
   synth?.speak(new SpeechSynthesisUtterance('')); // iOS: sesi dokunuşla aç
   session = { mode, topic, messages: [], seconds: 0, ...extra };
+  if (mode === 'ielts') {
+    const n = store.get('cards', 0);
+    session.card = CUE_CARDS[n % CUE_CARDS.length];
+    store.set('cards', n + 1);
+  }
   store.del('current');
   openChat();
   sendTurn(null);
@@ -453,7 +674,7 @@ async function hint() {
   }
 }
 
-const transcriptText = (s) => s.messages.map((m) => `${m.role === 'user' ? 'USER' : 'PARTNER'}: ${m.text}`).join('\n');
+const transcriptText = (s) => s.messages.filter((m) => m.text).map((m) => `${m.role === 'user' ? 'USER' : 'PARTNER'}: ${m.text}`).join('\n');
 
 /* ---------- Özet ---------- */
 
@@ -462,6 +683,7 @@ async function finish() {
   const s = session;
   setState('thinking', 'Özet hazırlanıyor…');
   await turn;
+  await reviewsDone();
   if (session !== s) return;
   if (!s.messages.some((m) => m.role === 'user')) { store.del('current'); return leave(); }
   const ctrl = abort = new AbortController();
@@ -475,6 +697,7 @@ async function finish() {
     const seen = new Set(r.mistakes.map((m) => m.right.toLowerCase()));
     store.set('mistakes', [...r.mistakes.map((m) => ({ ...m, at: Date.now() })), ...old.filter((m) => !seen.has(m.right.toLowerCase()))].slice(0, 50));
     store.del('current');
+    endLive();
     session = null;
     renderReport(r, s);
   } catch (e) {
@@ -969,7 +1192,13 @@ async function syncNow() {
   }
 }
 // Uygulamaya dönünce öbür cihazın değişikliklerini al, çıkarken bekleyenleri gönder.
-document.addEventListener('visibilitychange', () => { if (!document.hidden || syncTimer) syncNow(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !rec) {
+    releaseMic();
+    if (live) live.usable = false; // telefon arka planda bağlantıyı koparır; dönünce yenisi açılsın
+  }
+  if (!document.hidden || syncTimer) syncNow();
+});
 window.addEventListener('online', () => syncNow());
 
 /* ---------- Ana sayfa ve ayarlar ---------- */
@@ -1058,7 +1287,11 @@ function openSettings() {
   $('rate').value = settings.rate;
   $('handsfree').checked = settings.handsfree;
   $('explain').value = settings.explain;
-  $('speed').value = settings.speed;
+  $('liveVoice').value = settings.liveVoice;
+  $('reply').value = settings.reply;
+  const lag = store.get('lag', []);
+  $('replyInfo').textContent = [lag.length && `Son canlı cevaplar ortalama ${(lag.reduce((a, b) => a + b, 0) / lag.length / 1000).toFixed(1).replace('.', ',')} saniyede başladı.`,
+    liveProblem && `Son canlı bağlantı sorunu: ${liveProblem}.`].filter(Boolean).join(' ');
   const owner = location.hostname.match(/^([\w-]+)\.github\.io$/)?.[1];
   $('syncRepo').value = settings.syncRepo || (owner ? `${owner}/talk2me-data` : '');
   $('syncToken').value = settings.syncToken;
@@ -1072,18 +1305,21 @@ $('saveSettings').onclick = async () => {
   if (name !== me.name || pin) await updatePerson(me, { name, pin: pin || undefined });
   if (settings.me !== $('myLevel').value) pickLevel(settings.me = $('myLevel').value);
   Object.assign(settings, {
-    key: $('key').value.trim(), voice: $('voice').value, rate: Number($('rate').value),
-    handsfree: $('handsfree').checked, explain: $('explain').value, speed: $('speed').value,
+    key: $('key').value.trim(), voice: $('voice').value, liveVoice: $('liveVoice').value, rate: Number($('rate').value),
+    handsfree: $('handsfree').checked, explain: $('explain').value, reply: $('reply').value,
     syncRepo: $('syncRepo').value.trim(), syncToken: $('syncToken').value.trim(),
   });
   store.set('settings', settings);
   $('settings').close();
+  if (live) live.usable = false; // sonraki turda yeni ayarlarla bağlan
+  liveAfter = liveFails = 0;
+  if (!settings.handsfree) releaseMic();
   paintMe();
   if (!$('home').hidden) renderHome(); else if (!$('library').hidden) renderLibrary();
   if (!syncOn()) $('syncInfo').textContent = '';
   syncNow();
 };
-$('settings').onclose = hush;
+$('settings').onclose = () => { hush(); if (state === 'speaking') setState('idle'); };
 // Seviye değişince kitaplık da o seviyeyi gösterir.
 function pickLevel(id) {
   settings.level = id;
@@ -1130,6 +1366,7 @@ $('resume').onclick = async () => {
   const s = store.get('current', null), id = s?.lessonId;
   if (!s) return;
   stopAll();
+  if (liveOn()) wakeAudio();
   const my = opening;
   const saved = id && (isReady(id) || myLessons().some((l) => l.id === id));
   const l = saved ? await fullLesson({ id, reads: {}, done: {} }).catch(() => null) : null;
@@ -1138,11 +1375,25 @@ $('resume').onclick = async () => {
   session = s;
   openChat();
 };
-$('mic').onclick = () => (state === 'recording' ? stopRecording() : startRecording());
+$('mic').onclick = () => {
+  if (state === 'recording') return stopRecording();
+  if (liveOn()) wakeAudio();
+  startRecording();
+};
 $('cancel').onclick = () => stopRecording(true);
 $('hint').onclick = hint;
 $('finish').onclick = finish;
-$('replay').onclick = () => { const m = session.messages.findLast((x) => x.role === 'model'); if (m) sayReply(m.text); };
+$('replay').onclick = () => {
+  hush();
+  const m = session.messages.findLast((x) => x.role === 'model');
+  if (!m) return;
+  if (clip?.m !== m) return sayReply(m.text);
+  wakeAudio();
+  sound = player();
+  sound.push(joinPcm(clip.pcm));
+  sound.end();
+  afterSpeech(sound.done);
+};
 $('typeForm').onsubmit = (e) => {
   e.preventDefault();
   const text = $('typeInput').value.trim();
