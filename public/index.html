@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; img-src 'self' data:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.github.com; img-src 'self' data:; media-src 'self' blob:">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Sesli İngilizce sohbet ve okuma pratiği">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -135,7 +135,7 @@
       <button id="replay" class="side"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span>Tekrarla</span></button>
     </div>
     <div class="controls small">
-      <button id="cancel" class="link" hidden>Kaydı sil</button>
+      <button id="cancel" class="link" hidden>Vazgeç</button>
       <button id="finish" class="link">Bitir ve özet al</button>
     </div>
     <form id="typeForm">
@@ -190,13 +190,18 @@
     <p class="muted"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Ücretsiz anahtar al</a>. Anahtar yalnızca bu cihazda ve bu profilde saklanır. Herkes kendi Google hesabıyla kendi anahtarını alırsa ücretsiz kotanız bölünmez. Ücretsiz katmanda Google, konuşma içeriğini ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma.</p>
   </section>
   <section>
-    <label>Ses <select id="voice"></select></label>
+    <label>Sohbet sesi <select id="liveVoice">
+      <option value="Kore">Kore · kadın, net</option><option value="Aoede">Aoede · kadın, rahat</option><option value="Zephyr">Zephyr · kadın, parlak</option>
+      <option value="Puck">Puck · erkek, neşeli</option><option value="Charon">Charon · erkek, anlatıcı</option><option value="Orus">Orus · erkek, net</option>
+    </select></label>
+    <label>Okuma sesi <select id="voice"></select></label>
     <label>Konuşma hızı <span id="rateVal"></span>
       <input id="rate" type="range" min="0.7" max="1.3" step="0.05"></label>
-    <button id="testVoice" class="pill" type="button"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg><span>Sesi dinle</span></button>
+    <button id="testVoice" class="pill" type="button"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg><span>Okuma sesini dinle</span></button>
   </section>
   <section>
-    <label>Yanıt hızı <select id="speed"><option value="fast">Hızlı</option><option value="smart">Daha akıllı, daha yavaş</option></select></label>
+    <label>Sohbet cevabı <select id="reply"><option value="live">Canlı, en hızlı</option><option value="fast">Normal</option><option value="smart">Daha akıllı, daha yavaş</option></select></label>
+    <p class="muted">Canlıda sesin sen konuşurken Google’a iletilir, bot beklemeden sesle cevap verir. Bağlantı kurulamazsa sohbet normal hızda sürer. Mobil internette 10 dakikası yaklaşık 40 MB tutar. <span id="replyInfo"></span></p>
     <label>Düzeltme açıklamaları <select id="explain"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
     <label class="check"><input id="handsfree" type="checkbox"> Eller serbest: bot susunca mikrofon açılsın, ben susunca göndersin</label>
   </section>

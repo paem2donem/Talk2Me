@@ -5,7 +5,9 @@ Sesli İngilizce pratik PWA'sı. Derleme ve bağımlılık yok.
 - `public/logic.js`: senaryolar, promptlar, kategoriler, seviyeler (`LEVELS`), model listesi, saf fonksiyonlar
 - `public/profile.js`: profiller (`t2m.people`), seçim ekranı, şifre. Profil açılana kadar `app.js` çalışmaz
 - `public/app.js`: Gemini isteği, mikrofon, seslendirme, ekranlar
-- Akış: kayıt → WAV → Gemini (yazıya döküm + yanıt + düzeltme tek istekte) → tarayıcı sesi
+- `public/live.js`: canlı sohbet bağlantısı (Google Live API, WebSocket) ve gelen sesin çalınması. `public/mic.js`: mikrofonu 16 kHz parçalara çevirir
+- Canlı sohbet (varsayılan): ses konuşurken akar → bot sesle cevap verir → düzeltmeler arkadan ayrı istekle gelir
+- Normal sohbet (ayarlardan ya da canlı bağlantı kurulamayınca kendiliğinden): kayıt → WAV → Gemini (yazıya döküm + yanıt + düzeltme tek istekte) → tarayıcı sesi
 - Okuma dersi: Article → Vocabulary → Comprehension → Discussion → Further Discussion. Hazır dersten açılır ya da Gemini yazar.
 
 ## Hazır dersler
