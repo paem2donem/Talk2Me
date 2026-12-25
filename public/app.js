@@ -9,7 +9,7 @@ import { EMPTY, LIST_KEYS, canonical, mergeState, sumDays, syncOnce, SyncError }
 import * as cloud from './cloud.js';
 import { $, el, icon, face } from './dom.js';
 import { liveSupported, wakeAudio, restAudio, micContext, tapMic, player, openLive, LiveError } from './live.js';
-import { me, prefix, avatar, signOut, newPassword } from './account.js';
+import { me, prefix, avatar, signOut } from './account.js';
 
 const ns = prefix(me); // bu hesabın kayıt adlarının başı
 const store = {
@@ -609,7 +609,7 @@ function show(view, title = '') {
   $('back').hidden = $('title').hidden = view === 'home';
   $('toggleText').hidden = view !== 'chat';
   $('title').textContent = title;
-  document.title = title ? `${title} · Talk2Me` : 'Talk2Me';
+  document.title = title ? `${title} · Spokenova` : 'Spokenova';
 }
 
 let opening = 0; // en son açılmak istenen ders; geri çıkılırsa yükleneni yok say
@@ -1210,7 +1210,7 @@ async function syncNow() {
   try {
     if (Date.now() - keyAt > 3600000) { await refreshKey(); keyAt = Date.now(); }
     await readyLessons();
-    await syncOnce({ load: () => cloud.loadRecords(me.slug), save: (state, tag) => cloud.saveRecords(me.slug, state, tag), read: packState, write: applyState });
+    await syncOnce({ load: cloud.loadRecords, save: cloud.saveRecords, read: packState, write: applyState });
     syncedAt = new Date();
     info.replaceChildren();
   } catch (e) {
@@ -1326,9 +1326,9 @@ function openSettings() {
   if (state === 'speaking') setState('idle');
   $('myFace').replaceChildren(avatar(me.name));
   $('myName').textContent = me.name;
-  $('myRole').textContent = me.owner ? 'Yönetici' : '';
+  $('myRole').innerText = `${me.owner ? 'Yönetici\n' : ''}${me.mail}`;
   $('myLevel').value = settings.me;
-  $('settingsError').textContent = $('passInfo').textContent = $('passOld').value = $('passNew').value = '';
+  $('settingsError').textContent = '';
   $('ownerBox').hidden = !me.owner;
   $('key').value = settings.key || settings.oldKey || '';
   $('inviteBox').replaceChildren();
@@ -1383,16 +1383,6 @@ $('logout').onclick = async () => {
   await Promise.race([syncNow(), new Promise((r) => { setTimeout(r, 4000); })]); // son değişiklikler gitsin
   signOut();
 };
-$('passGo').onclick = async () => {
-  const say = (t, bad = true) => { $('passInfo').textContent = t; $('passInfo').classList.toggle('warn', bad); };
-  if ($('passNew').value.length < 6) return say('Yeni şifre en az 6 karakter olsun.');
-  $('passGo').disabled = true;
-  try {
-    await newPassword($('passOld').value, $('passNew').value);
-    $('passOld').value = $('passNew').value = '';
-    say('Şifren değişti. Öbür cihazlarında yeni şifreyle giriş yap.', false);
-  } catch (e) { say(e.code === 'INVALID_LOGIN_CREDENTIALS' ? 'Şimdiki şifre yanlış.' : errorText(e)); } finally { $('passGo').disabled = false; }
-};
 
 /* Yönetici: davet ve üyeler */
 $('invite').onclick = async () => {
@@ -1407,32 +1397,31 @@ $('invite').onclick = async () => {
     b.type = 'button';
     b.onclick = async () => {
       try {
-        if (share) await navigator.share({ title: 'Talk2Me', text: 'Talk2Me ile İngilizce pratik yapmaya davetlisin.', url });
+        if (share) await navigator.share({ title: 'Spokenova', text: 'Spokenova ile İngilizce pratik yapmaya davetlisin.', url });
         else { await navigator.clipboard.writeText(url); b.textContent = 'Kopyalandı'; }
       } catch { link.select(); }
     };
     row.append(link, b);
-    $('inviteBox').replaceChildren(row, el('p', 'muted', 'Tek kişiliktir, 7 gün geçerlidir. Açan kişi kullanıcı adı ve şifre seçip hemen başlar.'));
+    $('inviteBox').replaceChildren(row, el('p', 'muted', 'Tek kişiliktir, 7 gün geçerlidir. Açan kişi Google hesabıyla girip hemen başlar.'));
   } catch (e) { $('inviteBox').replaceChildren(el('p', 'warn', errorText(e))); } finally { $('invite').disabled = false; }
 };
 async function paintMembers() {
   let list;
-  try { list = await cloud.members(); } catch (e) { return $('members').replaceChildren(el('p', 'muted', errorText(e))); }
-  $('members').replaceChildren(...(list.length > 1 ? list : []).map((m) => {
+  try { list = (await cloud.members()).filter((m) => m.id !== me.id); } catch (e) { return $('members').replaceChildren(el('p', 'muted', errorText(e))); }
+  $('members').replaceChildren(...list.map((m) => {
+    const when = new Date(m.since).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     const row = el('div'), b = el('button', 'link', 'Çıkar');
-    row.append(el('span', '', m.slug === me.slug ? `${m.name} (sen)` : m.name));
-    if (m.slug === me.slug) return row;
     b.type = 'button';
     b.onclick = async () => {
-      if (!confirm(`“${m.name}” çıkarılsın mı? Sohbet edemez ve kayıtlarına ulaşamaz. Anahtar cihazında kalmış olabilir; tamamen kapatmak için ortak anahtarı da yenile.`)) return;
+      if (!confirm(`Bu üye çıkarılsın mı? (Katılma: ${when}) Sohbet edemez ve kayıtlarına ulaşamaz. Anahtar cihazında kalmış olabilir; tamamen kapatmak için ortak anahtarı da yenile.`)) return;
       b.disabled = true;
-      await cloud.removeMember(m.slug).catch((e) => alert(errorText(e)));
+      await cloud.removeMember(m.id).catch((e) => alert(errorText(e)));
       paintMembers();
     };
-    row.append(b);
+    row.append(el('span', '', `Katılma: ${when}`), b);
     return row;
   }));
-  if (list.length > 1) $('members').append(el('p', 'muted', 'Şifresini unutan olursa: Firebase konsolunda Authentication > Users’tan hesabını sil, yeni davet gönder. Aynı kullanıcı adını açınca kayıtları geri gelir.'));
+  if (list.length) $('members').append(el('p', 'muted', 'Üyelerin adı ve e-postası kayıtlarda tutulmaz, katılma zamanından ayırt edebilirsin.'));
 }
 $('rate').oninput = showRate;
 $('testVoice').onclick = () => speak("Hey! So, what have you been up to lately?", { voice: $('voice').value, rate: Number($('rate').value) });
@@ -1502,4 +1491,3 @@ $('typeForm').onsubmit = (e) => {
 applyText();
 renderHome();
 syncNow();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); // desteklenmezse uygulama çevrimiçi çalışır

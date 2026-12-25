@@ -1,9 +1,9 @@
-# Talk2Me
+# Spokenova
 Sesli İngilizce pratik PWA'sı. Derleme ve bağımlılık yok.
 
 - Çalıştır: `baslat.bat` (http://localhost:5177). Test: `node --test`
 - `public/logic.js`: senaryolar, promptlar, kategoriler, seviyeler (`LEVELS`), model listesi, saf fonksiyonlar
-- `public/account.js`: giriş, davetle hesap açma, eski profillerin hesaba taşınması. Biri giriş yapana kadar `app.js` çalışmaz
+- `public/account.js`: Google ile giriş, davetle üyelik, eski profillerin hesaba taşınması. Biri giriş yapana kadar `app.js` çalışmaz
 - `public/cloud.js`: Firebase'e SDK'sız erişim (giriş, üyelik, davet, ortak anahtar, kayıtlar). `public/sync.js`: iki cihazın kayıtlarını kayıpsız birleştirir
 - `public/app.js`: Gemini isteği, mikrofon, seslendirme, ekranlar
 - `public/live.js`: canlı sohbet bağlantısı (Google Live API, WebSocket) ve gelen sesin çalınması. `public/mic.js`: mikrofonu 16 kHz parçalara çevirir
@@ -20,12 +20,16 @@ Sesli İngilizce pratik PWA'sı. Derleme ve bağımlılık yok.
 - Görseller yapay zekâ ile üretildi (Google modeli, Higgsfield üzerinden); derste altyazıyla belirtilir.
 
 ## Hesaplar ve veri
-- Firebase Auth + Firestore, ücretsiz Spark planı. Kullanıcı adı `ad@talk2me.example.com` adresine çevrilir, e-posta gönderilmez. `cloud.js` içindeki `CLOUD` değerleri (proje, web anahtarı) gizli değildir; güvenliği `firestore.rules` sağlar.
-- Belgeler: `app/owner` (yönetici), `app/shared` (ortak Gemini anahtarı, yalnızca üyeler okur), `invites/<kod>` (7 gün, tek kullanım), `members/<ad>`, `users/<ad>` (kayıtlar, gzip; yalnızca sahibi okur).
-- Kurallar: `firestore.rules` içindeki `KURULUM_KODU` yerine gerçek kod konup konsola yapıştırılır. Kodlu hâli `firebase-kurallar.txt` dosyasında, depoya girmez. Yönetici hesabı `…/Talk2Me/#davet=<kurulum kodu>` ile açılır.
-- Şifresini unutan: konsolda Authentication > Users'tan hesabı silinir, yeni davetle aynı kullanıcı adını açınca kayıtları geri gelir.
-- Bu cihazda: oturum `t2m.session`, kayıtlar `t2m.u-<ad>.<kayıt>`. Bir hesabın verisini başka hesaba gösterme. Gemini anahtarını koda yazma. Yapıştırılan metinler buluta gitmez.
+- Firebase Auth (yalnızca Google ile giriş) + Firestore, ücretsiz Spark planı. `cloud.js` içindeki `CLOUD` değerleri (proje, web anahtarı, Google istemci kimliği) gizli değildir; güvenliği `firestore.rules` sağlar.
+- Giriş: Google'ın sayfasına gidilir, `#id_token=…` ile dönülür, kimlik Firebase'e verilir. Şifre siteye hiç gelmez. Sitenin adresi değişirse Google Cloud > Credentials > Web client içine yeni dönüş adresi eklenir (sondaki `/` dahil); `http://localhost:5177/` de orada kayıtlıdır.
+- Firestore'da ad, e-posta ya da Firebase kimliği hiçbir belgeye yazılmaz. Kişinin belgeleri `SHA-256(Firebase kimliği)` ile adlanır; aynı özeti `cloud.js` (`hash`) ve kurallar (`me()`) hesaplar. Ad ve e-posta yalnızca Firebase Authentication listesinde ve kişinin kendi cihazında durur.
+- Belgeler: `app/shared` (ortak Gemini anahtarı, yalnızca üyeler okur), `invites/<kod>` (7 gün, tek kullanım), `members/<özet>` (yalnızca katıldığı kod; yönetici, kurulum koduyla katılandır), `users/<özet>` (kayıtlar, gzip; yalnızca sahibi okur).
+- Kurallar: `firestore.rules` içindeki `KURULUM_KODU` yerine gerçek kod konup konsola yapıştırılır. Kodlu hâli `firebase-kurallar.txt` dosyasında, depoya girmez. Yönetici hesabı `…/spokenova/#davet=<kurulum kodu>` ile açılır.
+- Authentication listesinden silinen kişi yeniden girince yeni kimlik alır, eski kayıtlarına ulaşamaz. Birini çıkarmak için uygulamadaki “Çıkar” kullanılır; yeni davetle dönerse kayıtları durur.
+- `talk2me-93701` ve `t2m.` uygulamanın eski adından kaldı: proje kimliği değiştirilemez, önek değişirse eski kayıtlar bulunamaz. Kullanıcı ikisini de görmez.
+- Bu cihazda: oturum `t2m.session`, kayıtlar `t2m.u-<özet>.<kayıt>`. Bir hesabın verisini başka hesaba gösterme. Gemini anahtarını koda yazma. Yapıştırılan metinler buluta gitmez.
+- `img/google.png` Google'ın resmî düğme paketindendir; logoyu ve düğme renklerini değiştirme.
 - Kural ve bulut testleri Firestore emülatörü ister (Java): emülatörü aç, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 node --test`. Emülatör yoksa atlanır.
 
 ## Yayın
-https://paem2donem.github.io/Talk2Me/ (`gh-pages` dalı = `public/` klasörü). Güncelleme: commit, `git push`, sonra `git subtree push --prefix public origin gh-pages`. Bir görsel veya önbellek listesi değişirse `sw.js` içindeki `CACHE` sürümünü artır.
+https://paem2donem.github.io/spokenova/ (`gh-pages` dalı = `public/` klasörü). Güncelleme: commit, `git push`, sonra `git subtree push --prefix public origin gh-pages`. Bir görsel veya önbellek listesi değişirse `sw.js` içindeki `CACHE` sürümünü artır.

@@ -1,28 +1,20 @@
-// Firebase'e SDK'sız erişim: giriş (Identity Toolkit) ve kayıtlar (Firestore).
-// Bu iki değer gizli değildir, sitede görünmeleri normaldir; neyin kime açık olduğunu firestore.rules belirler.
+// Firebase'e SDK'sız erişim: Google ile giriş (Identity Toolkit) ve kayıtlar (Firestore).
+// Bu değerler gizli değildir, sitede görünmeleri normaldir; neyin kime açık olduğunu firestore.rules belirler.
 import { base64 } from './logic.js';
 
-export const CLOUD = { project: 'talk2me-93701', key: 'AIzaSyDQoKrPbYS9KGxmK48J-84UmOAnJqBt8sc' };
+export const CLOUD = { project: 'talk2me-93701', key: 'AIzaSyDQoKrPbYS9KGxmK48J-84UmOAnJqBt8sc', google: '673350906859-lqhickvrpd6n0usi3jq29flnijs0gpk5.apps.googleusercontent.com' };
 const ID = 'https://identitytoolkit.googleapis.com/v1/accounts:', TOKEN = 'https://securetoken.googleapis.com/v1/token', STORE = 'https://firestore.googleapis.com/v1/';
 export const SETUP = 'KUR-'; // yönetici hesabını açan kod böyle başlar
 
-// "Ayşe Nur" ile "aysenur" aynı hesaptır.
-export const slug = (name) => name.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[^a-z0-9]+/g, '');
-// Firebase kullanıcı adı yerine e-posta ister. example.com kimseye verilmez, yani bu adresler kimsenin olamaz.
-const mail = (name) => `${slug(name)}@talk2me.example.com`;
-
-const WRONG = 'Kullanıcı adı ya da şifre yanlış. Şifreni unuttuysan seni davet eden kişiye haber ver.';
+const AGAIN = 'Google girişi tamamlanmadı, yeniden dene.';
 const TEXT = {
-  INVALID_LOGIN_CREDENTIALS: WRONG, EMAIL_NOT_FOUND: WRONG, INVALID_PASSWORD: WRONG,
-  EMAIL_EXISTS: 'Bu kullanıcı adı alınmış. Senin değilse başka bir ad seç, seninse şifreni kontrol et.',
-  WEAK_PASSWORD: 'Şifre en az 6 karakter olsun.',
+  GOOGLE: AGAIN, INVALID_IDP_RESPONSE: AGAIN, MISSING_OR_INVALID_NONCE: AGAIN,
   TOO_MANY_ATTEMPTS_TRY_LATER: 'Çok fazla deneme oldu. Birkaç dakika sonra yeniden dene.',
   USER_DISABLED: 'Bu hesap kapatılmış.',
   INVITE: 'Davet geçersiz, kullanılmış ya da süresi dolmuş. Yeni bir davet iste.',
-  NOT_MEMBER: 'Bu hesabın üyeliği yok. Davet kodunu yazıp “Hesap aç”a dokun.',
   SESSION: 'Oturumun kapandı, yeniden giriş yap.',
   PERMISSION_DENIED: 'Bu hesabın erişimi kapatılmış. Seni davet eden kişiye sor.',
-  OPERATION_NOT_ALLOWED: 'Firebase’de e-posta/şifre ile giriş açılmamış.', CONFIGURATION_NOT_FOUND: 'Firebase’de giriş sistemi açılmamış.',
+  OPERATION_NOT_ALLOWED: 'Firebase’de Google ile giriş açılmamış.',
 };
 export class CloudError extends Error {
   constructor(code) { super(TEXT[code] ?? `Sunucu isteği kabul etmedi (${code}).`); this.code = code; }
@@ -42,33 +34,45 @@ async function call(url, body, headers) {
 
 /* ---------- Giriş ---------- */
 
-let auth = null; // { uid, refresh, id, until }: id bir saat geçerlidir, refresh ile yenilenir
+// Kişi Firestore'da adıyla ya da e-postasıyla değil, kimliğinin bu özetiyle tanınır; firestore.rules da aynısını hesaplar.
+export const hash = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), (x) => x.toString(16).padStart(2, '0')).join('');
+
+// Google'ın giriş sayfası. Hesap orada seçilir, back adresine #id_token=… ile dönülür; şifre bu siteye hiç gelmez.
+export const googleUrl = (back, state, nonce) => `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
+  client_id: CLOUD.google, redirect_uri: back, response_type: 'id_token', scope: 'openid email profile', prompt: 'select_account', state, nonce,
+})}`;
+function claims(jwt) {
+  try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))); } catch { return {}; }
+}
+
+let auth = null; // { who, refresh, token, until }: token bir saat geçerlidir, refresh ile yenilenir
 let renewing = null, saved = () => {};
-const keep = (o) => {
-  auth = { uid: o.localId ?? o.user_id, refresh: o.refreshToken ?? o.refresh_token, id: o.idToken ?? o.id_token, until: Date.now() + (Number(o.expiresIn ?? o.expires_in) - 300) * 1000 };
+function keep(o) {
+  Object.assign(auth, { refresh: o.refreshToken ?? o.refresh_token, token: o.idToken ?? o.id_token, until: Date.now() + (Number(o.expiresIn ?? o.expires_in) - 300) * 1000 });
   saved(auth.refresh);
-  return { uid: auth.uid, refresh: auth.refresh };
-};
-export function resume({ uid, refresh }, onRefresh) {
-  auth ??= { uid, refresh, id: '', until: 0 };
+}
+export function resume({ id, refresh }, onRefresh) {
+  auth ??= { who: id, refresh, token: '', until: 0 };
   saved = onRefresh;
 }
-const enter = async (op, name, password) => keep(await call(`${ID}${op}?key=${CLOUD.key}`, { email: mail(name), password, returnSecureToken: true }));
-export const signIn = (name, password) => enter('signInWithPassword', name, password);
-export const signUp = (name, password) => enter('signUp', name, password);
-export async function changePassword(name, old, password) {
-  await signIn(name, old); // Google yeni girilmiş bir oturum ister
-  keep(await call(`${ID}update?key=${CLOUD.key}`, { idToken: auth.id, password, returnSecureToken: true }));
+// nonce: giderken üretilen sayı. Tutmuyorsa kimlik bu girişe ait değildir.
+export async function signIn(jwt, nonce) {
+  const c = claims(jwt);
+  if (!nonce || c.nonce !== nonce) throw new CloudError('GOOGLE');
+  const o = await call(`${ID}signInWithIdp?key=${CLOUD.key}`, { postBody: `${new URLSearchParams({ id_token: jwt, providerId: 'google.com' })}`, requestUri: 'http://localhost', returnSecureToken: true });
+  auth = { who: await hash(o.localId) };
+  keep(o);
+  return { id: auth.who, name: c.name || c.email.split('@')[0], mail: c.email, refresh: auth.refresh };
 }
 async function renew() {
   try {
     keep(await call(`${TOKEN}?key=${CLOUD.key}`, new URLSearchParams({ grant_type: 'refresh_token', refresh_token: auth.refresh })));
-    return auth.id;
+    return auth.token;
   } catch (e) {
     throw ['TOKEN_EXPIRED', 'USER_NOT_FOUND', 'USER_DISABLED', 'INVALID_REFRESH_TOKEN'].includes(e.code) ? new CloudError('SESSION') : e;
   }
 }
-const bearer = async () => ({ Authorization: `Bearer ${Date.now() < auth.until ? auth.id : await (renewing ??= renew().finally(() => { renewing = null; }))}` });
+const bearer = async () => ({ Authorization: `Bearer ${Date.now() < auth.until ? auth.token : await (renewing ??= renew().finally(() => { renewing = null; }))}` });
 
 /* ---------- Belgeler ---------- */
 
@@ -85,28 +89,27 @@ async function read(path, open) {
 
 /* ---------- Üyelik ve davet ---------- */
 
-// Davet giriş yapmadan da sorulur; geçersizse boşuna hesap açılmaz.
+// Davet giriş yapmadan da sorulur; geçersizse boşuna Google'a gidilmez.
 export const inviteOk = async (code) => /^[\w-]{8,40}$/.test(code) && Date.parse((await read(`/invites/${code}`, true))?.fields.until.timestampValue) > Date.now();
 // Üyelik yazılırken davet aynı işlemde silinir; kurallar bunu şart koşar.
-export async function join(name, code) {
-  const { uid } = auth, first = code.startsWith(SETUP);
+export async function join(code) {
   try {
-    await commit(put(`/members/${slug(name)}`, text({ uid, name, code })), first ? put('/app/owner', text({ uid, code })) : { delete: docs(`/invites/${code}`) });
+    await commit(put(`/members/${auth.who}`, text({ code })), ...(code.startsWith(SETUP) ? [] : [{ delete: docs(`/invites/${code}`) }]));
   } catch (e) { throw e.code === 'PERMISSION_DENIED' ? new CloudError('INVITE') : e; }
 }
-// Üyenin görünen adı; üye değilse ''.
-export async function membership(name) {
-  const f = (await read(`/members/${slug(name)}`))?.fields;
-  return f?.uid.stringValue === auth.uid ? f.name.stringValue : '';
+// Üye değilse null. Yönetici, kurulum koduyla üye olandır.
+export async function membership() {
+  const d = await read(`/members/${auth.who}`);
+  return d && { owner: d.fields.code.stringValue.startsWith(SETUP) };
 }
-export const isOwner = () => read('/app/owner').then(Boolean, (e) => { if (e.code === 'PERMISSION_DENIED') return false; throw e; });
 
 export async function invite() {
   const code = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
   await commit(put(`/invites/${code}`, { until: { timestampValue: new Date(Date.now() + 7 * 864e5).toISOString() } }));
   return code;
 }
-export const members = async () => ((await read('/members?pageSize=300')).documents ?? []).map((d) => ({ slug: d.name.split('/').pop(), name: d.fields.name.stringValue }));
+// Kimin kim olduğu hiçbir belgede yazmaz; yönetici üyeleri katılma zamanıyla ayırt eder.
+export const members = async () => ((await read('/members?pageSize=300')).documents ?? []).map((d) => ({ id: d.name.split('/').pop(), since: Date.parse(d.createTime) })).sort((a, b) => a.since - b.since);
 export const removeMember = (id) => commit({ delete: docs(`/members/${id}`) });
 
 /* ---------- Ortak anahtar ve kayıtlar ---------- */
@@ -119,14 +122,14 @@ const stream = (data, kind) => new Response(new Blob([data]).stream().pipeThroug
 const zip = async (state) => base64(new Uint8Array(await stream(JSON.stringify(state), new CompressionStream('gzip')).arrayBuffer()));
 const unzip = (b64) => stream(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), new DecompressionStream('gzip')).json();
 
-export async function loadRecords(id) {
-  const d = await read(`/users/${id}`);
+export async function loadRecords() {
+  const d = await read(`/users/${auth.who}`);
   return d && { state: await unzip(d.fields.z.bytesValue), tag: d.updateTime };
 }
 // tag: okunan sürüm. false dönerse arada öbür cihaz yazmıştır.
-export async function saveRecords(id, state, tag) {
+export async function saveRecords(state, tag) {
   try {
-    await commit(put(`/users/${id}`, { z: { bytesValue: await zip(state) } }, tag ? { updateTime: tag } : { exists: false }));
+    await commit(put(`/users/${auth.who}`, { z: { bytesValue: await zip(state) } }, tag ? { updateTime: tag } : { exists: false }));
     return true;
   } catch (e) {
     if (['FAILED_PRECONDITION', 'ALREADY_EXISTS', 'ABORTED', 'NOT_FOUND'].includes(e.code)) return false;

@@ -8,7 +8,7 @@
 <meta name="description" content="Sesli İngilizce sohbet ve okuma pratiği">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121d2f" media="(prefers-color-scheme: dark)">
-<title>Talk2Me</title>
+<title>Spokenova</title>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -49,9 +49,9 @@
 
 <header id="bar">
   <button id="back" class="icon" aria-label="Geri" hidden><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
-  <button id="brand" aria-label="Talk2Me ana sayfa">
+  <button id="brand" aria-label="Spokenova ana sayfa">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="tone" width="64" height="64" rx="15"/><path class="one" transform="translate(20.5 36.5) rotate(180) scale(1.12)" d="M10 0A10 10 0 1 0-1 9.95C-1.6 13.4-4 16-8 17.6 3.4 18.4 10 11 10 0Z"/><path class="two" transform="translate(43.5 27.5) scale(1.12)" d="M10 0A10 10 0 1 0-1 9.95C-1.6 13.4-4 16-8 17.6 3.4 18.4 10 11 10 0Z"/></svg>
-    <span>Talk<b>2</b>Me</span>
+    <span>Spoke<b>nova</b></span>
   </button>
   <h1 id="title" hidden></h1>
   <button id="toggleText" class="pill" aria-pressed="true" hidden></button>
@@ -64,17 +64,15 @@
   <form id="enter" class="panel" hidden>
     <h1 id="enterTitle"></h1>
     <p id="enterIntro" class="muted"></p>
-    <label>Kullanıcı adı <input id="userName" name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
-    <label>Şifre <input id="userPass" name="password" type="password" autocomplete="current-password"></label>
-    <label class="check"><input id="showPass" type="checkbox"> Şifreyi göster</label>
     <div id="newOnly" hidden>
       <fieldset class="levels"><legend>İngilizce seviyen</legend><div id="levelPick"></div></fieldset>
       <label id="codeRow">Davet kodu <input id="code" autocomplete="off" spellcheck="false"></label>
       <p class="muted">Sohbet cevaplarını Google üretir ve konuşmaları ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma. Google’ın kuralı gereği 18 yaşından büyük olmalısın.</p>
     </div>
     <p id="enterError" class="warn" role="alert"></p>
+    <button id="google" type="button"><img src="img/google.png" width="20" height="20" alt="" loading="lazy"><span id="googleText"></span></button>
     <button id="enterGo" class="primary"></button>
-    <button id="enterSwap" class="link" type="button"></button>
+    <button id="enterSwap" class="link" type="button">Başka bir Google hesabı seç</button>
   </form>
   <section id="old" hidden>
     <h1>Bu cihazda eski kayıtlar var</h1>
@@ -175,12 +173,6 @@
     <div class="account"><span id="myFace"></span><p><strong id="myName"></strong><small id="myRole"></small></p><button id="logout" class="pill" type="button">Çıkış yap</button></div>
     <label>İngilizce seviyem <select id="myLevel"></select></label>
     <p id="settingsError" class="warn" role="alert"></p>
-    <details><summary>Şifremi değiştir</summary>
-      <label>Şimdiki şifre <input id="passOld" type="password" autocomplete="current-password"></label>
-      <label>Yeni şifre <input id="passNew" type="password" autocomplete="new-password"></label>
-      <button id="passGo" class="pill" type="button">Şifreyi değiştir</button>
-      <p id="passInfo" class="muted" role="status"></p>
-    </details>
   </section>
   <section id="ownerBox" hidden>
     <label>Ortak Gemini anahtarı <input id="key" class="masked" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
@@ -205,7 +197,7 @@
     <label>Düzeltme açıklamaları <select id="explain"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
     <label class="check"><input id="handsfree" type="checkbox"> Eller serbest: bot susunca mikrofon açılsın, ben susunca göndersin</label>
   </section>
-  <p class="muted">Derslerin, defterlerin ve tercihlerin hesabında tutulur, telefonunda ve bilgisayarında aynı görünür. Yapıştırdığın metinler yalnızca bu cihazda kalır. Google, konuşmaları ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma. <span id="syncTime"></span></p>
+  <p class="muted">Derslerin, defterlerin ve tercihlerin hesabında tutulur, telefonunda ve bilgisayarında aynı görünür. Kayıtlarında adın ve e-postan yazmaz, yapıştırdığın metinler yalnızca bu cihazda kalır. Google, konuşmaları ürünlerini geliştirmek için kullanabilir; gizli veya resmî bilgi paylaşma. <span id="syncTime"></span></p>
   <div class="actions">
     <button class="pill" data-close>Vazgeç</button>
     <button id="saveSettings" class="primary">Kaydet</button>

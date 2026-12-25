@@ -1,40 +1,41 @@
 // Denemeler için sahte Google girişi. Firestore istekleri yerel emülatöre gider, yani güvenlik kuralları gerçektir.
 const real = globalThis.fetch;
-const b64 = (x) => Buffer.from(JSON.stringify(x)).toString('base64url');
+const jwt = (x) => `${[{ alg: 'none', typ: 'JWT' }, x].map((p) => Buffer.from(JSON.stringify(p)).toString('base64url')).join('.')}.`;
 
+export const CLIENT = 'deneme.apps.googleusercontent.com';
 export function fakeCloud(host, project) {
-  const users = new Map(); // e-posta → { uid, password, refresh }
+  const users = new Map(); // Google hesabı (e-posta) → { uid, refresh }
+  const used = new Set();
   let n = 0;
-  const jwt = (email, uid) => {
-    const t = Math.floor(Date.now() / 1000);
-    return `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ iss: `https://securetoken.google.com/${project}`, aud: project, auth_time: t, iat: t, exp: t + 3600, sub: uid, user_id: uid, email, firebase: { identities: { email: [email] }, sign_in_provider: 'password' } })}.`;
-  };
+  const now = () => Math.floor(Date.now() / 1000);
+  const session = (email, { uid }) => jwt({ iss: `https://securetoken.google.com/${project}`, aud: project, auth_time: now(), iat: now(), exp: now() + 3600, sub: uid, user_id: uid, email, firebase: { identities: { 'google.com': [uid], email: [email] }, sign_in_provider: 'google.com' } });
   const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
   const fail = (message) => json(400, { error: { code: 400, message, status: 'INVALID_ARGUMENT' } });
-  const fake = { users, life: '3600', calls: [], async fetch(url, { method = 'GET', headers = {}, body } = {}) {
-    const u = new URL(url);
-    fake.calls.push(`${method} ${u.pathname.split(/[/:]/).pop()}`);
-    if (u.host === 'firestore.googleapis.com') return real(`http://${host}${u.pathname}${u.search}`, { method, headers, body });
-    if (u.host === 'securetoken.googleapis.com') {
-      const refresh = new URLSearchParams(String(body)).get('refresh_token');
-      const [email, x] = [...users].find(([, v]) => v.refresh === refresh) ?? [];
-      return x ? json(200, { id_token: jwt(email, x.uid), refresh_token: refresh, user_id: x.uid, expires_in: '3600' }) : fail('TOKEN_EXPIRED');
-    }
-    const op = u.pathname.split(':')[1], b = JSON.parse(body);
-    const issue = (email) => { const x = users.get(email); return json(200, { localId: x.uid, email, idToken: jwt(email, x.uid), refreshToken: x.refresh, expiresIn: fake.life }); };
-    if (op === 'signUp') {
-      if (users.has(b.email)) return fail('EMAIL_EXISTS');
-      if (b.password.length < 6) return fail('WEAK_PASSWORD : Password should be at least 6 characters');
-      users.set(b.email, { uid: `u${++n}`, password: b.password, refresh: `r${++n}` });
-      return issue(b.email);
-    }
-    if (op === 'signInWithPassword') return users.get(b.email)?.password === b.password ? issue(b.email) : fail('INVALID_LOGIN_CREDENTIALS');
-    if (op === 'update') {
-      const { email } = JSON.parse(Buffer.from(b.idToken.split('.')[1], 'base64url')), x = users.get(email);
-      Object.assign(x, { password: b.password, refresh: `r${++n}` }); // öbür cihazların oturumu düşer
-      return issue(email);
-    }
-    return fail('OPERATION_NOT_ALLOWED');
-  } };
+  const fake = { users, life: '3600', calls: [],
+    // Google'ın giriş sayfası: seçilen hesapla hangi adrese dönüleceği.
+    page(url, { name, email } = {}) {
+      const q = Object.fromEntries(new URL(url).searchParams);
+      const back = !email ? { error: 'access_denied' } : { id_token: jwt({ iss: 'https://accounts.google.com', aud: q.client_id, sub: email, email, email_verified: true, name, nonce: q.nonce, iat: now(), exp: now() + 3600, jti: ++n }), authuser: 0, prompt: 'none' };
+      return `${q.redirect_uri}#${new URLSearchParams({ state: q.state, ...back })}`;
+    },
+    async fetch(url, { method = 'GET', headers = {}, body } = {}) {
+      const u = new URL(url);
+      fake.calls.push(`${method} ${u.pathname.split(/[/:]/).pop()}`);
+      if (u.host === 'firestore.googleapis.com') return real(`http://${host}${u.pathname}${u.search}`, { method, headers, body });
+      if (u.host === 'securetoken.googleapis.com') {
+        const refresh = new URLSearchParams(String(body)).get('refresh_token');
+        const [email, x] = [...users].find(([, v]) => v.refresh === refresh) ?? [];
+        return x ? json(200, { id_token: session(email, x), refresh_token: refresh, user_id: x.uid, expires_in: '3600' }) : fail('TOKEN_EXPIRED');
+      }
+      if (!u.pathname.endsWith(':signInWithIdp')) return fail('OPERATION_NOT_ALLOWED');
+      const b = JSON.parse(body), post = new URLSearchParams(b.postBody), token = post.get('id_token');
+      const c = JSON.parse(Buffer.from(token.split('.')[1], 'base64url'));
+      if (post.get('providerId') !== 'google.com' || !b.requestUri || !b.returnSecureToken || c.aud !== CLIENT) return fail('INVALID_IDP_RESPONSE : The supplied auth credential is malformed.');
+      if (used.has(token)) return fail('MISSING_OR_INVALID_NONCE : Duplicate credential received.');
+      used.add(token);
+      if (!users.has(c.email)) users.set(c.email, { uid: `Uid${++n}`, refresh: `r${++n}` });
+      const x = users.get(c.email);
+      return json(200, { providerId: 'google.com', localId: x.uid, email: c.email, displayName: c.name, idToken: session(c.email, x), refreshToken: x.refresh, expiresIn: fake.life });
+    } };
   return fake;
 }

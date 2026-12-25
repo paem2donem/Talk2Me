@@ -1,2 +1,2 @@
-{"name":"Talk2Me","short_name":"Talk2Me","description":"Sesli İngilizce sohbet ve okuma pratiği","lang":"tr","start_url":"./","scope":"./","display":"standalone","background_color":"#0f2340","theme_color":"#0f2340",
+{"name":"Spokenova","short_name":"Spokenova","description":"Sesli İngilizce sohbet ve okuma pratiği","lang":"tr","start_url":"./","scope":"./","display":"standalone","background_color":"#0f2340","theme_color":"#0f2340",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
