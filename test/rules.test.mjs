@@ -5,6 +5,7 @@ import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { setupRules } from '../tools/fake-cloud.mjs';
 
 const HOST = process.env.FIRESTORE_EMULATOR_HOST, P = 'demo-rules', SETUP = 'KURULUM_KODU';
 const skip = HOST ? false : 'emülatör kapalı';
@@ -42,11 +43,16 @@ const records = (u) => `/users/${u.id}`;
 
 before(async () => {
   if (skip) return;
-  const content = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  const content = setupRules(SETUP);
   const r = await fetch(`http://${HOST}/emulator/v1/projects/${P}:securityRules`, { method: 'PUT', body: JSON.stringify({ rules: { files: [{ name: 'firestore.rules', content }] } }) });
   assert.equal(r.status, 200, await r.text());
 });
 beforeEach(() => !skip && fetch(`http://${HOST}/emulator/v1/${DB}`, { method: 'DELETE' }));
+
+test('yayındaki kurallarda kurulum kodu kimseyi üye yapmaz', () => {
+  const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8').replace(/\/\/.*/g, '');
+  assert.deepEqual(rules.split(/(?=function |match )/).filter((x) => x.includes(SETUP)).map((x) => x.slice(0, 16)), ['function owner()']);
+});
 
 test('kurulum: yalnızca kurulum kodunu bilen yönetici olur', { skip }, async () => {
   assert.equal(await setup(ali, 'tahmin'), 403);

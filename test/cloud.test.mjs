@@ -1,10 +1,9 @@
 import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { CloudError, googleUrl, hash } from '../public/cloud.js';
 import { EMPTY } from '../public/sync.js';
-import { fakeCloud, CLIENT } from '../tools/fake-cloud.mjs';
+import { fakeCloud, setupRules, CLIENT } from '../tools/fake-cloud.mjs';
 
 test('hata kodları Türkçe açıklanır', () => {
   assert.match(new CloudError('INVALID_IDP_RESPONSE').message, /yeniden dene/);
@@ -32,7 +31,7 @@ const signIn = (m, who) => m.signIn(token(m, who), 'n');
 
 before(async () => {
   if (skip) return;
-  const content = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8').replaceAll('KURULUM_KODU', SETUP);
+  const content = setupRules(SETUP);
   const r = await real(`http://${HOST}/emulator/v1/projects/${P}:securityRules`, { method: 'PUT', body: JSON.stringify({ rules: { files: [{ name: 'firestore.rules', content }] } }) });
   assert.equal(r.status, 200, await r.text());
 });

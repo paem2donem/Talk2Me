@@ -16,10 +16,10 @@ service cloud.firestore {
       return request.auth != null && get(/databases/$(db)/documents/members/$(me())).data.code == 'KURULUM_KODU';
     }
     // Davet süreli ve tek kullanımlıktır: üyelikle aynı işlemde silinmek zorundadır.
+    // Kurulum koduyla üyelik, yönetici kaydolduktan sonra kapatıldı; nasıl açılacağı README'de.
     function invited(code) {
-      return code == 'KURULUM_KODU'
-        || (get(/databases/$(db)/documents/invites/$(code)).data.until > request.time
-          && !existsAfter(/databases/$(db)/documents/invites/$(code)));
+      return get(/databases/$(db)/documents/invites/$(code)).data.until > request.time
+        && !existsAfter(/databases/$(db)/documents/invites/$(code));
     }
 
     match /app/shared {

@@ -1,6 +1,16 @@
 // Denemeler için sahte Google girişi. Firestore istekleri yerel emülatöre gider, yani güvenlik kuralları gerçektir.
+import { readFileSync } from 'node:fs';
+
 const real = globalThis.fetch;
 const jwt = (x) => `${[{ alg: 'none', typ: 'JWT' }, x].map((p) => Buffer.from(JSON.stringify(p)).toString('base64url')).join('.')}.`;
+
+// Yayındaki kurallarda kurulum koduyla üye olunamaz. Denemeler yönetici kaydıyla başladığı için burada o yol açılır.
+export function setupRules(code) {
+  const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  const open = rules.replace(/(function invited\(code\) \{\s+return )([^;]+);/, "$1code == 'KURULUM_KODU' || ($2);");
+  if (open === rules) throw new Error('firestore.rules içinde invited() bulunamadı');
+  return open.replaceAll('KURULUM_KODU', code);
+}
 
 export const CLIENT = 'deneme.apps.googleusercontent.com';
 export function fakeCloud(host, project) {
