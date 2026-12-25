@@ -9,6 +9,7 @@ Sesli İngilizce pratik PWA'sı. Derleme ve bağımlılık yok.
 - `public/live.js`: canlı sohbet bağlantısı (Google Live API, WebSocket) ve gelen sesin çalınması. `public/mic.js`: mikrofonu 16 kHz parçalara çevirir
 - Canlı sohbet (varsayılan): ses konuşurken akar → bot sesle cevap verir → düzeltmeler arkadan ayrı istekle gelir
 - Normal sohbet (ayarlardan ya da canlı bağlantı kurulamayınca kendiliğinden): kayıt → WAV → Gemini (yazıya döküm + yanıt + düzeltme tek istekte) → tarayıcı sesi
+- “Eller serbest” (bot susunca mikrofon açılır) yeni üyede açık başlar (`account.js`, `create`); hesabın tercihidir, cihazlar arasında eşitlenir
 - Okuma dersi: Article → Vocabulary → Comprehension → Discussion → Further Discussion. Hazır dersten açılır ya da Gemini yazar.
 
 ## Hazır dersler
