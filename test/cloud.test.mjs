@@ -62,6 +62,22 @@ test('Google kimliği: bu girişe ait değilse kabul edilmez', async () => {
   await assert.rejects(a.signIn(once, 'n'), /yeniden dene/);
 });
 
+test('kilitli web anahtarı: adres yalnızca giriş isteklerinde gider, kilide takılan üyelikten çıkarılmış sayılmaz', async () => {
+  const sent = [], none = async () => new Response('{"error":{"status":"NOT_FOUND"}}', { status: 404 });
+  const net = (hide) => { globalThis.fetch = (u, o) => { sent.push([new URL(u).host.split('.')[0], o.referrerPolicy]); return u.includes('//firestore.') ? none() : google.fetch(u, hide ? { ...o, referrerPolicy: 'no-referrer' } : o); }; };
+  net();
+  const a = await device(), { id, refresh } = await signIn(a, ALI);
+  const b = await device();
+  b.resume({ id, refresh }, () => {});
+  assert.equal(await b.membership(), null);
+  assert.deepEqual(sent, [['identitytoolkit', 'strict-origin'], ['securetoken', 'strict-origin'], ['firestore', undefined]]);
+  net(true); // adresi gizleyen eklenti ya da başka bir site
+  await assert.rejects(signIn(a, ALI), (x) => x.code === 'ADDRESS' && /adresinden/.test(x.message));
+  const c = await device();
+  c.resume({ id, refresh }, () => {});
+  await assert.rejects(c.membership(), (x) => x.code === 'ADDRESS');
+});
+
 test('yönetici hesabı, ortak anahtar, davet ve üyelik', { skip }, async () => {
   const a = await owner();
   assert.deepEqual(await a.membership(), { owner: true });

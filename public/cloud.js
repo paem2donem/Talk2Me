@@ -1,5 +1,6 @@
 // Firebase'e SDK'sız erişim: Google ile giriş (Identity Toolkit) ve kayıtlar (Firestore).
 // Bu değerler gizli değildir, sitede görünmeleri normaldir; neyin kime açık olduğunu firestore.rules belirler.
+// Web anahtarı ayrıca Google Cloud'da kilitlidir: yalnızca bu sitenin adresinden ve yalnızca giriş için çalışır.
 import { base64 } from './logic.js';
 
 export const CLOUD = { project: 'talk2me-93701', key: 'AIzaSyDQoKrPbYS9KGxmK48J-84UmOAnJqBt8sc', google: '673350906859-lqhickvrpd6n0usi3jq29flnijs0gpk5.apps.googleusercontent.com' };
@@ -13,6 +14,7 @@ const TEXT = {
   USER_DISABLED: 'Bu hesap kapatılmış.',
   INVITE: 'Davet geçersiz, kullanılmış ya da süresi dolmuş. Yeni bir davet iste.',
   SESSION: 'Oturumun kapandı, yeniden giriş yap.',
+  ADDRESS: 'Google bu adresten girişi kabul etmedi. Spokenova’yı kendi adresinden aç; gizlilik eklentin varsa bu site için kapatıp yeniden dene.',
   PERMISSION_DENIED: 'Bu hesabın erişimi kapatılmış. Seni davet eden kişiye sor.',
   OPERATION_NOT_ALLOWED: 'Firebase’de Google ile giriş açılmamış.',
 };
@@ -20,10 +22,10 @@ export class CloudError extends Error {
   constructor(code) { super(TEXT[code] ?? `Sunucu isteği kabul etmedi (${code}).`); this.code = code; }
 }
 
-async function call(url, body, headers) {
+async function call(url, body, headers, referrerPolicy) {
   const form = body instanceof URLSearchParams;
   const res = await fetch(url, {
-    cache: 'no-store', signal: AbortSignal.timeout?.(20000), headers: { ...(body && !form && { 'Content-Type': 'application/json' }), ...headers },
+    cache: 'no-store', referrerPolicy, signal: AbortSignal.timeout?.(20000), headers: { ...(body && !form && { 'Content-Type': 'application/json' }), ...headers },
     ...(body && { method: 'POST', body: form ? body : JSON.stringify(body) }),
   });
   const out = await res.json().catch(() => ({}));
@@ -31,6 +33,9 @@ async function call(url, body, headers) {
   // Giriş servisi kodu iletinin başında, Firestore status alanında verir.
   throw new CloudError(/^[A-Z][A-Z_]{4,}/.exec(out.error?.message)?.[0] ?? out.error?.status ?? res.status);
 }
+// Web anahtarlı istek. Sayfa hiçbir yere adresini göndermez; kilit adrese baktığı için burada yalnızca kökü gider.
+// Kilide takılmak üyelikten çıkarılmak değildir, o yüzden kodu ayrılır.
+const keyed = (url, body) => call(`${url}?key=${CLOUD.key}`, body, {}, 'strict-origin').catch((e) => { throw e.code === 'PERMISSION_DENIED' ? new CloudError('ADDRESS') : e; });
 
 /* ---------- Giriş ---------- */
 
@@ -59,14 +64,14 @@ export function resume({ id, refresh }, onRefresh) {
 export async function signIn(jwt, nonce) {
   const c = claims(jwt);
   if (!nonce || c.nonce !== nonce) throw new CloudError('GOOGLE');
-  const o = await call(`${ID}signInWithIdp?key=${CLOUD.key}`, { postBody: `${new URLSearchParams({ id_token: jwt, providerId: 'google.com' })}`, requestUri: 'http://localhost', returnSecureToken: true });
+  const o = await keyed(`${ID}signInWithIdp`, { postBody: `${new URLSearchParams({ id_token: jwt, providerId: 'google.com' })}`, requestUri: 'http://localhost', returnSecureToken: true });
   auth = { who: await hash(o.localId) };
   keep(o);
   return { id: auth.who, name: c.name || c.email.split('@')[0], mail: c.email, refresh: auth.refresh };
 }
 async function renew() {
   try {
-    keep(await call(`${TOKEN}?key=${CLOUD.key}`, new URLSearchParams({ grant_type: 'refresh_token', refresh_token: auth.refresh })));
+    keep(await keyed(TOKEN, new URLSearchParams({ grant_type: 'refresh_token', refresh_token: auth.refresh })));
     return auth.token;
   } catch (e) {
     throw ['TOKEN_EXPIRED', 'USER_NOT_FOUND', 'USER_DISABLED', 'INVALID_REFRESH_TOKEN'].includes(e.code) ? new CloudError('SESSION') : e;

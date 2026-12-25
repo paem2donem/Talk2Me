@@ -18,10 +18,12 @@ export function fakeCloud(host, project) {
       const back = !email ? { error: 'access_denied' } : { id_token: jwt({ iss: 'https://accounts.google.com', aud: q.client_id, sub: email, email, email_verified: true, name, nonce: q.nonce, iat: now(), exp: now() + 3600, jti: ++n }), authuser: 0, prompt: 'none' };
       return `${q.redirect_uri}#${new URLSearchParams({ state: q.state, ...back })}`;
     },
-    async fetch(url, { method = 'GET', headers = {}, body } = {}) {
+    async fetch(url, { method = 'GET', headers = {}, body, referrerPolicy } = {}) {
       const u = new URL(url);
       fake.calls.push(`${method} ${u.pathname.split(/[/:]/).pop()}`);
       if (u.host === 'firestore.googleapis.com') return real(`http://${host}${u.pathname}${u.search}`, { method, headers, body });
+      // Gerçekteki gibi: web anahtarı siteye kilitlidir, adresini göndermeyen istek geri çevrilir.
+      if (referrerPolicy !== 'strict-origin') return json(403, { error: { code: 403, message: 'Requests from referer <empty> are blocked.', status: 'PERMISSION_DENIED' } });
       if (u.host === 'securetoken.googleapis.com') {
         const refresh = new URLSearchParams(String(body)).get('refresh_token');
         const [email, x] = [...users].find(([, v]) => v.refresh === refresh) ?? [];
