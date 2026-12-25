@@ -74,7 +74,7 @@ function enter(code, jwt, nonce, error) {
         m = { owner: c.startsWith(cloud.SETUP) };
       }
       const p = await person(who, m.owner);
-      note(p, { ...(level === 'A2' && { rate: 0.85 }), me: level, level, at: Date.now() });
+      note(p, { handsfree: true, ...(level === 'A2' && { rate: 0.85 }), me: level, level, at: Date.now() });
       done(p);
     };
     $('levelPick').replaceChildren(...Object.entries(LEVELS).map(([id, v]) => {
