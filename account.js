@@ -1,16 +1,16 @@
-// Hesaplar: giriş, davetle hesap açma ve bu cihazdaki eski profillerin hesaba taşınması.
+// Hesaplar: Google ile giriş, davetle üyelik ve bu cihazdaki eski profillerin hesaba taşınması.
 // Modül, biri giriş yapana kadar bekler (top-level await); app.js ancak ondan sonra çalışır.
 import { $, el } from './dom.js';
 import { LEVELS, levelOf } from './logic.js';
 import * as cloud from './cloud.js';
 
-const HERE = 't2m.session', LAST = 't2m.last', OLD = 't2m.people';
+const HERE = 't2m.session', TRIP = 't2m.trip', OLD = 't2m.people'; // TRIP: Google'a gidip dönerken bekleyen davet kodu ve giriş sayıları
 const load = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-export const prefix = (p) => `t2m.u-${p.slug}.`; // her hesabın kayıtları bu cihazda da ayrı adlarla durur
+export const prefix = (p) => `t2m.u-${p.id}.`; // her hesabın kayıtları bu cihazda da ayrı adlarla durur
 
 export function avatar(name) {
-  const a = el('span', `avatar tone${[...cloud.slug(name)].reduce((n, c) => n + c.charCodeAt(0), 0) % 4}`, [...name][0].toLocaleUpperCase('tr'));
+  const a = el('span', `avatar tone${[...name].reduce((n, c) => n + c.codePointAt(0), 0) % 4}`, [...name][0].toLocaleUpperCase('tr'));
   a.setAttribute('aria-hidden', 'true');
   return a;
 }
@@ -20,58 +20,63 @@ const note = (p, x) => save(`${prefix(p)}settings`, { ...load(`${prefix(p)}setti
 // Kayıtlar bu cihazda kalır, aynı hesapla girince yeniden görünür. Ortak anahtar silinir.
 function leave(p) {
   note(p, { key: '' });
-  save(LAST, p.name);
   localStorage.removeItem(HERE);
 }
 export function signOut() {
   leave(me);
   location.reload(); // önceki kişiden bellekte bir şey kalmasın
 }
-export const newPassword = (old, password) => cloud.changePassword(me.slug, old, password);
 
-/* ---------- Giriş ve hesap açma ---------- */
+/* ---------- Giriş ve üyelik ---------- */
 
-async function person(name, shown, a) {
-  const [owner, key] = await Promise.all([cloud.isOwner(), cloud.sharedKey()]);
-  const p = { slug: cloud.slug(name), name: shown, ...a, owner };
+function toGoogle(code) {
+  const trip = { code, state: crypto.randomUUID(), nonce: crypto.randomUUID() };
+  save(TRIP, trip);
+  location.assign(cloud.googleUrl(new URL('.', location.href).href, trip.state, trip.nonce));
+}
+async function person(a, owner) {
+  const p = { ...a, owner }, key = await cloud.sharedKey();
   if (key) note(p, { key });
   return p;
 }
-async function logIn(name, password) {
-  const a = await cloud.signIn(name, password), shown = await cloud.membership(name);
-  if (!shown) throw new cloud.CloudError('NOT_MEMBER');
-  return person(name, shown, a);
-}
-async function create(name, password, code, level) {
-  if (!code.startsWith(cloud.SETUP) && !(await cloud.inviteOk(code))) throw new cloud.CloudError('INVITE');
-  let a;
-  try { a = await cloud.signUp(name, password); } catch (e) {
-    if (e.code !== 'EMAIL_EXISTS') throw e;
-    // Kendi hesabı olabilir: yarım kalmış kayıt ya da bağlantıyı yeniden açan üye.
-    a = await cloud.signIn(name, password).catch((x) => { throw x.code === 'INVALID_LOGIN_CREDENTIALS' ? e : x; });
-  }
-  let shown = await cloud.membership(name);
-  if (!shown) await cloud.join(shown = name, code);
-  const p = await person(name, shown, a);
-  note(p, { ...(level === 'A2' && { rate: 0.85 }), me: level, level, at: Date.now() });
-  return p;
-}
+// Kurulum bağlantısını açan üye henüz yönetici değilse yeniden kaydolur.
+const joined = (m, code) => m && (m.owner || !code.startsWith(cloud.SETUP));
 
-// invited: davet bağlantısındaki kod.
-function enter(invited) {
+// jwt: Google'dan dönüldüyse kimlik. Üye olan doğrudan girer, yeni gelen seviyesini seçip davetiyle üye olur.
+function enter(code, jwt, nonce, error) {
   return new Promise((done) => {
-    let fresh = !!invited, level = '';
-    const paint = () => {
-      $('enterTitle').textContent = invited ? 'Talk2Me’ye hoş geldin' : fresh ? 'Hesap aç' : 'Giriş yap';
-      $('enterIntro').textContent = fresh ? 'Bir kullanıcı adı ve şifre seç. Aynı bilgilerle telefonda da bilgisayarda da kayıtların açılır.' : 'Kayıtların hesabınla gelir, uygulamada senden başkası göremez.';
-      $('enterGo').textContent = fresh ? 'Hesap aç' : 'Giriş yap';
-      $('enterSwap').textContent = fresh ? 'Hesabım var, giriş yap' : 'Hesabın yok mu? Hesap aç';
-      $('newOnly').hidden = !fresh;
-      $('codeRow').hidden = !!invited;
-      $('userPass').autocomplete = fresh ? 'new-password' : 'current-password';
-      $('enterError').textContent = '';
+    let who = null, level = ''; // who: Google ile girmiş, henüz üye olmamış kişi
+    const paint = (busy, error = '') => {
+      $('enterTitle').textContent = who ? `Hoş geldin, ${who.name}` : 'Spokenova’ya hoş geldin';
+      $('enterIntro').textContent = !who ? 'Google hesabınla gir; kayıtların telefonda da bilgisayarda da seninle gelsin. Uygulamada senden başkası göremez.'
+        : code ? `${who.mail} ile giriş yaptın. Başlamak için seviyeni seç.` : `${who.mail} henüz üye değil. Davet kodunu yaz ya da başka bir hesap seç.`;
+      $('newOnly').hidden = $('enterGo').hidden = $('enterSwap').hidden = !who;
+      $('google').hidden = !!who;
+      $('codeRow').hidden = !!code;
+      $('google').disabled = $('enterGo').disabled = busy;
+      $('googleText').textContent = busy ? 'Bir saniye…' : 'Google ile devam et';
+      $('enterGo').textContent = busy ? 'Bir saniye…' : 'Başla';
+      $('enterError').textContent = error;
     };
-    $('userName').value = load(LAST) ?? '';
+    const run = async (job) => {
+      paint(true);
+      try { await job(); paint(false); } catch (e) { paint(false, e instanceof cloud.CloudError ? e.message : 'Bağlantı kurulamadı. İnternetini kontrol et.'); }
+    };
+    const arrive = async () => {
+      const a = await cloud.signIn(jwt, nonce), m = await cloud.membership();
+      if (joined(m, code)) done(await person(a, m.owner)); else who = a;
+    };
+    const create = async (c) => {
+      let m = await cloud.membership(); // yarıda kesilen ilk deneme üye yapmış olabilir
+      if (!joined(m, c)) {
+        if (!c.startsWith(cloud.SETUP) && !(await cloud.inviteOk(c))) { code = ''; throw new cloud.CloudError('INVITE'); }
+        await cloud.join(c);
+        m = { owner: c.startsWith(cloud.SETUP) };
+      }
+      const p = await person(who, m.owner);
+      note(p, { ...(level === 'A2' && { rate: 0.85 }), me: level, level, at: Date.now() });
+      done(p);
+    };
     $('levelPick').replaceChildren(...Object.entries(LEVELS).map(([id, v]) => {
       const l = el('label'), i = el('input'), t = el('span');
       i.type = 'radio'; i.name = 'levelPick'; i.value = id;
@@ -80,27 +85,23 @@ function enter(invited) {
       l.append(i, t);
       return l;
     }));
-    $('showPass').onchange = (e) => { $('userPass').type = e.target.checked ? 'text' : 'password'; };
-    $('enterSwap').onclick = () => { fresh = !fresh; paint(); };
-    $('enter').onsubmit = async (e) => {
+    $('google').onclick = $('enterSwap').onclick = () => { paint(true); toGoogle(code); };
+    window.addEventListener('pageshow', (e) => { if (e.persisted) paint(false); }); // Google'dan geri tuşuyla dönüldü
+    $('enter').onsubmit = (e) => {
       e.preventDefault();
-      const name = $('userName').value.replace(/\s+/g, ' ').trim(), password = $('userPass').value;
-      const code = invited ?? $('code').value.split('=').pop().trim(); // bağlantının tamamı da yapıştırılabilir
-      const problem = cloud.slug(name).length < 3 ? 'Kullanıcı adında en az 3 harf ya da rakam olsun.' : password.length < 6 ? 'Şifre en az 6 karakter olsun.'
-        : fresh && !level ? 'Seviyeni seç.' : fresh && !code ? 'Davet kodunu yaz. Kodu seni davet eden kişi verir.' : '';
-      $('enterError').textContent = problem;
-      if (problem) return;
-      $('enterGo').disabled = true;
-      $('enterGo').textContent = 'Bir saniye…';
-      try { done(fresh ? await create(name, password, code, level) : await logIn(name, password)); } catch (err) {
-        if (err.code === 'NOT_MEMBER') { fresh = true; invited = undefined; }
-        paint();
-        $('enterError').textContent = err instanceof cloud.CloudError ? err.message : 'Bağlantı kurulamadı. İnternetini kontrol et.';
-      } finally { $('enterGo').disabled = false; }
+      const c = code || $('code').value.split('=').pop().trim(); // bağlantının tamamı da yapıştırılabilir
+      if (!level || !c) paint(false, level ? 'Davet kodunu yaz. Kodu seni davet eden kişi verir.' : 'Seviyeni seç.');
+      else run(() => create(c));
     };
-    paint();
     $('enter').hidden = false;
-    $('userName').focus();
+    if (jwt) { run(arrive); return; }
+    paint(false, error);
+    if (code && !code.startsWith(cloud.SETUP)) cloud.inviteOk(code).then((ok) => {
+      if (ok) return;
+      save(TRIP, {});
+      code = '';
+      paint(false, 'Bu davet kullanılmış ya da süresi dolmuş. Daha önce katıldıysan yine girebilirsin, katılmadıysan yeni bir davet iste.');
+    }, () => {});
   });
 }
 
@@ -108,7 +109,7 @@ function enter(invited) {
 
 // İlk eski profil t2m.<ad>, sonrakiler t2m.<6 hane>.<ad> adlarını kullanırdı.
 const oldPrefix = (p) => (p.id ? `t2m.${p.id}.` : 't2m.');
-const oldKeys = (p) => Object.keys(localStorage).filter((k) => (p.id ? k.startsWith(oldPrefix(p)) : /^t2m\.[^.]+$/.test(k) && ![HERE, LAST, OLD].includes(k)));
+const oldKeys = (p) => Object.keys(localStorage).filter((k) => (p.id ? k.startsWith(oldPrefix(p)) : /^t2m\.[^.]+$/.test(k) && ![HERE, TRIP, OLD].includes(k)));
 const oldPeople = () => load(OLD) ?? (oldKeys({}).some((k) => /\.(?:settings|days|lessons|current)$/.test(k)) ? [{ id: '', name: 'Adsız kayıtlar' }] : []);
 async function opens(p, pin) {
   if (!p.lock) return true;
@@ -155,21 +156,29 @@ function bring(p, list) {
 }
 
 async function open() {
-  const code = location.hash.match(/^#davet=([\w-]+)$/)?.[1];
-  if (code) history.replaceState(null, '', location.pathname + location.search);
+  const sent = new URLSearchParams(location.hash.slice(1)), trip = load(TRIP) ?? {};
+  const invited = sent.get('davet')?.match(/^[\w-]+$/)?.[0], back = sent.has('id_token') || sent.has('error');
+  if (invited || back) history.replaceState(null, '', location.pathname + location.search); // kod ve kimlik adreste kalmasın
   let p = load(HERE);
-  if (p && code && confirm(`Bu bağlantı yeni bir hesap açmak için. Şu an “${p.name}” olarak giriş yapılı. Çıkış yapılsın mı?`)) {
+  if (p && invited && confirm(`Bu bağlantı yeni bir hesap açmak için. Şu an “${p.name}” olarak giriş yapılı. Çıkış yapılsın mı?`)) {
     leave(p);
     p = null;
   }
   $('who').hidden = !!p;
-  if (!p) save(HERE, p = await enter(code));
-  cloud.resume(p, (refresh) => { if (load(HERE)?.slug === p.slug) save(HERE, { ...load(HERE), refresh }); });
+  if (!p) {
+    const code = invited ?? trip.code ?? '', ours = back && sent.get('state') === trip.state; // başka yerden gelen kimlik kabul edilmez
+    save(TRIP, { code }); // giriş sayıları tek kullanımlıktır; davet, sayfa yenilense de kalır
+    save(HERE, p = await enter(code, ours && sent.get('id_token'), trip.nonce, back ? new cloud.CloudError('GOOGLE').message : ''));
+  }
+  localStorage.removeItem(TRIP);
+  cloud.resume(p, (refresh) => { if (load(HERE)?.id === p.id) save(HERE, { ...load(HERE), refresh }); });
   const old = oldPeople();
   // device kaydı yoksa bu hesap bu cihazda ilk kez açılıyordur.
   if (old.length && !localStorage.getItem(`${prefix(p)}device`)) { $('who').hidden = false; await bring(p, old); }
   $('who').hidden = true;
   return p;
 }
+// Giriş beklenmeden kurulur ki güncellemede eski ve yeni dosyalar karışmasın. Desteklenmezse uygulama çevrimiçi çalışır.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#davet=')) location.reload(); });
 export const me = await open();

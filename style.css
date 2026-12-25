@@ -68,13 +68,15 @@ body[data-view=who] #bar button:not(#brand) { display: none; }
 #who h1 { margin-bottom: 18px; font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.2; letter-spacing: -.02em; }
 #who form { display: block; margin: 0; padding: clamp(20px, 4vw, 32px); }
 #who form h1 { margin-bottom: 8px; }
-#who label:not(.check) { display: block; margin-top: 18px; font-size: .92rem; font-weight: 600; }
-#who label:not(.check) > input { margin-top: 6px; font-weight: 400; }
-#who .check { margin-top: 12px; }
+#who label { display: block; margin-top: 18px; font-size: .92rem; font-weight: 600; }
+#who label > input { margin-top: 6px; font-weight: 400; }
 #who form .muted { margin-top: 6px; }
 #who .warn:empty { display: none; }
 #who .warn { margin-top: 12px; }
 #enterGo { width: 100%; margin-top: 22px; }
+/* Renkler ve logo Google'ın düğme kurallarındandır, değiştirme: developers.google.com/identity/branding-guidelines */
+#google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 22px; padding: 8px 12px; border: 1px solid #747775; border-radius: 24px; background: #fff; color: #1f1f1f; font-family: "Google Sans", Roboto, var(--sans); font-weight: 500; }
+@media (prefers-color-scheme: dark) { #google { border-color: #8e918f; background: #131314; color: #e3e3e3; } }
 #enterSwap { display: block; margin: 8px auto 0; }
 #oldList { display: grid; gap: 10px; margin: 18px 0 16px; }
 .person { display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 12px 20px 12px 16px; text-align: left; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
@@ -293,7 +295,6 @@ dialog label { display: block; margin-top: 12px; font-size: .92rem; font-weight:
 dialog label:first-child { margin-top: 0; }
 dialog label > input, dialog label > select { margin-top: 6px; font-weight: 400; }
 dialog .muted { margin-top: 8px; font-size: .86rem; }
-dialog summary { min-height: 44px; padding-top: 12px; font-size: .92rem; font-weight: 600; cursor: pointer; }
 .masked { -webkit-text-security: disc; }
 .account, #members > div { display: flex; align-items: center; gap: 12px; }
 .account p, #members span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -301,7 +302,7 @@ dialog summary { min-height: 44px; padding-top: 12px; font-size: .92rem; font-we
 #members:not(:empty) { margin-top: 14px; }
 #members > div { min-height: 48px; border-top: 1px solid var(--line); }
 #inviteBox > div { display: flex; gap: 8px; margin-top: 10px; }
-#passGo, #invite { margin-top: 12px; }
+#invite { margin-top: 12px; }
 h2[autofocus]:focus { outline: none; }
 #topics { margin-bottom: 16px; }
 #topicDialog > .link { margin-top: 8px; }
@@ -338,6 +339,14 @@ input[type=range] { width: 100%; accent-color: var(--brand); }
   .step { margin-inline: -8px; }
   .controls { gap: 18px; }
 }
+/* Dar telefonlar: ana sayfanın üst çubuğu 360 pikselde de sığsın */
+@media (max-width: 430px) {
+  #bar { gap: 2px; }
+  #brand { gap: 8px; padding: 0; font-size: 1.12rem; }
+  #brand svg { width: 30px; height: 30px; }
+  #navRead { gap: 6px; padding: 0 8px; }
+}
+@media (max-width: 340px) { #navRead span { font-size: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .mode, .pill, .icon, #navRead { transition: background-color .15s, border-color .15s; }
   .ph img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
